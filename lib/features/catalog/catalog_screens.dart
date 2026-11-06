@@ -89,41 +89,12 @@ class ItemListScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final items = ref.watch(itemsProvider(kind)).value ?? const <CatalogItem>[];
     final canEdit = ref.watch(canEditProvider);
-    final repo = ref.watch(catalogRepositoryProvider);
     final links = ref.watch(hutchKindsProvider).value ?? const <HutchKind>[];
-    final hutches =
-        ref.watch(itemsProvider(CatalogKind.hutches)).value ??
-        const <CatalogItem>[];
-    final isPlaces = kind == CatalogKind.places;
-    // One automatic place: show its specific locations directly, as "locations".
-    final singlePlace = isPlaces && items.length == 1 && items.first.single
-        ? items.first
-        : null;
-    final shownKind = singlePlace != null ? CatalogKind.hutches : kind;
-    final shown = singlePlace != null
-        ? hutches.where((h) => h.parentId == singlePlace.id).toList()
-        : items;
+    int countFor(CatalogItem item) => links
+        .where((l) => l.kindId == item.id)
+        .fold(0, (sum, l) => sum + l.count);
 
-    int countFor(CatalogItem item) {
-      if (isPlaces && singlePlace == null) {
-        final ids = {
-          for (final h in hutches.where((h) => h.parentId == item.id)) h.id,
-        };
-        return links
-            .where((l) => ids.contains(l.hutchId))
-            .fold(0, (sum, l) => sum + l.count);
-      }
-      if (singlePlace != null) {
-        return links
-            .where((l) => l.hutchId == item.id)
-            .fold(0, (sum, l) => sum + l.count);
-      }
-      return links
-          .where((l) => l.kindId == item.id)
-          .fold(0, (sum, l) => sum + l.count);
-    }
-
-    final counts = {for (final item in shown) item.id: countFor(item)};
+    final counts = {for (final item in items) item.id: countFor(item)};
     final total = counts.values.fold(0, (sum, c) => sum + c);
 
     return Scaffold(
@@ -133,52 +104,6 @@ class ItemListScreen extends ConsumerWidget {
               icon: const Icon(Icons.add),
               label: Text(addLabel),
               onPressed: () async {
-                if (singlePlace != null) {
-                  final result = await showItemForm(context, title: addLabel);
-                  if (result == null) return;
-                  repo?.saveItem(
-                    CatalogKind.hutches,
-                    name: result.name,
-                    description: result.description,
-                    parentId: singlePlace.id,
-                  );
-                  return;
-                }
-                if (isPlaces && items.isEmpty) {
-                  final multiple = await showDialog<bool>(
-                    context: context,
-                    builder: (dialogContext) => SimpleDialog(
-                      title: Text(l10n.multiplePlacesQuestion),
-                      children: [
-                        for (final (value, icon, label) in [
-                          (false, Icons.home, l10n.onePlaceAnswer),
-                          (true, Icons.home_work, l10n.multiplePlacesAnswer),
-                        ])
-                          SimpleDialogOption(
-                            onPressed: () => Navigator.pop(dialogContext, value),
-                            child: ListTile(
-                              leading: Icon(icon),
-                              title: Text(label),
-                              shape: RoundedRectangleBorder(
-                                side: BorderSide(color: Theme.of(context).dividerColor),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  );
-                  if (multiple == null || !context.mounted) return;
-                  if (!multiple) {
-                    repo?.saveItem(
-                      CatalogKind.places,
-                      name: l10n.defaultPlaceName,
-                      description: '',
-                      single: true,
-                    );
-                    return;
-                  }
-                }
                 final result = await showItemForm(context, title: addLabel);
                 if (result == null) return;
                 ref
@@ -191,7 +116,7 @@ class ItemListScreen extends ConsumerWidget {
               },
             )
           : null,
-      body: shown.isEmpty
+      body: items.isEmpty
           ? Center(
               child: Padding(
                 padding: const EdgeInsets.all(32),
@@ -210,7 +135,7 @@ class ItemListScreen extends ConsumerWidget {
                 const SizedBox(height: 12),
                 TileGrid(
                   children: [
-                    for (final item in shown)
+                    for (final item in items)
                       ItemTile(
                         item: item,
                         icon: icon,
@@ -218,10 +143,8 @@ class ItemListScreen extends ConsumerWidget {
                         onTap: () => Navigator.push(
                           context,
                           MaterialPageRoute<void>(
-                            builder: (_) => ItemDetailScreen(
-                              kind: shownKind,
-                              itemId: item.id,
-                            ),
+                            builder: (_) =>
+                                ItemDetailScreen(kind: kind, itemId: item.id),
                           ),
                         ),
                       ),

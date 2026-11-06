@@ -57,3 +57,5 @@ Plans live in `feedingPlans`: doc id = kind id (default) or `hutchId_kindId` (hu
 Bij de eerste locatie vragen we of er meerdere locaties zijn (uitleg staat in de vraag). Nee: automatisch locatie "Thuis" en meteen specifieke locaties toevoegen. Reden: info-icoontjes werden niet opgemerkt; een vraag stuurt de gebruiker rechtstreeks.
 
 Bij "Nee" op de vraag naar meerdere locaties wordt een verborgen locatie (`single: true`) aangemaakt. De Locaties-tab toont dan direct de specifieke locaties, gewoon "locaties" genoemd.
+
+De Locaties-tab toont altijd de specifieke locaties van het gekozen adres. Bij meerdere adressen staat in de header een dropdown om van adres te wisselen; extra adres toevoegen/bewerken kan via de icoontjes rechtsboven. Vervangt de aparte "single place"-weergave.

@@ -7,6 +7,7 @@ import 'features/notifications/reminder_service.dart';
 
 import 'features/catalog/catalog_repository.dart';
 import 'features/catalog/catalog_screens.dart';
+import 'features/catalog/places_screen.dart';
 import 'features/feeding/feeding_widgets.dart';
 import 'features/broods/broods_screen.dart';
 import 'features/eggs/eggs_screen.dart';
@@ -40,13 +41,7 @@ class _MainShellState extends ConsumerState<MainShell> {
     final index = ref.watch(tabIndexProvider);
     final pages = <Widget>[
       const TodayScreen(),
-      ItemListScreen(
-        kind: CatalogKind.places,
-        title: l10n.places,
-        addLabel: l10n.addPlace,
-        emptyText: l10n.noPlacesYet,
-        icon: Icons.landscape,
-      ),
+      const PlacesScreen(),
       ItemListScreen(
         kind: CatalogKind.kinds,
         title: l10n.animalKinds,
