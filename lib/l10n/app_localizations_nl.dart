@@ -674,4 +674,53 @@ class AppLocalizationsNl extends AppLocalizations {
   String everyDays(int days) {
     return 'Elke $days dagen';
   }
+
+  @override
+  String get incubator => 'Broedmachine';
+
+  @override
+  String get incubatorFilled => 'Volgestoken';
+
+  @override
+  String get incubatorTurned => 'Gedraaid';
+
+  @override
+  String get incubatorWater => 'Water bijgevuld';
+
+  @override
+  String get incubatorSettings => 'Temp. & vochtigheid';
+
+  @override
+  String get incubatorHatched => 'Uitgekomen';
+
+  @override
+  String get incubatorNever => 'Nog niet';
+
+  @override
+  String get incubatorWhen => 'Wanneer';
+
+  @override
+  String get incubatorEggs => 'Aantal eieren';
+
+  @override
+  String get incubatorTemperature => 'Temperatuur (°C)';
+
+  @override
+  String get incubatorHumidity => 'Vochtigheid (%)';
+
+  @override
+  String get logbook => 'Logboek';
+
+  @override
+  String get activity => 'Activiteit';
+
+  @override
+  String incubatorInside(int count) {
+    return '$count eieren erin';
+  }
+
+  @override
+  String incubatorHatchedCount(int count) {
+    return '$count uitgekomen';
+  }
 }

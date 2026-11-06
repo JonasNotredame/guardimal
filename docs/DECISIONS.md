@@ -68,3 +68,6 @@ Broeden vraagt enkel een dier, een startdatum en een aantal dagen (einddatum wor
 
 ## Vandaag en broeden vereenvoudigd
 Vandaag toont twee tiles (eieren, broeden) en daaronder één sectie Taken met voortgang. Broeden heeft één plek: de Broeden-tab (Vandaag linkt ernaar). De oude broeiperiode-editor op het dier-detail is verwijderd; bestaande data en herinneringen blijven werken.
+
+## Broedmachine-logboek en Activiteit
+Nieuwe collectie `incubatorLogs` (alleen toevoegen/verwijderen door eigenaars, lezen door alle leden): volgestoken, gedraaid, water, temp/vochtigheid, uitgekomen, met datum en wie. Staat bovenaan de Broeden-tab. Het scherm Activiteit (icoon op Vandaag) toont dieren-wijzigingen en broedmachine-logs samen. Enkel additief, bestaande data blijft ongewijzigd.

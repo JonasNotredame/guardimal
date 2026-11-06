@@ -309,5 +309,22 @@
   "addOtherAddress": "Nog een adres toevoegen",
   "checkEveryLabel": "Controleren",
   "everyDays": "Elke {days} dagen",
-  "@everyDays": {"placeholders": {"days": {"type": "int"}}}
+  "@everyDays": {"placeholders": {"days": {"type": "int"}}},
+  "incubator": "Broedmachine",
+  "incubatorFilled": "Volgestoken",
+  "incubatorTurned": "Gedraaid",
+  "incubatorWater": "Water bijgevuld",
+  "incubatorSettings": "Temp. & vochtigheid",
+  "incubatorHatched": "Uitgekomen",
+  "incubatorNever": "Nog niet",
+  "incubatorWhen": "Wanneer",
+  "incubatorEggs": "Aantal eieren",
+  "incubatorTemperature": "Temperatuur (°C)",
+  "incubatorHumidity": "Vochtigheid (%)",
+  "logbook": "Logboek",
+  "activity": "Activiteit",
+  "incubatorInside": "{count} eieren erin",
+  "@incubatorInside": {"placeholders": {"count": {"type": "int"}}},
+  "incubatorHatchedCount": "{count} uitgekomen",
+  "@incubatorHatchedCount": {"placeholders": {"count": {"type": "int"}}}
 }

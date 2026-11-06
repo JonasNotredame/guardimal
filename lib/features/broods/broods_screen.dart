@@ -8,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import '../catalog/catalog_repository.dart';
 import '../catalog/catalog_screens.dart';
 import '../eggs/egg_stats.dart';
+import '../incubator/incubator_widgets.dart';
 import 'broods_repository.dart';
 
 class BroodTile extends ConsumerWidget {
@@ -129,21 +130,20 @@ class BroodsScreen extends ConsumerWidget {
               onPressed: () => showBroodEditor(context, ref),
             )
           : null,
-      body: broods.isEmpty
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Text(l10n.noBroodsYet, textAlign: TextAlign.center),
-              ),
-            )
-          : ListView(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
-              children: [
-                section(l10n.broodingNow, active),
-                section(l10n.broodingPlanned, planned),
-                section(l10n.broodingFinished, finished),
-              ],
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+        children: [
+          const IncubatorCard(),
+          if (broods.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(32),
+              child: Text(l10n.noBroodsYet, textAlign: TextAlign.center),
             ),
+          section(l10n.broodingNow, active),
+          section(l10n.broodingPlanned, planned),
+          section(l10n.broodingFinished, finished),
+        ],
+      ),
     );
   }
 }

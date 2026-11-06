@@ -7,6 +7,7 @@ import '../../core/widgets.dart';
 import '../broods/broods_repository.dart';
 import '../eggs/eggs_repository.dart';
 import '../household/home_screen.dart';
+import '../incubator/incubator_widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../animals/animals_repository.dart';
 import '../animals/animals_widgets.dart';
@@ -302,6 +303,14 @@ class TodayScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(greeting),
         actions: [
+          IconButton(
+            tooltip: l10n.activity,
+            icon: const Icon(Icons.history),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(builder: (_) => const ActivityScreen()),
+            ),
+          ),
           IconButton(
             tooltip: l10n.comments,
             icon: const Icon(Icons.chat_bubble_outline),

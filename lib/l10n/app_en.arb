@@ -309,5 +309,22 @@
   "addOtherAddress": "Add another address",
   "checkEveryLabel": "Check",
   "everyDays": "Every {days} days",
-  "@everyDays": {"placeholders": {"days": {"type": "int"}}}
+  "@everyDays": {"placeholders": {"days": {"type": "int"}}},
+  "incubator": "Incubator",
+  "incubatorFilled": "Filled",
+  "incubatorTurned": "Turned",
+  "incubatorWater": "Water refilled",
+  "incubatorSettings": "Temp. & humidity",
+  "incubatorHatched": "Hatched",
+  "incubatorNever": "Not yet",
+  "incubatorWhen": "When",
+  "incubatorEggs": "Number of eggs",
+  "incubatorTemperature": "Temperature (°C)",
+  "incubatorHumidity": "Humidity (%)",
+  "logbook": "Log",
+  "activity": "Activity",
+  "incubatorInside": "{count} eggs inside",
+  "@incubatorInside": {"placeholders": {"count": {"type": "int"}}},
+  "incubatorHatchedCount": "{count} hatched",
+  "@incubatorHatchedCount": {"placeholders": {"count": {"type": "int"}}}
 }

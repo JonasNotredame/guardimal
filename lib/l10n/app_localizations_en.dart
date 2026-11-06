@@ -673,4 +673,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String everyDays(int days) {
     return 'Every $days days';
   }
+
+  @override
+  String get incubator => 'Incubator';
+
+  @override
+  String get incubatorFilled => 'Filled';
+
+  @override
+  String get incubatorTurned => 'Turned';
+
+  @override
+  String get incubatorWater => 'Water refilled';
+
+  @override
+  String get incubatorSettings => 'Temp. & humidity';
+
+  @override
+  String get incubatorHatched => 'Hatched';
+
+  @override
+  String get incubatorNever => 'Not yet';
+
+  @override
+  String get incubatorWhen => 'When';
+
+  @override
+  String get incubatorEggs => 'Number of eggs';
+
+  @override
+  String get incubatorTemperature => 'Temperature (°C)';
+
+  @override
+  String get incubatorHumidity => 'Humidity (%)';
+
+  @override
+  String get logbook => 'Log';
+
+  @override
+  String get activity => 'Activity';
+
+  @override
+  String incubatorInside(int count) {
+    return '$count eggs inside';
+  }
+
+  @override
+  String incubatorHatchedCount(int count) {
+    return '$count hatched';
+  }
 }

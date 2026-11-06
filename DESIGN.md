@@ -77,3 +77,5 @@ Place → Hutch → (Kind + count)
 - None. The sitter signs in with Google or email/password, by owner invite. The repo is private: `guardimal`.
 
 See `AGENTS.md` for how decisions are recorded, `docs/DECISIONS.md` for the reasons, and `docs/GUIDELINES.md` for conventions.
+
+- v1: broedmachine-logboek (Broeden-tab) en Activiteit-overzicht (Vandaag).

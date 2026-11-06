@@ -1279,6 +1279,96 @@ abstract class AppLocalizations {
   /// In nl, this message translates to:
   /// **'Elke {days} dagen'**
   String everyDays(int days);
+
+  /// No description provided for @incubator.
+  ///
+  /// In nl, this message translates to:
+  /// **'Broedmachine'**
+  String get incubator;
+
+  /// No description provided for @incubatorFilled.
+  ///
+  /// In nl, this message translates to:
+  /// **'Volgestoken'**
+  String get incubatorFilled;
+
+  /// No description provided for @incubatorTurned.
+  ///
+  /// In nl, this message translates to:
+  /// **'Gedraaid'**
+  String get incubatorTurned;
+
+  /// No description provided for @incubatorWater.
+  ///
+  /// In nl, this message translates to:
+  /// **'Water bijgevuld'**
+  String get incubatorWater;
+
+  /// No description provided for @incubatorSettings.
+  ///
+  /// In nl, this message translates to:
+  /// **'Temp. & vochtigheid'**
+  String get incubatorSettings;
+
+  /// No description provided for @incubatorHatched.
+  ///
+  /// In nl, this message translates to:
+  /// **'Uitgekomen'**
+  String get incubatorHatched;
+
+  /// No description provided for @incubatorNever.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nog niet'**
+  String get incubatorNever;
+
+  /// No description provided for @incubatorWhen.
+  ///
+  /// In nl, this message translates to:
+  /// **'Wanneer'**
+  String get incubatorWhen;
+
+  /// No description provided for @incubatorEggs.
+  ///
+  /// In nl, this message translates to:
+  /// **'Aantal eieren'**
+  String get incubatorEggs;
+
+  /// No description provided for @incubatorTemperature.
+  ///
+  /// In nl, this message translates to:
+  /// **'Temperatuur (°C)'**
+  String get incubatorTemperature;
+
+  /// No description provided for @incubatorHumidity.
+  ///
+  /// In nl, this message translates to:
+  /// **'Vochtigheid (%)'**
+  String get incubatorHumidity;
+
+  /// No description provided for @logbook.
+  ///
+  /// In nl, this message translates to:
+  /// **'Logboek'**
+  String get logbook;
+
+  /// No description provided for @activity.
+  ///
+  /// In nl, this message translates to:
+  /// **'Activiteit'**
+  String get activity;
+
+  /// No description provided for @incubatorInside.
+  ///
+  /// In nl, this message translates to:
+  /// **'{count} eieren erin'**
+  String incubatorInside(int count);
+
+  /// No description provided for @incubatorHatchedCount.
+  ///
+  /// In nl, this message translates to:
+  /// **'{count} uitgekomen'**
+  String incubatorHatchedCount(int count);
 }
 
 class _AppLocalizationsDelegate
