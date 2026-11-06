@@ -65,7 +65,7 @@ class _MainShellState extends ConsumerState<MainShell> {
           NavigationDestination(icon: const Icon(Icons.today), label: l10n.today),
           NavigationDestination(icon: const Icon(Icons.landscape), label: l10n.places),
           NavigationDestination(icon: const Icon(Icons.pets), label: l10n.animalKinds),
-          NavigationDestination(icon: const Icon(Icons.home), label: l10n.household),
+          NavigationDestination(icon: const Icon(Icons.settings), label: l10n.settings),
         ],
       ),
     );

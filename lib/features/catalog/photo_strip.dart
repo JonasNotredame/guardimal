@@ -79,49 +79,111 @@ class PhotoStrip extends ConsumerWidget {
     final photos = ref.watch(photosProvider(ownerId)).value ?? const <Photo>[];
     final canEdit = ref.watch(canEditProvider);
     final canAdd = canEdit && photos.length < maxPhotosPerItem;
+    final scheme = Theme.of(context).colorScheme;
 
     if (photos.isEmpty && !canAdd) return const SizedBox.shrink();
 
-    return SizedBox(
-      height: 110,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        children: [
-          for (final photo in photos)
-            Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: InkWell(
-                onTap: () => _open(context, ref, photo, canEdit),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Image.memory(photo.bytes,
-                      width: 110, height: 110, fit: BoxFit.cover, cacheWidth: 330),
-                ),
+    final addButton = FilledButton.tonalIcon(
+      onPressed: () => _add(context, ref),
+      icon: const Icon(Icons.add_a_photo_outlined),
+      label: Text(l10n.photoCount(photos.length, maxPhotosPerItem)),
+    );
+
+    if (photos.isEmpty) {
+      return InkWell(
+        onTap: () => _add(context, ref),
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
+          height: 200,
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainerLowest,
+            border: Border.all(color: scheme.outlineVariant),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.add_a_photo_outlined, size: 40, color: scheme.primary),
+              const SizedBox(height: 8),
+              Text(l10n.photoCount(0, maxPhotosPerItem)),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Hero(
+          photos: photos,
+          onTap: (photo) => _open(context, ref, photo, canEdit),
+        ),
+        if (canAdd)
+          Align(
+            alignment: Alignment.centerRight,
+            child: Padding(padding: const EdgeInsets.only(top: 8), child: addButton),
+          ),
+      ],
+    );
+  }
+}
+
+class _Hero extends StatefulWidget {
+  const _Hero({required this.photos, required this.onTap});
+
+  final List<Photo> photos;
+  final void Function(Photo) onTap;
+
+  @override
+  State<_Hero> createState() => _HeroState();
+}
+
+class _HeroState extends State<_Hero> {
+  int _page = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final photos = widget.photos;
+    return AspectRatio(
+      aspectRatio: 4 / 3,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            PageView.builder(
+              itemCount: photos.length,
+              onPageChanged: (i) => setState(() => _page = i),
+              itemBuilder: (_, i) => GestureDetector(
+                onTap: () => widget.onTap(photos[i]),
+                child: Image.memory(photos[i].bytes,
+                    fit: BoxFit.cover, cacheWidth: 1024, gaplessPlayback: true),
               ),
             ),
-          if (canAdd)
-            InkWell(
-              onTap: () => _add(context, ref),
-              borderRadius: BorderRadius.circular(12),
-              child: Container(
-                width: 110,
-                height: 110,
-                decoration: BoxDecoration(
-                  border: Border.all(color: Theme.of(context).colorScheme.outline),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Column(
+            if (photos.length > 1)
+              Positioned(
+                bottom: 10,
+                left: 0,
+                right: 0,
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.add_a_photo_outlined),
-                    const SizedBox(height: 4),
-                    Text(l10n.photoCount(photos.length, maxPhotosPerItem),
-                        style: Theme.of(context).textTheme.bodySmall),
+                    for (var i = 0; i < photos.length; i++)
+                      Container(
+                        width: i == _page ? 18 : 8,
+                        height: 8,
+                        margin: const EdgeInsets.symmetric(horizontal: 3),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: i == _page ? 1 : .6),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
                   ],
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -261,7 +261,8 @@ class TodayScreen extends ConsumerWidget {
                       children: [
                         Text(
                           done == total ? l10n.allDone : l10n.progressDone(done, total),
-                          style: theme.textTheme.titleLarge?.copyWith(color: Colors.white),
+                          style: theme.textTheme.titleLarge
+                              ?.copyWith(color: theme.colorScheme.onPrimary),
                         ),
                         const SizedBox(height: 12),
                         ClipRRect(
@@ -269,7 +270,7 @@ class TodayScreen extends ConsumerWidget {
                           child: LinearProgressIndicator(
                             value: total == 0 ? 0 : done / total,
                             minHeight: 12,
-                            backgroundColor: Colors.white24,
+                            backgroundColor: theme.colorScheme.onPrimary.withValues(alpha: 0.25),
                             color: sunny,
                           ),
                         ),
@@ -328,7 +329,9 @@ class _FeedCard extends StatelessWidget {
     ].join(' · ');
 
     return Card(
-      color: done ? theme.colorScheme.primary.withValues(alpha: 0.10) : Colors.white,
+      color: done
+          ? theme.colorScheme.primary.withValues(alpha: 0.12)
+          : theme.colorScheme.surfaceContainerLowest,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onOpen,

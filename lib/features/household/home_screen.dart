@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/settings.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_repository.dart';
 import 'household_repository.dart';
@@ -18,35 +19,120 @@ class HomeScreen extends ConsumerWidget {
     final user = ref.watch(authStateProvider).value;
     final membership = ref.watch(membershipProvider).value;
     final household = ref.watch(householdProvider).value;
+    final settings = ref.watch(settingsProvider);
+    final notifier = ref.read(settingsProvider.notifier);
     final theme = Theme.of(context);
+    final isOwner = membership?.isOwner == true;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(household?.name ?? l10n.household),
-        actions: [
-          IconButton(
-            tooltip: l10n.signOut,
-            icon: const Icon(Icons.logout),
-            onPressed: () => ref.read(authRepositoryProvider).signOut(),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: Text(l10n.settings)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
-          Text(l10n.signedInAs(user?.displayName ?? user?.email ?? ''),
-              style: theme.textTheme.bodyMedium),
-          const SizedBox(height: 4),
-          Chip(
-            label: Text(membership?.isOwner == true ? l10n.roleOwner : l10n.roleSitter),
+          _Section(
+            title: l10n.account,
+            icon: Icons.person_outline,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(user?.displayName ?? user?.email ?? '', style: theme.textTheme.titleMedium),
+                const SizedBox(height: 2),
+                Text('${household?.name ?? ''} · ${isOwner ? l10n.roleOwner : l10n.roleSitter}'),
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.logout),
+                  label: Text(l10n.signOut),
+                  onPressed: () => ref.read(authRepositoryProvider).signOut(),
+                ),
+              ],
+            ),
           ),
-          if (membership?.isOwner == true) ...[
-            const SizedBox(height: 16),
+          _Section(
+            title: l10n.appearance,
+            icon: Icons.palette_outlined,
+            child: SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<ThemeMode>(
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(
+                      value: ThemeMode.system,
+                      icon: const Icon(Icons.brightness_auto),
+                      label: Text(l10n.themeSystem)),
+                  ButtonSegment(
+                      value: ThemeMode.light,
+                      icon: const Icon(Icons.light_mode),
+                      label: Text(l10n.themeLight)),
+                  ButtonSegment(
+                      value: ThemeMode.dark,
+                      icon: const Icon(Icons.dark_mode),
+                      label: Text(l10n.themeDark)),
+                ],
+                selected: {settings.themeMode},
+                onSelectionChanged: (s) => notifier.setThemeMode(s.first),
+              ),
+            ),
+          ),
+          _Section(
+            title: l10n.language,
+            icon: Icons.language,
+            child: SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<String>(
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(value: 'nl', label: Text(l10n.languageNl)),
+                  ButtonSegment(value: 'en', label: Text(l10n.languageEn)),
+                ],
+                selected: {settings.language},
+                onSelectionChanged: (s) => notifier.setLanguage(s.first),
+              ),
+            ),
+          ),
+          if (isOwner) ...[
             const _OwnerInviteCard(),
             const SizedBox(height: 12),
             const _SitterInviteCard(),
           ],
         ],
+      ),
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  const _Section({required this.title, required this.icon, required this.child});
+
+  final String title;
+  final IconData icon;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: SizedBox(
+        width: double.infinity,
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(icon, color: theme.colorScheme.primary),
+                    const SizedBox(width: 8),
+                    Text(title, style: theme.textTheme.titleMedium),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                child,
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

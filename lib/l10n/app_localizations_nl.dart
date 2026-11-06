@@ -140,6 +140,39 @@ class AppLocalizationsNl extends AppLocalizations {
   String get copy => 'Kopiëren';
 
   @override
+  String get settings => 'Instellingen';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get householdSection => 'Huishouden';
+
+  @override
+  String get appearance => 'Uiterlijk';
+
+  @override
+  String get themeSystem => 'Auto';
+
+  @override
+  String get themeLight => 'Licht';
+
+  @override
+  String get themeDark => 'Donker';
+
+  @override
+  String get language => 'Taal';
+
+  @override
+  String get languageNl => 'Nederlands';
+
+  @override
+  String get languageEn => 'English';
+
+  @override
+  String get invites => 'Uitnodigingen';
+
+  @override
   String get greetingMorning => 'Goedemorgen!';
 
   @override

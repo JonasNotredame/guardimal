@@ -139,6 +139,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get copy => 'Copy';
 
   @override
+  String get settings => 'Settings';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get householdSection => 'Household';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get themeSystem => 'Auto';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get languageNl => 'Nederlands';
+
+  @override
+  String get languageEn => 'English';
+
+  @override
+  String get invites => 'Invitations';
+
+  @override
   String get greetingMorning => 'Good morning!';
 
   @override

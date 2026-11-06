@@ -350,6 +350,72 @@ abstract class AppLocalizations {
   /// **'Kopiëren'**
   String get copy;
 
+  /// No description provided for @settings.
+  ///
+  /// In nl, this message translates to:
+  /// **'Instellingen'**
+  String get settings;
+
+  /// No description provided for @account.
+  ///
+  /// In nl, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// No description provided for @householdSection.
+  ///
+  /// In nl, this message translates to:
+  /// **'Huishouden'**
+  String get householdSection;
+
+  /// No description provided for @appearance.
+  ///
+  /// In nl, this message translates to:
+  /// **'Uiterlijk'**
+  String get appearance;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In nl, this message translates to:
+  /// **'Auto'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In nl, this message translates to:
+  /// **'Licht'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In nl, this message translates to:
+  /// **'Donker'**
+  String get themeDark;
+
+  /// No description provided for @language.
+  ///
+  /// In nl, this message translates to:
+  /// **'Taal'**
+  String get language;
+
+  /// No description provided for @languageNl.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nederlands'**
+  String get languageNl;
+
+  /// No description provided for @languageEn.
+  ///
+  /// In nl, this message translates to:
+  /// **'English'**
+  String get languageEn;
+
+  /// No description provided for @invites.
+  ///
+  /// In nl, this message translates to:
+  /// **'Uitnodigingen'**
+  String get invites;
+
   /// No description provided for @greetingMorning.
   ///
   /// In nl, this message translates to:

@@ -7,13 +7,19 @@ const berry = Color(0xFFE8574A);
 /// Fresh, warm and playful, but with large high-contrast controls.
 /// Enabled buttons get a solid fill and disabled ones are clearly grey, so a
 /// tappable control never looks disabled.
-ThemeData buildAppTheme() {
+ThemeData buildAppTheme(Brightness brightness) {
+  final dark = brightness == Brightness.dark;
+  final background = dark ? const Color(0xFF11160F) : _cream;
+  final card = dark ? const Color(0xFF1E281B) : Colors.white;
   final scheme = ColorScheme.fromSeed(
     seedColor: const Color(0xFF2FA24F),
-    primary: const Color(0xFF218A41),
+    brightness: brightness,
+    primary: dark ? const Color(0xFF7BD992) : const Color(0xFF218A41),
+    onPrimary: dark ? const Color(0xFF08260F) : Colors.white,
     secondary: sunny,
     tertiary: berry,
-    surface: _cream,
+    surface: background,
+    surfaceContainerLowest: card,
   );
   final solid = ButtonStyle(
     backgroundColor: WidgetStateProperty.resolveWith(
@@ -24,19 +30,19 @@ ThemeData buildAppTheme() {
     ),
   );
   final pill = RoundedRectangleBorder(borderRadius: BorderRadius.circular(14));
-  final base = ThemeData(brightness: Brightness.light).textTheme;
+  final base = ThemeData(brightness: brightness).textTheme;
 
   return ThemeData(
     colorScheme: scheme,
     useMaterial3: true,
-    scaffoldBackgroundColor: _cream,
+    scaffoldBackgroundColor: background,
     textTheme: base.copyWith(
       headlineMedium: base.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
       titleLarge: base.titleLarge?.copyWith(fontWeight: FontWeight.w800),
       titleMedium: base.titleMedium?.copyWith(fontWeight: FontWeight.w700),
     ),
     appBarTheme: AppBarTheme(
-      backgroundColor: _cream,
+      backgroundColor: background,
       surfaceTintColor: Colors.transparent,
       scrolledUnderElevation: 0,
       centerTitle: false,
@@ -47,22 +53,22 @@ ThemeData buildAppTheme() {
       ),
     ),
     cardTheme: CardThemeData(
-      color: Colors.white,
+      color: card,
       elevation: 0,
       margin: EdgeInsets.zero,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(24),
-        side: BorderSide(color: scheme.primary.withValues(alpha: 0.10)),
+        side: BorderSide(color: scheme.primary.withValues(alpha: dark ? 0.18 : 0.10)),
       ),
     ),
     listTileTheme: ListTileThemeData(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: Colors.white,
+      backgroundColor: card,
       surfaceTintColor: Colors.transparent,
-      indicatorColor: sunny.withValues(alpha: 0.35),
+      indicatorColor: sunny.withValues(alpha: dark ? 0.30 : 0.35),
       height: 74,
       labelTextStyle: WidgetStateProperty.resolveWith(
         (s) => TextStyle(
@@ -103,7 +109,7 @@ ThemeData buildAppTheme() {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: Colors.white,
+      fillColor: card,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide(color: scheme.primary.withValues(alpha: 0.3)),
@@ -114,7 +120,7 @@ ThemeData buildAppTheme() {
       ),
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: Colors.white,
+      backgroundColor: card,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
     ),

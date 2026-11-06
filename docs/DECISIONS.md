@@ -38,3 +38,8 @@ Plans live in `feedingPlans`: doc id = kind id (default) or `hutchId_kindId` (hu
 
 ## Logo
 - App icon: cartoon chicken on a plain grass field (`assets/icon/logo.svg`, rendered to `logo.png`). Generated with `dart run flutter_launcher_icons` (config in `flutter_launcher_icons.yaml`).
+
+## Settings, dark mode, chat bubbles, big photos
+- Household screen became **Instellingen**: account, appearance (auto/light/dark), language (nl/en), owner/sitter invites. Stored locally with `shared_preferences` (free).
+- Comments are chat bubbles: own right in primary colour, others left with sender name.
+- Photos on detail screens (location, specific location, kind) are a full-width 4:3 swipeable hero with page dots; empty state is a large tap-to-add tile.

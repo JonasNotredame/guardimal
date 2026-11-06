@@ -163,7 +163,7 @@ class FeedingDetailScreen extends ConsumerWidget {
                 style: theme.textTheme.bodyLarge,
               ),
             ),
-          Card(child: Padding(padding: const EdgeInsets.all(16), child: PhotoStrip(ownerId: kind.id))),
+          PhotoStrip(ownerId: kind.id),
           const SizedBox(height: 12),
           FilledButton.icon(
             icon: const Icon(Icons.pets),
