@@ -275,6 +275,33 @@ class AppLocalizationsNl extends AppLocalizations {
   String get openSettings => 'Instellingen';
 
   @override
+  String get householdsTitle => 'Huishoudens';
+
+  @override
+  String householdOf(String name) {
+    return 'Huishouden van $name';
+  }
+
+  @override
+  String get householdFallback => 'Huishouden';
+
+  @override
+  String get activeHousehold => 'Actief';
+
+  @override
+  String get joinAnotherHousehold => 'Deelnemen aan een ander huishouden';
+
+  @override
+  String get leaveHousehold => 'Verlaten';
+
+  @override
+  String get leaveHouseholdTitle => 'Dit huishouden verlaten?';
+
+  @override
+  String get leaveHouseholdBody =>
+      'Je ziet de dieren van dit huishouden niet meer. Met de code kan je later opnieuw deelnemen.';
+
+  @override
   String get inviteCode => 'Uitnodigingscode';
 
   @override

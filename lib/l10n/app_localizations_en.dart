@@ -275,6 +275,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openSettings => 'Settings';
 
   @override
+  String get householdsTitle => 'Households';
+
+  @override
+  String householdOf(String name) {
+    return '$name\'s household';
+  }
+
+  @override
+  String get householdFallback => 'Household';
+
+  @override
+  String get activeHousehold => 'Active';
+
+  @override
+  String get joinAnotherHousehold => 'Join another household';
+
+  @override
+  String get leaveHousehold => 'Leave';
+
+  @override
+  String get leaveHouseholdTitle => 'Leave this household?';
+
+  @override
+  String get leaveHouseholdBody =>
+      'You will no longer see this household\'s animals. You can join again later with the code.';
+
+  @override
   String get inviteCode => 'Invite code';
 
   @override

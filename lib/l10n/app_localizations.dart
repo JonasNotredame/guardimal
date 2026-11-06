@@ -542,6 +542,54 @@ abstract class AppLocalizations {
   /// **'Instellingen'**
   String get openSettings;
 
+  /// No description provided for @householdsTitle.
+  ///
+  /// In nl, this message translates to:
+  /// **'Huishoudens'**
+  String get householdsTitle;
+
+  /// No description provided for @householdOf.
+  ///
+  /// In nl, this message translates to:
+  /// **'Huishouden van {name}'**
+  String householdOf(String name);
+
+  /// No description provided for @householdFallback.
+  ///
+  /// In nl, this message translates to:
+  /// **'Huishouden'**
+  String get householdFallback;
+
+  /// No description provided for @activeHousehold.
+  ///
+  /// In nl, this message translates to:
+  /// **'Actief'**
+  String get activeHousehold;
+
+  /// No description provided for @joinAnotherHousehold.
+  ///
+  /// In nl, this message translates to:
+  /// **'Deelnemen aan een ander huishouden'**
+  String get joinAnotherHousehold;
+
+  /// No description provided for @leaveHousehold.
+  ///
+  /// In nl, this message translates to:
+  /// **'Verlaten'**
+  String get leaveHousehold;
+
+  /// No description provided for @leaveHouseholdTitle.
+  ///
+  /// In nl, this message translates to:
+  /// **'Dit huishouden verlaten?'**
+  String get leaveHouseholdTitle;
+
+  /// No description provided for @leaveHouseholdBody.
+  ///
+  /// In nl, this message translates to:
+  /// **'Je ziet de dieren van dit huishouden niet meer. Met de code kan je later opnieuw deelnemen.'**
+  String get leaveHouseholdBody;
+
   /// No description provided for @inviteCode.
   ///
   /// In nl, this message translates to:

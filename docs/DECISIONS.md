@@ -51,3 +51,4 @@ Plans live in `feedingPlans`: doc id = kind id (default) or `hutchId_kindId` (hu
 - **Tiles**: locations, specific locations and kinds are shown as photo tiles with the animal count; summaries use stat tiles. Counts stay per specific location and kind, totals are summed.
 - **Household name is no longer asked**: onboarding is a choice between new and join; the name defaults to the user's name and is not shown.
 - **Info icons** explain that a location is the physical place or address and a specific location is e.g. the coop.
+- **Multiple households per user** (e.g. grandma has her own and sits for ours): `users/{uid}` keeps `householdIds` (all) plus `householdId` (active). Joining with a code adds it and makes it active; Instellingen > Huishoudens switches or leaves (admins cannot leave). Existing accounts without `householdIds` still work. Households are named "Huishouden van {creator}".

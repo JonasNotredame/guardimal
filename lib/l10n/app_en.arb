@@ -111,6 +111,19 @@
   "todayBrooding": "Brooding",
   "tasksNone": "No tasks",
   "openSettings": "Settings",
+  "householdsTitle": "Households",
+  "householdOf": "{name}'s household",
+  "@householdOf": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "householdFallback": "Household",
+  "activeHousehold": "Active",
+  "joinAnotherHousehold": "Join another household",
+  "leaveHousehold": "Leave",
+  "leaveHouseholdTitle": "Leave this household?",
+  "leaveHouseholdBody": "You will no longer see this household's animals. You can join again later with the code.",
   "inviteCode": "Invite code",
   "join": "Join",
   "invalidCode": "This code does not exist",

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/navigation.dart';
 import '../../core/settings.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_repository.dart';
@@ -46,6 +47,7 @@ class HomeScreen extends ConsumerWidget {
               ],
             ),
           ),
+          const _HouseholdsSection(),
           _Section(
             title: l10n.appearance,
             icon: Icons.palette_outlined,
@@ -286,6 +288,167 @@ class _SitterInviteCardState extends ConsumerState<_SitterInviteCard> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _HouseholdsSection extends ConsumerWidget {
+  const _HouseholdsSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final ids = ref.watch(householdIdsProvider).value ?? const <String>[];
+    final activeId = ref.watch(householdIdProvider).value;
+
+    return _Section(
+      title: l10n.householdsTitle,
+      icon: Icons.home_outlined,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final id in ids) _HouseholdRow(id: id, active: id == activeId, allIds: ids),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            icon: const Icon(Icons.group_add_outlined),
+            label: Text(l10n.joinAnotherHousehold),
+            onPressed: () => _joinAnother(context, ref),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _joinAnother(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final user = ref.read(authStateProvider).value;
+    if (user == null) return;
+    final code = TextEditingController();
+    String? error;
+    var busy = false;
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setState) => AlertDialog(
+          title: Text(l10n.joinAnotherHousehold),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: code,
+                autofocus: true,
+                textCapitalization: TextCapitalization.characters,
+                decoration: InputDecoration(labelText: l10n.inviteCode, errorText: error),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l10n.cancel)),
+            FilledButton(
+              onPressed: busy
+                  ? null
+                  : () async {
+                      if (code.text.trim().isEmpty) return;
+                      setState(() {
+                        busy = true;
+                        error = null;
+                      });
+                      try {
+                        await ref
+                            .read(householdRepositoryProvider)
+                            .joinWithCode(user: user, code: code.text);
+                        ref.read(tabIndexProvider.notifier).select(tabToday);
+                        if (dialogContext.mounted) Navigator.pop(dialogContext);
+                      } on InviteNotFound {
+                        setState(() {
+                          busy = false;
+                          error = l10n.invalidCode;
+                        });
+                      } catch (_) {
+                        setState(() {
+                          busy = false;
+                          error = l10n.errorGeneric;
+                        });
+                      }
+                    },
+              child: Text(l10n.join),
+            ),
+          ],
+        ),
+      ),
+    );
+    code.dispose();
+  }
+}
+
+class _HouseholdRow extends ConsumerWidget {
+  const _HouseholdRow({required this.id, required this.active, required this.allIds});
+
+  final String id;
+  final bool active;
+  final List<String> allIds;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final user = ref.watch(authStateProvider).value;
+    final household = ref.watch(householdByIdProvider(id)).value;
+    final membership = ref.watch(membershipByIdProvider(id)).value;
+    final name = household == null || household.name.isEmpty
+        ? l10n.householdFallback
+        : l10n.householdOf(household.name);
+    final role = membership == null
+        ? null
+        : membership.isOwner
+            ? l10n.roleOwner
+            : l10n.roleSitter;
+    final repo = ref.read(householdRepositoryProvider);
+    final isAdmin = household != null && household.adminUid == user?.uid;
+
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: Icon(
+        active ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+        color: Theme.of(context).colorScheme.primary,
+      ),
+      title: Text(name),
+      subtitle: Text([?role, if (active) l10n.activeHousehold].join(' · ')),
+      trailing: active || isAdmin || user == null
+          ? null
+          : IconButton(
+              tooltip: l10n.leaveHousehold,
+              icon: const Icon(Icons.logout),
+              onPressed: () async {
+                final ok = await showDialog<bool>(
+                  context: context,
+                  builder: (dialogContext) => AlertDialog(
+                    title: Text(l10n.leaveHouseholdTitle),
+                    content: Text(l10n.leaveHouseholdBody),
+                    actions: [
+                      TextButton(
+                          onPressed: () => Navigator.pop(dialogContext, false),
+                          child: Text(l10n.cancel)),
+                      FilledButton(
+                          onPressed: () => Navigator.pop(dialogContext, true),
+                          child: Text(l10n.leaveHousehold)),
+                    ],
+                  ),
+                );
+                if (ok != true) return;
+                final active = ref.read(householdIdProvider).value;
+                await repo.leaveHousehold(
+                  uid: user.uid,
+                  householdId: id,
+                  fallbackId: active,
+                );
+              },
+            ),
+      onTap: active || user == null
+          ? null
+          : () {
+              repo.setActiveHousehold(user.uid, id);
+              ref.read(tabIndexProvider.notifier).select(tabToday);
+            },
     );
   }
 }

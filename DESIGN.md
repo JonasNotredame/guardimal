@@ -58,6 +58,7 @@ Place → Hutch → (Kind + count)
 - Brooding overview: all periods (now, planned, finished) with day X of Y, start/end date or number of days
 - Totals of animals per location, specific location and kind; locations and kinds are shown as tiles
 - Onboarding asks only "new household" or "join"; the household name is not asked
+- A person can belong to several households (for example an owner of their own household who is also a sitter elsewhere) and switch between them in Settings
 - Dutch and English
 
 ### Future

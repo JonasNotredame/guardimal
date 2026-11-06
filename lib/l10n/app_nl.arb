@@ -111,6 +111,19 @@
   "todayBrooding": "Aan het broeden",
   "tasksNone": "Geen taken",
   "openSettings": "Instellingen",
+  "householdsTitle": "Huishoudens",
+  "householdOf": "Huishouden van {name}",
+  "@householdOf": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "householdFallback": "Huishouden",
+  "activeHousehold": "Actief",
+  "joinAnotherHousehold": "Deelnemen aan een ander huishouden",
+  "leaveHousehold": "Verlaten",
+  "leaveHouseholdTitle": "Dit huishouden verlaten?",
+  "leaveHouseholdBody": "Je ziet de dieren van dit huishouden niet meer. Met de code kan je later opnieuw deelnemen.",
   "inviteCode": "Uitnodigingscode",
   "join": "Meedoen",
   "invalidCode": "Deze code bestaat niet",
