@@ -83,5 +83,41 @@
   "addKind": "Add animal kind",
   "noPlacesYet": "No places yet. Add your garden or farm, for example.",
   "noKindsYet": "No animal kinds yet. Add chickens or goats, for example.",
-  "household": "Household"
+  "household": "Household",
+  "animals": "Animals",
+  "history": "History",
+  "noAnimalsYet": "No animals in this hutch yet.",
+  "addAnimals": "Add animals",
+  "animalKind": "Kind",
+  "createKindFirst": "First create a kind under 'Kinds'.",
+  "reasonInitial": "Starting count",
+  "reasonBorn": "Born",
+  "reasonDied": "Died",
+  "reasonSold": "Sold",
+  "reasonBought": "Bought",
+  "reasonMoved": "Moved",
+  "reasonOther": "Other reason",
+  "noOtherHutches": "There is no other hutch to move to.",
+  "moveTo": "Move to",
+  "move": "Move",
+  "removeFromHutch": "Remove from hutch",
+  "currentCount": "Now: {count}",
+  "@currentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newCount": "Becomes: {count}",
+  "@newCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whereAreThey": "Where are they?",
+  "notInAnyHutch": "This kind is not in any hutch.",
+  "noHistoryYet": "No changes yet."
 }

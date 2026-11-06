@@ -100,7 +100,15 @@ class CatalogRepository {
         batch.delete(h.reference);
       }
     }
+    final linkField = kind == CatalogKind.kinds ? 'kindId' : 'hutchId';
     for (final ownerId in ownerIds) {
+      if (kind != CatalogKind.places || ownerId != id) {
+        final links =
+            await _household.collection('hutchKinds').where(linkField, isEqualTo: ownerId).get();
+        for (final l in links.docs) {
+          batch.delete(l.reference);
+        }
+      }
       final photos = await _photos.where('ownerId', isEqualTo: ownerId).get();
       for (final p in photos.docs) {
         batch.delete(p.reference);

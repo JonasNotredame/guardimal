@@ -18,3 +18,6 @@ Format: date, decision, reason. Newest at the bottom.
 - 2026-11-06 **Catalog data**: `households/{h}/{places,hutches,kinds}` (hutches carry `parentId` = place) and `households/{h}/photos` (`ownerId`, JPEG `Blob` ≤ 500 KB, resized to 1024 px at quality 70 by image_picker, max 5 per item enforced in the app). Owners write; sitters read only inside their date range (enforced in rules).
 - 2026-11-06 **Writes are not awaited in the UI**: offline Firestore writes only complete after server acknowledgement, so awaiting would hang. Repositories fire and forget with error logging. Only onboarding (create/join household) requires a connection.
 - 2026-11-06 **Deleting a place cascades** to its hutches and photos. When hutch-kind links exist they must be cascaded too.
+
+## Counts via increments plus events
+Counts live in `hutchKinds/{hutchId_kindId}` and change only through `FieldValue.increment`, so concurrent offline edits merge. Each change also writes an immutable `countEvents` doc (delta, reason, who, hutch/kind name snapshots) used for the history screen. Events survive deletes of hutches and kinds; links are removed in cascade.

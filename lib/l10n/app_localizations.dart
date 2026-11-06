@@ -457,6 +457,138 @@ abstract class AppLocalizations {
   /// In nl, this message translates to:
   /// **'Huishouden'**
   String get household;
+
+  /// No description provided for @animals.
+  ///
+  /// In nl, this message translates to:
+  /// **'Dieren'**
+  String get animals;
+
+  /// No description provided for @history.
+  ///
+  /// In nl, this message translates to:
+  /// **'Geschiedenis'**
+  String get history;
+
+  /// No description provided for @noAnimalsYet.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nog geen dieren in dit hok.'**
+  String get noAnimalsYet;
+
+  /// No description provided for @addAnimals.
+  ///
+  /// In nl, this message translates to:
+  /// **'Dieren toevoegen'**
+  String get addAnimals;
+
+  /// No description provided for @animalKind.
+  ///
+  /// In nl, this message translates to:
+  /// **'Diersoort'**
+  String get animalKind;
+
+  /// No description provided for @createKindFirst.
+  ///
+  /// In nl, this message translates to:
+  /// **'Maak eerst een diersoort aan onder \'Diersoorten\'.'**
+  String get createKindFirst;
+
+  /// No description provided for @reasonInitial.
+  ///
+  /// In nl, this message translates to:
+  /// **'Startaantal'**
+  String get reasonInitial;
+
+  /// No description provided for @reasonBorn.
+  ///
+  /// In nl, this message translates to:
+  /// **'Geboren'**
+  String get reasonBorn;
+
+  /// No description provided for @reasonDied.
+  ///
+  /// In nl, this message translates to:
+  /// **'Overleden'**
+  String get reasonDied;
+
+  /// No description provided for @reasonSold.
+  ///
+  /// In nl, this message translates to:
+  /// **'Verkocht'**
+  String get reasonSold;
+
+  /// No description provided for @reasonBought.
+  ///
+  /// In nl, this message translates to:
+  /// **'Gekocht'**
+  String get reasonBought;
+
+  /// No description provided for @reasonMoved.
+  ///
+  /// In nl, this message translates to:
+  /// **'Verplaatst'**
+  String get reasonMoved;
+
+  /// No description provided for @reasonOther.
+  ///
+  /// In nl, this message translates to:
+  /// **'Andere reden'**
+  String get reasonOther;
+
+  /// No description provided for @noOtherHutches.
+  ///
+  /// In nl, this message translates to:
+  /// **'Er is geen ander hok om naartoe te verplaatsen.'**
+  String get noOtherHutches;
+
+  /// No description provided for @moveTo.
+  ///
+  /// In nl, this message translates to:
+  /// **'Verplaatsen naar'**
+  String get moveTo;
+
+  /// No description provided for @move.
+  ///
+  /// In nl, this message translates to:
+  /// **'Verplaatsen'**
+  String get move;
+
+  /// No description provided for @removeFromHutch.
+  ///
+  /// In nl, this message translates to:
+  /// **'Uit hok halen'**
+  String get removeFromHutch;
+
+  /// No description provided for @currentCount.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nu: {count}'**
+  String currentCount(int count);
+
+  /// No description provided for @newCount.
+  ///
+  /// In nl, this message translates to:
+  /// **'Wordt: {count}'**
+  String newCount(int count);
+
+  /// No description provided for @whereAreThey.
+  ///
+  /// In nl, this message translates to:
+  /// **'Waar zitten ze?'**
+  String get whereAreThey;
+
+  /// No description provided for @notInAnyHutch.
+  ///
+  /// In nl, this message translates to:
+  /// **'Deze soort zit in geen enkel hok.'**
+  String get notInAnyHutch;
+
+  /// No description provided for @noHistoryYet.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nog geen wijzigingen.'**
+  String get noHistoryYet;
 }
 
 class _AppLocalizationsDelegate

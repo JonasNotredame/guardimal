@@ -65,8 +65,19 @@ service cloud.firestore {
       }
 
       match /{collection}/{doc} {
-        allow read: if collection in ['places', 'hutches', 'kinds', 'photos'] && canRead(h);
+        allow read: if collection in ['places', 'hutches', 'kinds', 'photos', 'hutchKinds', 'countEvents'] && canRead(h);
         allow write: if collection in ['places', 'hutches', 'kinds'] && isOwner(h);
+      }
+
+      match /hutchKinds/{link} {
+        allow read: if canRead(h);
+        allow create, update: if isOwner(h) && request.resource.data.count >= 0;
+        allow delete: if isOwner(h);
+      }
+
+      match /countEvents/{event} {
+        allow read: if canRead(h);
+        allow create: if isOwner(h);
       }
 
       match /photos/{photo} {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../animals/animals_widgets.dart';
 import 'catalog_repository.dart';
 import 'photo_strip.dart';
 
@@ -107,7 +108,7 @@ class ItemListScreen extends ConsumerWidget {
               children: [
                 for (final item in items)
                   ListTile(
-                    leading: _Thumb(ownerId: item.id, icon: icon),
+                    leading: ItemThumb(ownerId: item.id, icon: icon),
                     title: Text(item.name),
                     subtitle: item.description.isEmpty
                         ? null
@@ -126,8 +127,8 @@ class ItemListScreen extends ConsumerWidget {
   }
 }
 
-class _Thumb extends ConsumerWidget {
-  const _Thumb({required this.ownerId, required this.icon});
+class ItemThumb extends ConsumerWidget {
+  const ItemThumb({super.key, required this.ownerId, required this.icon});
 
   final String ownerId;
   final IconData icon;
@@ -221,7 +222,13 @@ class ItemDetailScreen extends ConsumerWidget {
                     name: result.name, description: result.description, parentId: itemId);
               },
             )
-          : null,
+          : canEdit && kind == CatalogKind.hutches
+              ? FloatingActionButton.extended(
+                  icon: const Icon(Icons.add),
+                  label: Text(l10n.addAnimals),
+                  onPressed: () => showAddAnimalDialog(context, ref, item),
+                )
+              : null,
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
         children: [
@@ -241,7 +248,7 @@ class ItemDetailScreen extends ConsumerWidget {
             for (final hutch in hutches)
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: _Thumb(ownerId: hutch.id, icon: Icons.house_siding),
+                leading: ItemThumb(ownerId: hutch.id, icon: Icons.house_siding),
                 title: Text(hutch.name),
                 subtitle: hutch.description.isEmpty
                     ? null
@@ -255,6 +262,14 @@ class ItemDetailScreen extends ConsumerWidget {
                   ),
                 ),
               ),
+          ],
+          if (kind == CatalogKind.hutches) ...[
+            const SizedBox(height: 24),
+            HutchAnimalsSection(hutch: item),
+          ],
+          if (kind == CatalogKind.kinds) ...[
+            const SizedBox(height: 24),
+            KindWhereSection(kind: item),
           ],
         ],
       ),

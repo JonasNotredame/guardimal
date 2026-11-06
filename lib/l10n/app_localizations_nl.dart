@@ -199,4 +199,76 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get household => 'Huishouden';
+
+  @override
+  String get animals => 'Dieren';
+
+  @override
+  String get history => 'Geschiedenis';
+
+  @override
+  String get noAnimalsYet => 'Nog geen dieren in dit hok.';
+
+  @override
+  String get addAnimals => 'Dieren toevoegen';
+
+  @override
+  String get animalKind => 'Diersoort';
+
+  @override
+  String get createKindFirst =>
+      'Maak eerst een diersoort aan onder \'Diersoorten\'.';
+
+  @override
+  String get reasonInitial => 'Startaantal';
+
+  @override
+  String get reasonBorn => 'Geboren';
+
+  @override
+  String get reasonDied => 'Overleden';
+
+  @override
+  String get reasonSold => 'Verkocht';
+
+  @override
+  String get reasonBought => 'Gekocht';
+
+  @override
+  String get reasonMoved => 'Verplaatst';
+
+  @override
+  String get reasonOther => 'Andere reden';
+
+  @override
+  String get noOtherHutches =>
+      'Er is geen ander hok om naartoe te verplaatsen.';
+
+  @override
+  String get moveTo => 'Verplaatsen naar';
+
+  @override
+  String get move => 'Verplaatsen';
+
+  @override
+  String get removeFromHutch => 'Uit hok halen';
+
+  @override
+  String currentCount(int count) {
+    return 'Nu: $count';
+  }
+
+  @override
+  String newCount(int count) {
+    return 'Wordt: $count';
+  }
+
+  @override
+  String get whereAreThey => 'Waar zitten ze?';
+
+  @override
+  String get notInAnyHutch => 'Deze soort zit in geen enkel hok.';
+
+  @override
+  String get noHistoryYet => 'Nog geen wijzigingen.';
 }

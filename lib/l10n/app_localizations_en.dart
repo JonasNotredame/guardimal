@@ -198,4 +198,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get household => 'Household';
+
+  @override
+  String get animals => 'Animals';
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get noAnimalsYet => 'No animals in this hutch yet.';
+
+  @override
+  String get addAnimals => 'Add animals';
+
+  @override
+  String get animalKind => 'Kind';
+
+  @override
+  String get createKindFirst => 'First create a kind under \'Kinds\'.';
+
+  @override
+  String get reasonInitial => 'Starting count';
+
+  @override
+  String get reasonBorn => 'Born';
+
+  @override
+  String get reasonDied => 'Died';
+
+  @override
+  String get reasonSold => 'Sold';
+
+  @override
+  String get reasonBought => 'Bought';
+
+  @override
+  String get reasonMoved => 'Moved';
+
+  @override
+  String get reasonOther => 'Other reason';
+
+  @override
+  String get noOtherHutches => 'There is no other hutch to move to.';
+
+  @override
+  String get moveTo => 'Move to';
+
+  @override
+  String get move => 'Move';
+
+  @override
+  String get removeFromHutch => 'Remove from hutch';
+
+  @override
+  String currentCount(int count) {
+    return 'Now: $count';
+  }
+
+  @override
+  String newCount(int count) {
+    return 'Becomes: $count';
+  }
+
+  @override
+  String get whereAreThey => 'Where are they?';
+
+  @override
+  String get notInAnyHutch => 'This kind is not in any hutch.';
+
+  @override
+  String get noHistoryYet => 'No changes yet.';
 }

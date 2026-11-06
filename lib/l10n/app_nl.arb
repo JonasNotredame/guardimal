@@ -83,5 +83,41 @@
   "addKind": "Diersoort toevoegen",
   "noPlacesYet": "Nog geen plaatsen. Voeg bijvoorbeeld je tuin of boerderij toe.",
   "noKindsYet": "Nog geen diersoorten. Voeg bijvoorbeeld kippen of geiten toe.",
-  "household": "Huishouden"
+  "household": "Huishouden",
+  "animals": "Dieren",
+  "history": "Geschiedenis",
+  "noAnimalsYet": "Nog geen dieren in dit hok.",
+  "addAnimals": "Dieren toevoegen",
+  "animalKind": "Diersoort",
+  "createKindFirst": "Maak eerst een diersoort aan onder 'Diersoorten'.",
+  "reasonInitial": "Startaantal",
+  "reasonBorn": "Geboren",
+  "reasonDied": "Overleden",
+  "reasonSold": "Verkocht",
+  "reasonBought": "Gekocht",
+  "reasonMoved": "Verplaatst",
+  "reasonOther": "Andere reden",
+  "noOtherHutches": "Er is geen ander hok om naartoe te verplaatsen.",
+  "moveTo": "Verplaatsen naar",
+  "move": "Verplaatsen",
+  "removeFromHutch": "Uit hok halen",
+  "currentCount": "Nu: {count}",
+  "@currentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "newCount": "Wordt: {count}",
+  "@newCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whereAreThey": "Waar zitten ze?",
+  "notInAnyHutch": "Deze soort zit in geen enkel hok.",
+  "noHistoryYet": "Nog geen wijzigingen."
 }
