@@ -24,12 +24,16 @@ class CatalogItem {
     required this.name,
     required this.description,
     this.parentId,
+    this.single = false,
   });
 
   final String id;
   final String name;
   final String description;
   final String? parentId;
+
+  /// Automatically created place when the household has only one location.
+  final bool single;
 }
 
 class Photo {
@@ -54,20 +58,24 @@ class CatalogRepository {
   CollectionReference<Map<String, dynamic>> _col(CatalogKind kind) =>
       _household.collection(kind.path);
 
-  CollectionReference<Map<String, dynamic>> get _photos => _household.collection('photos');
+  CollectionReference<Map<String, dynamic>> get _photos =>
+      _household.collection('photos');
 
   Stream<List<CatalogItem>> watchItems(CatalogKind kind) {
     return _col(kind).snapshots().map((snap) {
-      final items = snap.docs.map((d) {
-        final data = d.data();
-        return CatalogItem(
-          id: d.id,
-          name: data['name'] as String? ?? '',
-          description: data['description'] as String? ?? '',
-          parentId: data['parentId'] as String?,
-        );
-      }).toList()
-        ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+      final items =
+          snap.docs.map((d) {
+            final data = d.data();
+            return CatalogItem(
+              id: d.id,
+              name: data['name'] as String? ?? '',
+              description: data['description'] as String? ?? '',
+              parentId: data['parentId'] as String?,
+              single: data['single'] as bool? ?? false,
+            );
+          }).toList()..sort(
+            (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+          );
       return items;
     });
   }
@@ -78,6 +86,7 @@ class CatalogRepository {
     required String name,
     required String description,
     String? parentId,
+    bool single = false,
   }) {
     final doc = id == null ? _col(kind).doc() : _col(kind).doc(id);
     final data = <String, dynamic>{
@@ -85,6 +94,7 @@ class CatalogRepository {
       'description': description.trim(),
       if (id == null) 'createdAt': FieldValue.serverTimestamp(),
       if (id == null && parentId != null) 'parentId': parentId,
+      if (id == null && single) 'single': true,
     };
     unawaited(doc.set(data, SetOptions(merge: true)).catchError(_logError));
     return doc.id;
@@ -95,7 +105,9 @@ class CatalogRepository {
     final batch = _db.batch();
     final ownerIds = <String>[id];
     if (kind == CatalogKind.places) {
-      final hutches = await _col(CatalogKind.hutches).where('parentId', isEqualTo: id).get();
+      final hutches = await _col(CatalogKind.hutches)
+          .where('parentId', isEqualTo: id)
+          .get();
       for (final h in hutches.docs) {
         ownerIds.add(h.id);
         batch.delete(h.reference);
@@ -104,8 +116,10 @@ class CatalogRepository {
     final linkField = kind == CatalogKind.kinds ? 'kindId' : 'hutchId';
     for (final ownerId in ownerIds) {
       if (kind != CatalogKind.places || ownerId != id) {
-        final links =
-            await _household.collection('hutchKinds').where(linkField, isEqualTo: ownerId).get();
+        final links = await _household
+            .collection('hutchKinds')
+            .where(linkField, isEqualTo: ownerId)
+            .get();
         for (final l in links.docs) {
           batch.delete(l.reference);
         }
@@ -126,21 +140,26 @@ class CatalogRepository {
         return Photo(
           id: d.id,
           bytes: (data['data'] as Blob).bytes,
-          createdAt: (data['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+          createdAt:
+              (data['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
         );
-      }).toList()
-        ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
+      }).toList()..sort((a, b) => a.createdAt.compareTo(b.createdAt));
       return photos;
     });
   }
 
   void addPhoto(String ownerId, Uint8List bytes, String uid) {
-    unawaited(_photos.add({
-      'ownerId': ownerId,
-      'data': Blob(bytes),
-      'createdBy': uid,
-      'createdAt': FieldValue.serverTimestamp(),
-    }).then((_) {}).catchError(_logError));
+    unawaited(
+      _photos
+          .add({
+            'ownerId': ownerId,
+            'data': Blob(bytes),
+            'createdBy': uid,
+            'createdAt': FieldValue.serverTimestamp(),
+          })
+          .then((_) {})
+          .catchError(_logError),
+    );
   }
 
   void deletePhoto(String photoId) {
@@ -156,17 +175,24 @@ final catalogRepositoryProvider = Provider<CatalogRepository?>((ref) {
   return CatalogRepository(ref.watch(firestoreProvider), householdId);
 });
 
-final itemsProvider = StreamProvider.family<List<CatalogItem>, CatalogKind>((ref, kind) {
+final itemsProvider = StreamProvider.family<List<CatalogItem>, CatalogKind>((
+  ref,
+  kind,
+) {
   final repo = ref.watch(catalogRepositoryProvider);
   if (repo == null) return Stream.value(const []);
   return repo.watchItems(kind);
 });
 
-final photosProvider = StreamProvider.family<List<Photo>, String>((ref, ownerId) {
+final photosProvider = StreamProvider.family<List<Photo>, String>((
+  ref,
+  ownerId,
+) {
   final repo = ref.watch(catalogRepositoryProvider);
   if (repo == null) return Stream.value(const []);
   return repo.watchPhotos(ownerId);
 });
 
-final canEditProvider =
-    Provider<bool>((ref) => ref.watch(membershipProvider).value?.isOwner ?? false);
+final canEditProvider = Provider<bool>(
+  (ref) => ref.watch(membershipProvider).value?.isOwner ?? false,
+);
