@@ -296,7 +296,8 @@ Future<void> showBroodEditor(BuildContext context, WidgetRef ref, {Brood? initia
               const SizedBox(height: 12),
               TextField(
                 controller: note,
-                maxLines: 2,
+                minLines: 1,
+            maxLines: 2,
                 textCapitalization: TextCapitalization.sentences,
                 decoration: InputDecoration(labelText: l10n.feedNotes),
               ),

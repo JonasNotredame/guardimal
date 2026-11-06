@@ -126,7 +126,8 @@ Future<_EditorResult?> _showEditor(BuildContext context, BreedingPlan? initial) 
               ),
               TextField(
                 controller: note,
-                maxLines: 2,
+                minLines: 1,
+            maxLines: 2,
                 textCapitalization: TextCapitalization.sentences,
                 decoration: InputDecoration(labelText: l10n.feedNotes),
               ),

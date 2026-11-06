@@ -124,6 +124,7 @@ ThemeData buildAppTheme(Brightness brightness) {
       backgroundColor: card,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      actionsPadding: const EdgeInsets.fromLTRB(24, 16, 24, 20),
     ),
   );
 }

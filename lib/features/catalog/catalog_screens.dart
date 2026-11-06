@@ -43,6 +43,7 @@ Future<ItemFormResult?> showItemForm(
           const SizedBox(height: 12),
           TextField(
             controller: description,
+            minLines: 1,
             maxLines: 3,
             textCapitalization: TextCapitalization.sentences,
             decoration: InputDecoration(labelText: l10n.description),

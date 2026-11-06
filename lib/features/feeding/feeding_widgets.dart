@@ -84,7 +84,8 @@ Future<FeedingPlan?> showPlanEditor(
               const SizedBox(height: 8),
               TextField(
                 controller: notes,
-                maxLines: 3,
+                minLines: 1,
+            maxLines: 3,
                 textCapitalization: TextCapitalization.sentences,
                 decoration: InputDecoration(labelText: l10n.feedNotes),
               ),
