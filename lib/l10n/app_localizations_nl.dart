@@ -120,6 +120,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get eggsSameDayLastYear => 'Zelfde dag vorig jaar';
 
   @override
+  String get eggsSameWeekLastYear => 'Zelfde week vorig jaar';
+
+  @override
+  String get eggsSameMonthLastYear => 'Zelfde maand vorig jaar';
+
+  @override
   String get eggsLastYear => 'Vorig jaar in totaal';
 
   @override

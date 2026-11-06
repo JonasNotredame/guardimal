@@ -36,6 +36,8 @@
   "eggsThisMonth": "Deze maand",
   "eggsThisYear": "Dit jaar",
   "eggsSameDayLastYear": "Zelfde dag vorig jaar",
+  "eggsSameWeekLastYear": "Zelfde week vorig jaar",
+  "eggsSameMonthLastYear": "Zelfde maand vorig jaar",
   "eggsLastYear": "Vorig jaar in totaal",
   "eggsOverview": "Overzicht",
   "periodDay": "Dag",

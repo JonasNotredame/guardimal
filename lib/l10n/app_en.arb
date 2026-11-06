@@ -36,6 +36,8 @@
   "eggsThisMonth": "This month",
   "eggsThisYear": "This year",
   "eggsSameDayLastYear": "Same day last year",
+  "eggsSameWeekLastYear": "Same week last year",
+  "eggsSameMonthLastYear": "Same month last year",
   "eggsLastYear": "Last year in total",
   "eggsOverview": "Overview",
   "periodDay": "Day",

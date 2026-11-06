@@ -59,6 +59,7 @@ class _EggsScreenState extends ConsumerState<EggsScreen> {
     final todayCount = eggsOnDay(days, today);
     final lastYearDay = sameDayLastYear(today);
     final lastYear = DateTime(today.year - 1);
+    final weekLastYear = startOfWeek(lastYearDay);
     final totals = totalsByPeriod(days, _period);
 
     return Scaffold(
@@ -106,6 +107,20 @@ class _EggsScreenState extends ConsumerState<EggsScreen> {
                 value: '${eggsOnDay(days, lastYearDay)}',
                 caption: DateFormat.yMMMd(Localizations.localeOf(context).toString())
                     .format(lastYearDay),
+                accent: sunnyDark,
+              ),
+              StatTile(
+                icon: Icons.history_toggle_off,
+                label: l10n.eggsSameWeekLastYear,
+                value: '${sumRange(days, weekLastYear, weekLastYear.add(const Duration(days: 6)))}',
+                caption: l10n.weekLabel(isoWeekNumber(weekLastYear)) + ' · ${weekLastYear.year}',
+                accent: sunnyDark,
+              ),
+              StatTile(
+                icon: Icons.date_range_outlined,
+                label: l10n.eggsSameMonthLastYear,
+                value: '${sumRange(days, DateTime(lastYearDay.year, lastYearDay.month), DateTime(lastYearDay.year, lastYearDay.month + 1, 0))}',
+                caption: periodLabel(context, EggPeriod.month, lastYearDay),
                 accent: sunnyDark,
               ),
               StatTile(

@@ -120,6 +120,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eggsSameDayLastYear => 'Same day last year';
 
   @override
+  String get eggsSameWeekLastYear => 'Same week last year';
+
+  @override
+  String get eggsSameMonthLastYear => 'Same month last year';
+
+  @override
   String get eggsLastYear => 'Last year in total';
 
   @override

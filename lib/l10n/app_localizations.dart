@@ -314,6 +314,18 @@ abstract class AppLocalizations {
   /// **'Zelfde dag vorig jaar'**
   String get eggsSameDayLastYear;
 
+  /// No description provided for @eggsSameWeekLastYear.
+  ///
+  /// In nl, this message translates to:
+  /// **'Zelfde week vorig jaar'**
+  String get eggsSameWeekLastYear;
+
+  /// No description provided for @eggsSameMonthLastYear.
+  ///
+  /// In nl, this message translates to:
+  /// **'Zelfde maand vorig jaar'**
+  String get eggsSameMonthLastYear;
+
   /// No description provided for @eggsLastYear.
   ///
   /// In nl, this message translates to:
