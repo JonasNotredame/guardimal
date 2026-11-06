@@ -330,6 +330,7 @@ class _HouseholdsSection extends ConsumerWidget {
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
+        scrollable: true,
           title: Text(l10n.joinAnotherHousehold),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -422,6 +423,7 @@ class _HouseholdRow extends ConsumerWidget {
                 final ok = await showDialog<bool>(
                   context: context,
                   builder: (dialogContext) => AlertDialog(
+        scrollable: true,
                     title: Text(l10n.leaveHouseholdTitle),
                     content: Text(l10n.leaveHouseholdBody),
                     actions: [

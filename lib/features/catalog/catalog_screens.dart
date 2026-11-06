@@ -29,6 +29,7 @@ Future<ItemFormResult?> showItemForm(
   return showDialog<ItemFormResult>(
     context: context,
     builder: (dialogContext) => AlertDialog(
+        scrollable: true,
       title: Text(title),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -325,6 +326,7 @@ class ItemDetailScreen extends ConsumerWidget {
                 final confirmed = await showDialog<bool>(
                   context: context,
                   builder: (dialogContext) => AlertDialog(
+        scrollable: true,
                     title: Text(l10n.deleteConfirmTitle(item.name)),
                     content: Text(
                       isPlace ? l10n.deletePlaceWarning : l10n.deleteWarning,

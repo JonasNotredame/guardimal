@@ -16,6 +16,7 @@ class InfoButton extends StatelessWidget {
       onPressed: () => showDialog<void>(
         context: context,
         builder: (dialogContext) => AlertDialog(
+        scrollable: true,
           content: Text(text),
           actions: [
             TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l10n.close)),

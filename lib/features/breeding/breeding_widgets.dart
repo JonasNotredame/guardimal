@@ -86,6 +86,7 @@ Future<_EditorResult?> _showEditor(BuildContext context, BreedingPlan? initial) 
     context: context,
     builder: (dialogContext) => StatefulBuilder(
       builder: (context, setState) => AlertDialog(
+        scrollable: true,
         title: Text(l10n.breeding),
         content: SingleChildScrollView(
           child: Column(

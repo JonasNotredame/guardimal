@@ -242,6 +242,7 @@ Future<void> showEggEditor(BuildContext context, WidgetRef ref, DateTime day, in
     context: context,
     builder: (dialogContext) => StatefulBuilder(
       builder: (context, setState) => AlertDialog(
+        scrollable: true,
         title: Text(periodLabel(context, EggPeriod.day, day)),
         content: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

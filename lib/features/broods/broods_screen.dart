@@ -173,6 +173,7 @@ Future<void> showBroodEditor(BuildContext context, WidgetRef ref, {Brood? initia
     await showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
+        scrollable: true,
         content: Text(l10n.createKindFirstShort),
         actions: [
           TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l10n.close)),
@@ -195,6 +196,7 @@ Future<void> showBroodEditor(BuildContext context, WidgetRef ref, {Brood? initia
     context: context,
     builder: (dialogContext) => StatefulBuilder(
       builder: (context, setState) => AlertDialog(
+        scrollable: true,
         title: Text(initial == null ? l10n.addBrood : l10n.editBrood),
         content: SingleChildScrollView(
           child: Column(

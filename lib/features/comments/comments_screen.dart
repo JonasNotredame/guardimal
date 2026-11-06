@@ -36,6 +36,7 @@ class _CommentsScreenState extends ConsumerState<CommentsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
+        scrollable: true,
         content: Text(c.text, maxLines: 4, overflow: TextOverflow.ellipsis),
         actions: [
           TextButton(

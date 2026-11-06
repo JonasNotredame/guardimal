@@ -79,6 +79,7 @@ Future<void> showAddAnimalDialog(BuildContext context, WidgetRef ref, CatalogIte
     context: context,
     builder: (dialogContext) => StatefulBuilder(
       builder: (context, setState) => AlertDialog(
+        scrollable: true,
         title: Text(l10n.addAnimals),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -255,6 +256,7 @@ class _CountSheetState extends ConsumerState<_CountSheet> {
       await showDialog<void>(
         context: context,
         builder: (dialogContext) => AlertDialog(
+        scrollable: true,
           content: Text(l10n.noOtherHutches),
           actions: [
             TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l10n.close)),
@@ -270,6 +272,7 @@ class _CountSheetState extends ConsumerState<_CountSheet> {
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
+        scrollable: true,
           title: Text(l10n.moveTo),
           content: Column(
             mainAxisSize: MainAxisSize.min,
