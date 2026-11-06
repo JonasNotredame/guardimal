@@ -35,3 +35,6 @@ Plans live in `feedingPlans`: doc id = kind id (default) or `hutchId_kindId` (hu
 ## Naming and inline kinds
 - UI names: "Plaats" -> "Locatie" and "Hok" -> "Specifieke locatie" (EN: Location / Specific location). Code keeps place/hutch.
 - Adding animals: the kind dropdown has a "+ Diersoort toevoegen" option that creates the kind inline (name only) and then adds the animals.
+
+## Logo
+- App icon: cartoon chicken on a plain grass field (`assets/icon/logo.svg`, rendered to `logo.png`). Generated with `dart run flutter_launcher_icons` (config in `flutter_launcher_icons.yaml`).
