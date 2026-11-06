@@ -44,24 +44,27 @@ Future<FeedingPlan?> showPlanEditor(
       builder: (context, setState) => AlertDialog(
         scrollable: true,
         title: Text(title),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              TextField(
-                controller: food,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(labelText: l10n.feedFood),
-              ),
-              TextField(
-                controller: amount,
-                decoration: InputDecoration(labelText: l10n.feedAmount, hintText: l10n.feedAmountHint),
-              ),
-              const SizedBox(height: 16),
-              Text(l10n.feedTimes, style: Theme.of(context).textTheme.labelLarge),
-              Wrap(
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              controller: food,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(labelText: l10n.feedFood),
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: amount,
+              decoration:
+                  InputDecoration(labelText: l10n.feedAmount, hintText: l10n.feedAmountHint),
+            ),
+            const SizedBox(height: 16),
+            InputDecorator(
+              decoration: InputDecoration(labelText: l10n.feedTimes),
+              child: Wrap(
                 spacing: 8,
+                runSpacing: 4,
                 children: [
                   for (final t in times)
                     InputChip(label: Text(t), onDeleted: () => setState(() => times.remove(t))),
@@ -81,16 +84,16 @@ Future<FeedingPlan?> showPlanEditor(
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: notes,
-                minLines: 1,
-            maxLines: 3,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(labelText: l10n.feedNotes),
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: notes,
+              minLines: 1,
+              maxLines: 3,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(labelText: l10n.feedNotes),
+            ),
+          ],
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l10n.cancel)),

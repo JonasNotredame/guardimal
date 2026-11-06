@@ -4,7 +4,7 @@
   "welcome": "Welcome to the farm",
   "places": "Locations",
   "hutches": "Specific locations",
-  "animalKinds": "Animal kinds",
+  "animalKinds": "Animals",
   "today": "Today",
   "signInTitle": "Sign in",
   "signInWithGoogle": "Continue with Google",
@@ -107,7 +107,7 @@
   "broodWhere": "Specific location (optional)",
   "broodNoLocation": "None",
   "broodHint": "Choose the number of days or the end date. The other one adjusts automatically.",
-  "createKindFirstShort": "Create an animal kind first.",
+  "createKindFirstShort": "Create an animal first.",
   "todayTasks": "Tasks",
   "todayEggs": "Eggs",
   "todayBrooding": "Brooding",
@@ -185,7 +185,7 @@
       "count": {"type": "int"}
     }
   },
-  "openKind": "Everything about this kind",
+  "openKind": "Everything about this animal",
   "openLocation": "View this specific location",
   "description": "Description",
   "save": "Save",
@@ -218,16 +218,16 @@
   "addHutch": "Add specific location",
   "noHutchesYet": "No specific locations in this location yet.",
   "addPlace": "Add location",
-  "addKind": "Add animal kind",
+  "addKind": "Add animal",
   "noPlacesYet": "No locations yet. Add your garden or farm, for example.",
-  "noKindsYet": "No animal kinds yet. Add chickens or goats, for example.",
+  "noKindsYet": "No animals yet. Add chickens or goats, for example.",
   "household": "Household",
   "animals": "Animals",
   "history": "History",
   "noAnimalsYet": "No animals at this specific location yet.",
   "addAnimals": "Add animals",
-  "animalKind": "Kind",
-  "createKindFirst": "First create a kind under 'Kinds'.",
+  "animalKind": "Animal",
+  "createKindFirst": "First create an animal under 'Animals'.",
   "reasonInitial": "Starting count",
   "reasonBorn": "Born",
   "reasonDied": "Died",
@@ -256,7 +256,7 @@
     }
   },
   "whereAreThey": "Where are they?",
-  "notInAnyHutch": "This kind is not at any location.",
+  "notInAnyHutch": "This animal is not at any location.",
   "noHistoryYet": "No changes yet.",
   "feedingPlan": "Feeding plan",
   "noFeedingPlan": "No feeding plan yet.",
@@ -267,7 +267,7 @@
   "addTime": "Add time",
   "feedNotes": "Notes (water, medication, do not give...)",
   "feedingForThisHutch": "Feeding plan for this specific location",
-  "nothingToFeed": "Nothing to feed. Set a feeding plan with times on a kind.",
+  "nothingToFeed": "Nothing to feed. Set a feeding plan with times on an animal.",
   "doneBy": "done by {name}",
   "@doneBy": {
     "placeholders": {
@@ -306,5 +306,8 @@
   "yes": "Yes",
   "no": "No",
   "defaultPlaceName": "Home",
-  "addOtherAddress": "Add another address"
+  "addOtherAddress": "Add another address",
+  "checkEveryLabel": "Check",
+  "everyDays": "Every {days} days",
+  "@everyDays": {"placeholders": {"days": {"type": "int"}}}
 }

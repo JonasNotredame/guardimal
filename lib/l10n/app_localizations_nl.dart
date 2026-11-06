@@ -22,7 +22,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get hutches => 'Specifieke locaties';
 
   @override
-  String get animalKinds => 'Diersoorten';
+  String get animalKinds => 'Dieren';
 
   @override
   String get today => 'Vandaag';
@@ -263,7 +263,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Kies het aantal dagen of de einddatum. Het andere wordt automatisch aangepast.';
 
   @override
-  String get createKindFirstShort => 'Maak eerst een diersoort aan.';
+  String get createKindFirstShort => 'Maak eerst een dier aan.';
 
   @override
   String get todayTasks => 'Taken';
@@ -439,7 +439,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get openKind => 'Alles over deze diersoort';
+  String get openKind => 'Alles over dit dier';
 
   @override
   String get openLocation => 'Bekijk deze specifieke locatie';
@@ -492,7 +492,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get addPlace => 'Locatie toevoegen';
 
   @override
-  String get addKind => 'Diersoort toevoegen';
+  String get addKind => 'Dier toevoegen';
 
   @override
   String get noPlacesYet =>
@@ -500,7 +500,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get noKindsYet =>
-      'Nog geen diersoorten. Voeg bijvoorbeeld kippen of geiten toe.';
+      'Nog geen dieren. Voeg bijvoorbeeld kippen of geiten toe.';
 
   @override
   String get household => 'Huishouden';
@@ -518,11 +518,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get addAnimals => 'Dieren toevoegen';
 
   @override
-  String get animalKind => 'Diersoort';
+  String get animalKind => 'Dier';
 
   @override
-  String get createKindFirst =>
-      'Maak eerst een diersoort aan onder \'Diersoorten\'.';
+  String get createKindFirst => 'Maak eerst een dier aan onder \'Dieren\'.';
 
   @override
   String get reasonInitial => 'Startaantal';
@@ -572,7 +571,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get whereAreThey => 'Waar zitten ze?';
 
   @override
-  String get notInAnyHutch => 'Deze soort zit op geen enkele locatie.';
+  String get notInAnyHutch => 'Dit dier zit op geen enkele locatie.';
 
   @override
   String get noHistoryYet => 'Nog geen wijzigingen.';
@@ -606,7 +605,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get nothingToFeed =>
-      'Niets te voeren. Stel een voerschema met tijdstippen in bij een diersoort.';
+      'Niets te voeren. Stel een voerschema met tijdstippen in bij een dier.';
 
   @override
   String doneBy(String name) {
@@ -667,4 +666,12 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get addOtherAddress => 'Nog een adres toevoegen';
+
+  @override
+  String get checkEveryLabel => 'Controleren';
+
+  @override
+  String everyDays(int days) {
+    return 'Elke $days dagen';
+  }
 }

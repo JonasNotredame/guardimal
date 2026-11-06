@@ -22,7 +22,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hutches => 'Specific locations';
 
   @override
-  String get animalKinds => 'Animal kinds';
+  String get animalKinds => 'Animals';
 
   @override
   String get today => 'Today';
@@ -263,7 +263,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose the number of days or the end date. The other one adjusts automatically.';
 
   @override
-  String get createKindFirstShort => 'Create an animal kind first.';
+  String get createKindFirstShort => 'Create an animal first.';
 
   @override
   String get todayTasks => 'Tasks';
@@ -438,7 +438,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get openKind => 'Everything about this kind';
+  String get openKind => 'Everything about this animal';
 
   @override
   String get openLocation => 'View this specific location';
@@ -491,7 +491,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addPlace => 'Add location';
 
   @override
-  String get addKind => 'Add animal kind';
+  String get addKind => 'Add animal';
 
   @override
   String get noPlacesYet =>
@@ -499,7 +499,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noKindsYet =>
-      'No animal kinds yet. Add chickens or goats, for example.';
+      'No animals yet. Add chickens or goats, for example.';
 
   @override
   String get household => 'Household';
@@ -517,10 +517,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addAnimals => 'Add animals';
 
   @override
-  String get animalKind => 'Kind';
+  String get animalKind => 'Animal';
 
   @override
-  String get createKindFirst => 'First create a kind under \'Kinds\'.';
+  String get createKindFirst => 'First create an animal under \'Animals\'.';
 
   @override
   String get reasonInitial => 'Starting count';
@@ -570,7 +570,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whereAreThey => 'Where are they?';
 
   @override
-  String get notInAnyHutch => 'This kind is not at any location.';
+  String get notInAnyHutch => 'This animal is not at any location.';
 
   @override
   String get noHistoryYet => 'No changes yet.';
@@ -604,7 +604,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nothingToFeed =>
-      'Nothing to feed. Set a feeding plan with times on a kind.';
+      'Nothing to feed. Set a feeding plan with times on an animal.';
 
   @override
   String doneBy(String name) {
@@ -665,4 +665,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addOtherAddress => 'Add another address';
+
+  @override
+  String get checkEveryLabel => 'Check';
+
+  @override
+  String everyDays(int days) {
+    return 'Every $days days';
+  }
 }

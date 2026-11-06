@@ -125,7 +125,7 @@ abstract class AppLocalizations {
   /// No description provided for @animalKinds.
   ///
   /// In nl, this message translates to:
-  /// **'Diersoorten'**
+  /// **'Dieren'**
   String get animalKinds;
 
   /// No description provided for @today.
@@ -521,7 +521,7 @@ abstract class AppLocalizations {
   /// No description provided for @createKindFirstShort.
   ///
   /// In nl, this message translates to:
-  /// **'Maak eerst een diersoort aan.'**
+  /// **'Maak eerst een dier aan.'**
   String get createKindFirstShort;
 
   /// No description provided for @todayTasks.
@@ -851,7 +851,7 @@ abstract class AppLocalizations {
   /// No description provided for @openKind.
   ///
   /// In nl, this message translates to:
-  /// **'Alles over deze diersoort'**
+  /// **'Alles over dit dier'**
   String get openKind;
 
   /// No description provided for @openLocation.
@@ -947,7 +947,7 @@ abstract class AppLocalizations {
   /// No description provided for @addKind.
   ///
   /// In nl, this message translates to:
-  /// **'Diersoort toevoegen'**
+  /// **'Dier toevoegen'**
   String get addKind;
 
   /// No description provided for @noPlacesYet.
@@ -959,7 +959,7 @@ abstract class AppLocalizations {
   /// No description provided for @noKindsYet.
   ///
   /// In nl, this message translates to:
-  /// **'Nog geen diersoorten. Voeg bijvoorbeeld kippen of geiten toe.'**
+  /// **'Nog geen dieren. Voeg bijvoorbeeld kippen of geiten toe.'**
   String get noKindsYet;
 
   /// No description provided for @household.
@@ -995,13 +995,13 @@ abstract class AppLocalizations {
   /// No description provided for @animalKind.
   ///
   /// In nl, this message translates to:
-  /// **'Diersoort'**
+  /// **'Dier'**
   String get animalKind;
 
   /// No description provided for @createKindFirst.
   ///
   /// In nl, this message translates to:
-  /// **'Maak eerst een diersoort aan onder \'Diersoorten\'.'**
+  /// **'Maak eerst een dier aan onder \'Dieren\'.'**
   String get createKindFirst;
 
   /// No description provided for @reasonInitial.
@@ -1091,7 +1091,7 @@ abstract class AppLocalizations {
   /// No description provided for @notInAnyHutch.
   ///
   /// In nl, this message translates to:
-  /// **'Deze soort zit op geen enkele locatie.'**
+  /// **'Dit dier zit op geen enkele locatie.'**
   String get notInAnyHutch;
 
   /// No description provided for @noHistoryYet.
@@ -1157,7 +1157,7 @@ abstract class AppLocalizations {
   /// No description provided for @nothingToFeed.
   ///
   /// In nl, this message translates to:
-  /// **'Niets te voeren. Stel een voerschema met tijdstippen in bij een diersoort.'**
+  /// **'Niets te voeren. Stel een voerschema met tijdstippen in bij een dier.'**
   String get nothingToFeed;
 
   /// No description provided for @doneBy.
@@ -1267,6 +1267,18 @@ abstract class AppLocalizations {
   /// In nl, this message translates to:
   /// **'Nog een adres toevoegen'**
   String get addOtherAddress;
+
+  /// No description provided for @checkEveryLabel.
+  ///
+  /// In nl, this message translates to:
+  /// **'Controleren'**
+  String get checkEveryLabel;
+
+  /// No description provided for @everyDays.
+  ///
+  /// In nl, this message translates to:
+  /// **'Elke {days} dagen'**
+  String everyDays(int days);
 }
 
 class _AppLocalizationsDelegate

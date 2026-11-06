@@ -62,3 +62,6 @@ De Locaties-tab toont altijd de specifieke locaties van het gekozen adres. Bij m
 
 ## Database changes must stay backward compatible
 De eigenaar verstuurt updates via APK; oude data moet blijven werken. Daarom alleen additieve wijzigingen (optionele velden met default, nieuwe collecties), geen hernoemen/verwijderen/hertypen. Zie docs/GUIDELINES.md.
+
+## Broeden simpel houden, "Dieren" i.p.v. "Diersoorten"
+Broeden vraagt enkel een dier, een startdatum en een aantal dagen (einddatum wordt berekend). Locatie, aantal eieren en notitie staan niet meer in de editor (bestaande data blijft behouden). De UI noemt een soort gewoon "dier". Invoervelden in popups gebruiken `PickerField` en `StepperField` met het label in de rand.

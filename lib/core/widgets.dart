@@ -134,3 +134,78 @@ class TileGrid extends StatelessWidget {
     return Column(children: rows);
   }
 }
+
+/// Read-only field with its label in the border; tapping opens a picker.
+class PickerField extends StatelessWidget {
+  const PickerField({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.onTap,
+    this.icon = Icons.calendar_today_outlined,
+  });
+
+  final String label;
+  final String value;
+  final VoidCallback onTap;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: onTap,
+      child: InputDecorator(
+        decoration: InputDecoration(labelText: label, suffixIcon: Icon(icon)),
+        child: Text(value, style: Theme.of(context).textTheme.bodyLarge),
+      ),
+    );
+  }
+}
+
+/// Number field with minus and plus buttons and its label in the border.
+class StepperField extends StatelessWidget {
+  const StepperField({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.onChanged,
+    this.min = 1,
+    this.max,
+    this.format,
+  });
+
+  final String label;
+  final int value;
+  final int min;
+  final int? max;
+  final String Function(int value)? format;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return InputDecorator(
+      decoration: InputDecoration(
+        labelText: label,
+        contentPadding: const EdgeInsets.fromLTRB(16, 4, 8, 4),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(format?.call(value) ?? '$value',
+                style: Theme.of(context).textTheme.bodyLarge),
+          ),
+          IconButton.filledTonal(
+            icon: const Icon(Icons.remove),
+            onPressed: value > min ? () => onChanged(value - 1) : null,
+          ),
+          const SizedBox(width: 4),
+          IconButton.filledTonal(
+            icon: const Icon(Icons.add),
+            onPressed: max == null || value < max! ? () => onChanged(value + 1) : null,
+          ),
+        ],
+      ),
+    );
+  }
+}

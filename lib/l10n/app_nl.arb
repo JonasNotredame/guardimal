@@ -4,7 +4,7 @@
   "welcome": "Welkom op de boerderij",
   "places": "Locaties",
   "hutches": "Specifieke locaties",
-  "animalKinds": "Diersoorten",
+  "animalKinds": "Dieren",
   "today": "Vandaag",
   "signInTitle": "Inloggen",
   "signInWithGoogle": "Verder met Google",
@@ -107,7 +107,7 @@
   "broodWhere": "Specifieke locatie (optioneel)",
   "broodNoLocation": "Geen",
   "broodHint": "Kies het aantal dagen of de einddatum. Het andere wordt automatisch aangepast.",
-  "createKindFirstShort": "Maak eerst een diersoort aan.",
+  "createKindFirstShort": "Maak eerst een dier aan.",
   "todayTasks": "Taken",
   "todayEggs": "Eieren",
   "todayBrooding": "Aan het broeden",
@@ -185,7 +185,7 @@
       "count": {"type": "int"}
     }
   },
-  "openKind": "Alles over deze diersoort",
+  "openKind": "Alles over dit dier",
   "openLocation": "Bekijk deze specifieke locatie",
   "description": "Omschrijving",
   "save": "Opslaan",
@@ -218,16 +218,16 @@
   "addHutch": "Specifieke locatie toevoegen",
   "noHutchesYet": "Nog geen specifieke locaties in deze locatie.",
   "addPlace": "Locatie toevoegen",
-  "addKind": "Diersoort toevoegen",
+  "addKind": "Dier toevoegen",
   "noPlacesYet": "Nog geen locaties. Voeg bijvoorbeeld je tuin of boerderij toe.",
-  "noKindsYet": "Nog geen diersoorten. Voeg bijvoorbeeld kippen of geiten toe.",
+  "noKindsYet": "Nog geen dieren. Voeg bijvoorbeeld kippen of geiten toe.",
   "household": "Huishouden",
   "animals": "Dieren",
   "history": "Geschiedenis",
   "noAnimalsYet": "Nog geen dieren op deze specifieke locatie.",
   "addAnimals": "Dieren toevoegen",
-  "animalKind": "Diersoort",
-  "createKindFirst": "Maak eerst een diersoort aan onder 'Diersoorten'.",
+  "animalKind": "Dier",
+  "createKindFirst": "Maak eerst een dier aan onder 'Dieren'.",
   "reasonInitial": "Startaantal",
   "reasonBorn": "Geboren",
   "reasonDied": "Overleden",
@@ -256,7 +256,7 @@
     }
   },
   "whereAreThey": "Waar zitten ze?",
-  "notInAnyHutch": "Deze soort zit op geen enkele locatie.",
+  "notInAnyHutch": "Dit dier zit op geen enkele locatie.",
   "noHistoryYet": "Nog geen wijzigingen.",
   "feedingPlan": "Voerschema",
   "noFeedingPlan": "Nog geen voerschema.",
@@ -267,7 +267,7 @@
   "addTime": "Tijd toevoegen",
   "feedNotes": "Opmerkingen (water, medicatie, niet geven...)",
   "feedingForThisHutch": "Voerschema voor deze specifieke locatie",
-  "nothingToFeed": "Niets te voeren. Stel een voerschema met tijdstippen in bij een diersoort.",
+  "nothingToFeed": "Niets te voeren. Stel een voerschema met tijdstippen in bij een dier.",
   "doneBy": "gedaan door {name}",
   "@doneBy": {
     "placeholders": {
@@ -306,5 +306,8 @@
   "yes": "Ja",
   "no": "Nee",
   "defaultPlaceName": "Thuis",
-  "addOtherAddress": "Nog een adres toevoegen"
+  "addOtherAddress": "Nog een adres toevoegen",
+  "checkEveryLabel": "Controleren",
+  "everyDays": "Elke {days} dagen",
+  "@everyDays": {"placeholders": {"days": {"type": "int"}}}
 }

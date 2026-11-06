@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../../core/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
@@ -88,51 +90,44 @@ Future<_EditorResult?> _showEditor(BuildContext context, BreedingPlan? initial) 
       builder: (context, setState) => AlertDialog(
         scrollable: true,
         title: Text(l10n.breeding),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.breedingStart),
-                trailing: Text(_dayMonth(context, start.month, start.day)),
-                onTap: () async {
-                  final p = await pick(context, start);
-                  if (p != null) setState(() => start = p);
-                },
-              ),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.breedingEnd),
-                trailing: Text(_dayMonth(context, end.month, end.day)),
-                onTap: () async {
-                  final p = await pick(context, end);
-                  if (p != null) setState(() => end = p);
-                },
-              ),
-              Row(
-                children: [
-                  Expanded(child: Text(l10n.checkEveryDays(interval))),
-                  IconButton(
-                    icon: const Icon(Icons.remove_circle_outline),
-                    onPressed: interval > 1 ? () => setState(() => interval--) : null,
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.add_circle_outline),
-                    onPressed: interval < 60 ? () => setState(() => interval++) : null,
-                  ),
-                ],
-              ),
-              TextField(
-                controller: note,
-                minLines: 1,
-            maxLines: 2,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(labelText: l10n.feedNotes),
-              ),
-            ],
-          ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            PickerField(
+              label: l10n.breedingStart,
+              value: _dayMonth(context, start.month, start.day),
+              onTap: () async {
+                final p = await pick(context, start);
+                if (p != null) setState(() => start = p);
+              },
+            ),
+            const SizedBox(height: 16),
+            PickerField(
+              label: l10n.breedingEnd,
+              value: _dayMonth(context, end.month, end.day),
+              onTap: () async {
+                final p = await pick(context, end);
+                if (p != null) setState(() => end = p);
+              },
+            ),
+            const SizedBox(height: 16),
+            StepperField(
+              label: l10n.checkEveryLabel,
+              value: interval,
+              max: 60,
+              format: l10n.everyDays,
+              onChanged: (v) => setState(() => interval = v),
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: note,
+              minLines: 1,
+              maxLines: 2,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(labelText: l10n.feedNotes),
+            ),
+          ],
         ),
         actions: [
           if (initial != null)

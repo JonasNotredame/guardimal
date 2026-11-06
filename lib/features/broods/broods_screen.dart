@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/theme.dart';
+import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
-import '../animals/animals_widgets.dart';
 import '../catalog/catalog_repository.dart';
 import '../catalog/catalog_screens.dart';
 import '../eggs/egg_stats.dart';
@@ -25,10 +25,7 @@ class BroodTile extends ConsumerWidget {
     final today = DateTime.now();
     final status = brood.statusOn(today);
     final kinds = ref.watch(itemsProvider(CatalogKind.kinds)).value ?? const <CatalogItem>[];
-    final hutches = ref.watch(itemsProvider(CatalogKind.hutches)).value ?? const <CatalogItem>[];
-    final places = ref.watch(itemsProvider(CatalogKind.places)).value ?? const <CatalogItem>[];
     final kind = kinds.where((k) => k.id == brood.kindId).firstOrNull;
-    final hutch = hutches.where((h) => h.id == brood.hutchId).firstOrNull;
     final canEdit = ref.watch(canEditProvider);
 
     final dayNumber = brood.dayNumberOn(today);
@@ -37,12 +34,9 @@ class BroodTile extends ConsumerWidget {
       BroodStatus.upcoming => l10n.broodStartsIn(brood.daysUntilStartOn(today)),
       BroodStatus.finished => l10n.broodDaysTotal(brood.days),
     };
-    final details = [
-      l10n.broodPeriod(fmt.format(brood.start), fmt.format(brood.end)),
-      if (status == BroodStatus.active) l10n.broodDaysLeft(brood.daysLeftOn(today)),
-      if (brood.eggs != null) l10n.eggsCount(brood.eggs!),
-      if (hutch != null) hutchLabel(hutch, places),
-    ].join(' · ');
+    final details = status == BroodStatus.active
+        ? l10n.broodDaysLeft(brood.daysLeftOn(today))
+        : l10n.broodPeriod(fmt.format(brood.start), fmt.format(brood.end));
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -86,14 +80,8 @@ class BroodTile extends ConsumerWidget {
                   ),
                 ),
               ],
-              if (!compact || status != BroodStatus.active) ...[
-                const SizedBox(height: 8),
-                Text(details, style: theme.textTheme.bodySmall),
-              ],
-              if (!compact && brood.note.isNotEmpty) ...[
-                const SizedBox(height: 4),
-                Text(brood.note, style: theme.textTheme.bodyMedium),
-              ],
+              const SizedBox(height: 8),
+              Text(details, style: theme.textTheme.bodySmall),
             ],
           ),
         ),
@@ -163,8 +151,6 @@ class BroodsScreen extends ConsumerWidget {
 Future<void> showBroodEditor(BuildContext context, WidgetRef ref, {Brood? initial}) async {
   final l10n = AppLocalizations.of(context);
   final kinds = ref.read(itemsProvider(CatalogKind.kinds)).value ?? const <CatalogItem>[];
-  final hutches = ref.read(itemsProvider(CatalogKind.hutches)).value ?? const <CatalogItem>[];
-  final places = ref.read(itemsProvider(CatalogKind.places)).value ?? const <CatalogItem>[];
   final repo = ref.read(broodsRepositoryProvider);
   final locale = Localizations.localeOf(context).toString();
   final fmt = DateFormat.yMMMd(locale);
@@ -185,12 +171,9 @@ Future<void> showBroodEditor(BuildContext context, WidgetRef ref, {Brood? initia
   if (!context.mounted) return;
 
   var kindId = initial?.kindId ?? kinds.first.id;
-  String? hutchId = initial?.hutchId;
   var start = initial?.start ?? dateOnly(DateTime.now());
   var days = initial?.days ?? 21;
   var end = initial?.end ?? endFromDays(start, days);
-  final eggs = TextEditingController(text: initial?.eggs?.toString() ?? '');
-  final note = TextEditingController(text: initial?.note ?? '');
 
   final result = await showDialog<bool>(
     context: context,
@@ -198,111 +181,51 @@ Future<void> showBroodEditor(BuildContext context, WidgetRef ref, {Brood? initia
       builder: (context, setState) => AlertDialog(
         scrollable: true,
         title: Text(initial == null ? l10n.addBrood : l10n.editBrood),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              DropdownButtonFormField<String>(
-                initialValue: kindId,
-                isExpanded: true,
-                decoration: InputDecoration(labelText: l10n.animalKind),
-                items: [
-                  for (final k in kinds) DropdownMenuItem(value: k.id, child: Text(k.name)),
-                ],
-                onChanged: (v) => setState(() => kindId = v ?? kindId),
-              ),
-              const SizedBox(height: 12),
-              DropdownButtonFormField<String?>(
-                initialValue: hutchId,
-                isExpanded: true,
-                decoration: InputDecoration(labelText: l10n.broodWhere),
-                items: [
-                  DropdownMenuItem<String?>(value: null, child: Text(l10n.broodNoLocation)),
-                  for (final h in hutches)
-                    DropdownMenuItem<String?>(
-                      value: h.id,
-                      child: Text(hutchLabel(h, places), overflow: TextOverflow.ellipsis),
-                    ),
-                ],
-                onChanged: (v) => setState(() => hutchId = v),
-              ),
-              const SizedBox(height: 8),
-              Text(l10n.broodHint, style: Theme.of(context).textTheme.bodySmall),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.broodStart),
-                trailing: Text(fmt.format(start)),
-                onTap: () async {
-                  final p = await showDatePicker(
-                    context: context,
-                    initialDate: start,
-                    firstDate: DateTime(2020),
-                    lastDate: DateTime(2100),
-                  );
-                  if (p != null) {
-                    setState(() {
-                      start = p;
-                      end = endFromDays(start, days);
-                    });
-                  }
-                },
-              ),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.broodEnd),
-                trailing: Text(fmt.format(end)),
-                onTap: () async {
-                  final p = await showDatePicker(
-                    context: context,
-                    initialDate: end.isBefore(start) ? start : end,
-                    firstDate: start,
-                    lastDate: DateTime(2100),
-                  );
-                  if (p != null) {
-                    setState(() {
-                      end = p;
-                      days = daysBetween(start, end);
-                    });
-                  }
-                },
-              ),
-              Row(
-                children: [
-                  Expanded(child: Text('${l10n.broodDays}: $days')),
-                  IconButton(
-                    icon: const Icon(Icons.remove_circle_outline),
-                    onPressed: days > 1
-                        ? () => setState(() {
-                              days--;
-                              end = endFromDays(start, days);
-                            })
-                        : null,
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.add_circle_outline),
-                    onPressed: () => setState(() {
-                      days++;
-                      end = endFromDays(start, days);
-                    }),
-                  ),
-                ],
-              ),
-              TextField(
-                controller: eggs,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: l10n.broodEggs),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: note,
-                minLines: 1,
-            maxLines: 2,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(labelText: l10n.feedNotes),
-              ),
-            ],
-          ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            DropdownButtonFormField<String>(
+              initialValue: kindId,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: l10n.animalKind),
+              items: [
+                for (final k in kinds) DropdownMenuItem(value: k.id, child: Text(k.name)),
+              ],
+              onChanged: (v) => setState(() => kindId = v ?? kindId),
+            ),
+            const SizedBox(height: 16),
+            PickerField(
+              label: l10n.broodStart,
+              value: fmt.format(start),
+              onTap: () async {
+                final p = await showDatePicker(
+                  context: context,
+                  initialDate: start,
+                  firstDate: DateTime(2020),
+                  lastDate: DateTime(2100),
+                );
+                if (p != null) {
+                  setState(() {
+                    start = p;
+                    end = endFromDays(start, days);
+                  });
+                }
+              },
+            ),
+            const SizedBox(height: 16),
+            StepperField(
+              label: l10n.broodDays,
+              value: days,
+              onChanged: (v) => setState(() {
+                days = v;
+                end = endFromDays(start, days);
+              }),
+            ),
+            const SizedBox(height: 12),
+            Text('${l10n.broodEnd}: ${fmt.format(end)}',
+                style: Theme.of(context).textTheme.bodySmall),
+          ],
         ),
         actions: [
           if (initial != null)
@@ -319,16 +242,14 @@ Future<void> showBroodEditor(BuildContext context, WidgetRef ref, {Brood? initia
       ),
     ),
   );
-  final eggCount = int.tryParse(eggs.text.trim());
-  final noteText = note.text;
   if (result != true) return;
   repo?.save(Brood(
     id: initial?.id ?? '',
     kindId: kindId,
-    hutchId: hutchId,
+    hutchId: initial?.hutchId,
     start: start,
     end: end,
-    eggs: eggCount,
-    note: noteText,
+    eggs: initial?.eggs,
+    note: initial?.note ?? '',
   ));
 }
