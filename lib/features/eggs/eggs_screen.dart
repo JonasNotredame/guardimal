@@ -134,51 +134,59 @@ class _EggsScreenState extends ConsumerState<EggsScreen> {
             ],
           ),
           const SizedBox(height: 24),
-          Row(
-            children: [
-              Expanded(child: Text(l10n.eggsOverview, style: theme.textTheme.titleLarge)),
-              IconButton(
-                tooltip: l10n.editEggs,
-                icon: const Icon(Icons.edit_calendar_outlined),
-                onPressed: () => _pickDay(days),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(child: Text(l10n.eggsOverview, style: theme.textTheme.titleLarge)),
+                      IconButton(
+                        tooltip: l10n.editEggs,
+                        icon: const Icon(Icons.edit_calendar_outlined),
+                        onPressed: () => _pickDay(days),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: double.infinity,
+                    child: SegmentedButton<EggPeriod>(
+                      showSelectedIcon: false,
+                      segments: [
+                        ButtonSegment(value: EggPeriod.day, label: Text(l10n.periodDay)),
+                        ButtonSegment(value: EggPeriod.week, label: Text(l10n.periodWeek)),
+                        ButtonSegment(value: EggPeriod.month, label: Text(l10n.periodMonth)),
+                        ButtonSegment(value: EggPeriod.year, label: Text(l10n.periodYear)),
+                      ],
+                      selected: {_period},
+                      onSelectionChanged: (s) => setState(() => _period = s.first),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  if (totals.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Center(child: Text(l10n.noEggsYet, textAlign: TextAlign.center)),
+                    ),
+                  for (final (start, count) in totals) ...[
+                    const Divider(height: 1),
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(periodLabel(context, _period, start)),
+                      trailing: Text(l10n.eggsCount(count), style: theme.textTheme.titleMedium),
+                      onTap: _period == EggPeriod.day
+                          ? () => showEggEditor(context, ref, start, count)
+                          : null,
+                    ),
+                  ],
+                ],
               ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          SizedBox(
-            width: double.infinity,
-            child: SegmentedButton<EggPeriod>(
-              showSelectedIcon: false,
-              segments: [
-                ButtonSegment(value: EggPeriod.day, label: Text(l10n.periodDay)),
-                ButtonSegment(value: EggPeriod.week, label: Text(l10n.periodWeek)),
-                ButtonSegment(value: EggPeriod.month, label: Text(l10n.periodMonth)),
-                ButtonSegment(value: EggPeriod.year, label: Text(l10n.periodYear)),
-              ],
-              selected: {_period},
-              onSelectionChanged: (s) => setState(() => _period = s.first),
             ),
           ),
-          const SizedBox(height: 12),
-          if (totals.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(24),
-              child: Text(l10n.noEggsYet, textAlign: TextAlign.center),
-            ),
-          for (final (start, count) in totals)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Card(
-                clipBehavior: Clip.antiAlias,
-                child: ListTile(
-                  title: Text(periodLabel(context, _period, start)),
-                  trailing: Text(l10n.eggsCount(count), style: theme.textTheme.titleMedium),
-                  onTap: _period == EggPeriod.day
-                      ? () => showEggEditor(context, ref, start, count)
-                      : null,
-                ),
-              ),
-            ),
         ],
       ),
     );
