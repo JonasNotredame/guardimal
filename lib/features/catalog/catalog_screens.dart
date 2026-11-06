@@ -147,17 +147,24 @@ class ItemListScreen extends ConsumerWidget {
                 if (isPlaces && items.isEmpty) {
                   final multiple = await showDialog<bool>(
                     context: context,
-                    builder: (dialogContext) => AlertDialog(
+                    builder: (dialogContext) => SimpleDialog(
                       title: Text(l10n.multiplePlacesQuestion),
-                      actions: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(dialogContext, false),
-                          child: Text(l10n.onePlaceAnswer),
-                        ),
-                        FilledButton(
-                          onPressed: () => Navigator.pop(dialogContext, true),
-                          child: Text(l10n.multiplePlacesAnswer),
-                        ),
+                      children: [
+                        for (final (value, icon, label) in [
+                          (false, Icons.home, l10n.onePlaceAnswer),
+                          (true, Icons.home_work, l10n.multiplePlacesAnswer),
+                        ])
+                          SimpleDialogOption(
+                            onPressed: () => Navigator.pop(dialogContext, value),
+                            child: ListTile(
+                              leading: Icon(icon),
+                              title: Text(label),
+                              shape: RoundedRectangleBorder(
+                                side: BorderSide(color: Theme.of(context).dividerColor),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                          ),
                       ],
                     ),
                   );

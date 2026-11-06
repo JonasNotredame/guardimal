@@ -646,14 +646,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get multiplePlacesQuestion =>
-      'Are all animals at 1 physical address or at multiple addresses (for example at your home and at your parents\')?';
+  String get multiplePlacesQuestion => 'Where are your animals?';
 
   @override
-  String get onePlaceAnswer => '1 address';
+  String get onePlaceAnswer => 'At 1 address';
 
   @override
-  String get multiplePlacesAnswer => 'Multiple addresses';
+  String get multiplePlacesAnswer => 'At multiple addresses';
 
   @override
   String get yes => 'Yes';

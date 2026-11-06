@@ -1229,19 +1229,19 @@ abstract class AppLocalizations {
   /// No description provided for @multiplePlacesQuestion.
   ///
   /// In nl, this message translates to:
-  /// **'Zitten alle dieren op 1 fysiek adres of op meerdere adressen (bijvoorbeeld bij jou thuis en bij je ouders)?'**
+  /// **'Waar zitten je dieren?'**
   String get multiplePlacesQuestion;
 
   /// No description provided for @onePlaceAnswer.
   ///
   /// In nl, this message translates to:
-  /// **'1 adres'**
+  /// **'Op 1 adres'**
   String get onePlaceAnswer;
 
   /// No description provided for @multiplePlacesAnswer.
   ///
   /// In nl, this message translates to:
-  /// **'Meerdere adressen'**
+  /// **'Op meerdere adressen'**
   String get multiplePlacesAnswer;
 
   /// No description provided for @yes.

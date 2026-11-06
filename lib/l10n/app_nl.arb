@@ -300,9 +300,9 @@
       }
     }
   },
-  "multiplePlacesQuestion": "Zitten alle dieren op 1 fysiek adres of op meerdere adressen (bijvoorbeeld bij jou thuis en bij je ouders)?",
-  "onePlaceAnswer": "1 adres",
-  "multiplePlacesAnswer": "Meerdere adressen",
+  "multiplePlacesQuestion": "Waar zitten je dieren?",
+  "onePlaceAnswer": "Op 1 adres",
+  "multiplePlacesAnswer": "Op meerdere adressen",
   "yes": "Ja",
   "no": "Nee",
   "defaultPlaceName": "Thuis"
