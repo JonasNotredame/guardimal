@@ -133,6 +133,7 @@ class ItemListScreen extends ConsumerWidget {
                   label: l10n.totalAnimals,
                   value: '$total',
                   accent: sunnyDark,
+                  compact: true,
                 ),
                 const SizedBox(height: 12),
                 TileGrid(

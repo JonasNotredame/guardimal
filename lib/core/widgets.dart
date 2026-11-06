@@ -37,8 +37,10 @@ class StatTile extends StatelessWidget {
     this.caption,
     this.onTap,
     this.accent,
+    this.compact = false,
   });
 
+  final bool compact;
   final IconData icon;
   final String label;
   final String value;
@@ -50,6 +52,25 @@ class StatTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final color = accent ?? theme.colorScheme.primary;
+    if (compact) {
+      return Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            child: Row(
+              children: [
+                Icon(icon, size: 20, color: color),
+                const SizedBox(width: 8),
+                Expanded(child: Text(label, style: theme.textTheme.labelLarge)),
+                Text(value, style: theme.textTheme.titleLarge?.copyWith(color: color)),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(

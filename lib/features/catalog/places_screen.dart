@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import 'catalog_repository.dart';
@@ -48,7 +47,6 @@ class PlacesScreen extends ConsumerWidget {
             .where((l) => l.hutchId == h.id)
             .fold(0, (sum, l) => sum + l.count),
     };
-    final total = counts.values.fold(0, (sum, c) => sum + c);
 
     Future<void> addAddress() async {
       final result = await showItemForm(context, title: l10n.addOtherAddress);
@@ -173,13 +171,6 @@ class PlacesScreen extends ConsumerWidget {
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
               children: [
-                StatTile(
-                  icon: Icons.pets,
-                  label: l10n.totalAnimals,
-                  value: '$total',
-                  accent: sunnyDark,
-                ),
-                const SizedBox(height: 12),
                 TileGrid(
                   children: [
                     for (final h in hutches)
