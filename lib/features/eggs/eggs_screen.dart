@@ -113,7 +113,7 @@ class _EggsScreenState extends ConsumerState<EggsScreen> {
                 icon: Icons.history_toggle_off,
                 label: l10n.eggsSameWeekLastYear,
                 value: '${sumRange(days, weekLastYear, weekLastYear.add(const Duration(days: 6)))}',
-                caption: l10n.weekLabel(isoWeekNumber(weekLastYear)) + ' · ${weekLastYear.year}',
+                caption: '${l10n.weekLabel(isoWeekNumber(weekLastYear))} · ${weekLastYear.year}',
                 accent: sunnyDark,
               ),
               StatTile(
