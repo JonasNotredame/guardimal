@@ -55,8 +55,10 @@ Future<FeedingPlan?> showPlanEditor(
             const SizedBox(height: 16),
             TextField(
               controller: amount,
-              decoration:
-                  InputDecoration(labelText: l10n.feedAmount, hintText: l10n.feedAmountHint),
+              decoration: InputDecoration(
+                labelText: l10n.feedAmount,
+                hintText: l10n.feedAmountHint,
+              ),
             ),
             const SizedBox(height: 16),
             InputDecorator(
@@ -66,7 +68,10 @@ Future<FeedingPlan?> showPlanEditor(
                 runSpacing: 4,
                 children: [
                   for (final t in times)
-                    InputChip(label: Text(t), onDeleted: () => setState(() => times.remove(t))),
+                    InputChip(
+                      label: Text(t),
+                      onDeleted: () => setState(() => times.remove(t)),
+                    ),
                   ActionChip(
                     avatar: const Icon(Icons.add),
                     label: Text(l10n.addTime),
@@ -78,7 +83,9 @@ Future<FeedingPlan?> showPlanEditor(
                       if (picked == null) return;
                       final value =
                           '${picked.hour.toString().padLeft(2, '0')}:${picked.minute.toString().padLeft(2, '0')}';
-                      if (!times.contains(value)) setState(() => times.add(value));
+                      if (!times.contains(value)) {
+                        setState(() => times.add(value));
+                      }
                     },
                   ),
                 ],
@@ -95,7 +102,10 @@ Future<FeedingPlan?> showPlanEditor(
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l10n.cancel)),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(l10n.cancel),
+          ),
           FilledButton(
             onPressed: () => Navigator.pop(
               dialogContext,
@@ -131,23 +141,37 @@ class KindFeedingSection extends ConsumerWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Text(l10n.feedingPlan, style: Theme.of(context).textTheme.titleMedium)),
+            Expanded(
+              child: Text(
+                l10n.feedingPlan,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
             if (canEdit)
               TextButton.icon(
                 icon: const Icon(Icons.edit_outlined),
                 label: Text(l10n.edit),
                 onPressed: () async {
-                  final result =
-                      await showPlanEditor(context, title: l10n.feedingPlan, initial: plan);
+                  final result = await showPlanEditor(
+                    context,
+                    title: l10n.feedingPlan,
+                    initial: plan,
+                  );
                   if (result == null) return;
-                  ref.read(feedingRepositoryProvider)?.savePlan(kind.id, result);
+                  ref
+                      .read(feedingRepositoryProvider)
+                      ?.savePlan(kind.id, result);
                 },
               ),
           ],
         ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Text(plan == null || plan.isEmpty ? l10n.noFeedingPlan : planSummary(l10n, plan)),
+          child: Text(
+            plan == null || plan.isEmpty
+                ? l10n.noFeedingPlan
+                : planSummary(l10n, plan),
+          ),
         ),
       ],
     );
@@ -163,7 +187,8 @@ Future<void> editHutchPlan(
 }) async {
   final l10n = AppLocalizations.of(context);
   final linkId = AnimalsRepository.linkId(hutch.id, kind.id);
-  final plans = ref.read(feedingPlansProvider).value ?? const <String, FeedingPlan>{};
+  final plans =
+      ref.read(feedingPlansProvider).value ?? const <String, FeedingPlan>{};
   final result = await showPlanEditor(
     context,
     title: '${l10n.feedingPlan} · ${hutch.name}',
@@ -190,11 +215,20 @@ class TodayScreen extends ConsumerWidget {
     final links = (ref.watch(hutchKindsProvider).value ?? const <HutchKind>[])
         .where((l) => l.count > 0)
         .toList();
-    final hutches = ref.watch(itemsProvider(CatalogKind.hutches)).value ?? const <CatalogItem>[];
-    final places = ref.watch(itemsProvider(CatalogKind.places)).value ?? const <CatalogItem>[];
-    final kinds = ref.watch(itemsProvider(CatalogKind.kinds)).value ?? const <CatalogItem>[];
-    final plans = ref.watch(feedingPlansProvider).value ?? const <String, FeedingPlan>{};
-    final checks = ref.watch(feedingChecksProvider(day)).value ?? const <String, FeedingCheck>{};
+    final hutches =
+        ref.watch(itemsProvider(CatalogKind.hutches)).value ??
+        const <CatalogItem>[];
+    final places =
+        ref.watch(itemsProvider(CatalogKind.places)).value ??
+        const <CatalogItem>[];
+    final kinds =
+        ref.watch(itemsProvider(CatalogKind.kinds)).value ??
+        const <CatalogItem>[];
+    final plans =
+        ref.watch(feedingPlansProvider).value ?? const <String, FeedingPlan>{};
+    final checks =
+        ref.watch(feedingChecksProvider(day)).value ??
+        const <String, FeedingCheck>{};
 
     var total = 0;
     var done = 0;
@@ -210,21 +244,31 @@ class TodayScreen extends ConsumerWidget {
           final s = slot;
           total++;
           if (check != null) done++;
-          rows.add(_FeedCard(
-            time: plan.times[slot],
-            kind: kind,
-            count: link.count,
-            plan: plan,
-            check: check,
-            onToggle: () => toggleFeedingCheck(ref,
-                day: day, linkId: link.id, slot: s, checked: check == null),
-            onOpen: () => Navigator.push(
-              context,
-              MaterialPageRoute<void>(
-                builder: (_) => FeedingDetailScreen(hutchId: hutch.id, kindId: link.kindId),
+          rows.add(
+            _FeedCard(
+              time: plan.times[slot],
+              kind: kind,
+              count: link.count,
+              plan: plan,
+              check: check,
+              onToggle: () => toggleFeedingCheck(
+                ref,
+                day: day,
+                linkId: link.id,
+                slot: s,
+                checked: check == null,
+              ),
+              onOpen: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => FeedingDetailScreen(
+                    hutchId: hutch.id,
+                    kindId: link.kindId,
+                  ),
+                ),
               ),
             ),
-          ));
+          );
         }
       }
       if (rows.isNotEmpty) groups.add((hutch, rows));
@@ -234,22 +278,25 @@ class TodayScreen extends ConsumerWidget {
     final greeting = hour < 12
         ? l10n.greetingMorning
         : hour < 18
-            ? l10n.greetingAfternoon
-            : l10n.greetingEvening;
+        ? l10n.greetingAfternoon
+        : l10n.greetingEvening;
 
     final broods = (ref.watch(broodsProvider).value ?? const <Brood>[])
         .where((b) => b.statusOn(DateTime.now()) == BroodStatus.active)
         .toList();
-    final eggsToday = ref.watch(eggLogsProvider).value?[dayKey(DateTime.now())] ?? 0;
+    final eggsToday =
+        ref.watch(eggLogsProvider).value?[dayKey(DateTime.now())] ?? 0;
     final tabs = ref.read(tabIndexProvider.notifier);
-    final kindsForBroods = ref.watch(itemsProvider(CatalogKind.kinds)).value ?? const <CatalogItem>[];
+    final kindsForBroods =
+        ref.watch(itemsProvider(CatalogKind.kinds)).value ??
+        const <CatalogItem>[];
     final now = DateTime.now();
     final broodCaption = broods.isEmpty
         ? l10n.nobodyBrooding
         : broods.length == 1
-            ? '${kindsForBroods.where((k) => k.id == broods.first.kindId).firstOrNull?.name ?? ''} · '
-                '${l10n.broodDayOf(broods.first.dayNumberOn(now)!, broods.first.days)}'
-            : null;
+        ? '${kindsForBroods.where((k) => k.id == broods.first.kindId).firstOrNull?.name ?? ''} · '
+              '${l10n.broodDayOf(broods.first.dayNumberOn(now)!, broods.first.days)}'
+        : null;
 
     return Scaffold(
       appBar: AppBar(
@@ -297,48 +344,84 @@ class TodayScreen extends ConsumerWidget {
               ),
             ],
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 24, 4, 8),
-            child: Row(
-              children: [
-                const Icon(Icons.checklist, size: 20, color: berry),
-                const SizedBox(width: 6),
-                Expanded(child: Text(l10n.todayTasks, style: theme.textTheme.titleLarge)),
-                if (total > 0) Text('$done/$total', style: theme.textTheme.titleMedium),
-              ],
-            ),
-          ),
-          if (total > 0) ...[
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: LinearProgressIndicator(value: done / total, minHeight: 8),
-            ),
-            if (done == total)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text(l10n.allDone, style: theme.textTheme.bodyMedium),
-              ),
-          ],
-          if (groups.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(24),
-              child: Text(l10n.nothingToFeed, textAlign: TextAlign.center),
-            ),
-          for (final (hutch, rows) in groups) ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
-              child: Row(
+          const SizedBox(height: 16),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.place, size: 20, color: berry),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(hutchLabel(hutch, places), style: theme.textTheme.titleLarge),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.checklist, size: 20, color: berry),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            l10n.todayTasks,
+                            style: theme.textTheme.titleLarge,
+                          ),
+                        ),
+                        if (total > 0)
+                          Text(
+                            '$done/$total',
+                            style: theme.textTheme.titleMedium,
+                          ),
+                      ],
+                    ),
                   ),
+                  if (total > 0) ...[
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: LinearProgressIndicator(
+                        value: done / total,
+                        minHeight: 8,
+                      ),
+                    ),
+                    if (done == total)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(
+                          l10n.allDone,
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                      ),
+                  ],
+                  if (groups.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text(
+                        l10n.nothingToFeed,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  for (final (hutch, rows) in groups) ...[
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(0, 16, 0, 8),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.place, size: 20, color: berry),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              hutchLabel(hutch, places),
+                              style: theme.textTheme.titleLarge,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    for (final row in rows)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: row,
+                      ),
+                  ],
                 ],
               ),
             ),
-            for (final row in rows) Padding(padding: const EdgeInsets.only(bottom: 10), child: row),
-          ],
+          ),
         ],
       ),
     );
@@ -391,15 +474,25 @@ class _FeedCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('$time · ${kind.name}',
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          decoration: done ? TextDecoration.lineThrough : null,
-                        )),
-                    Text(l10n.animalsCount(count), style: theme.textTheme.bodyMedium),
-                    if (details.isNotEmpty) Text(details, style: theme.textTheme.bodyMedium),
+                    Text(
+                      '$time · ${kind.name}',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        decoration: done ? TextDecoration.lineThrough : null,
+                      ),
+                    ),
+                    Text(
+                      l10n.animalsCount(count),
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                    if (details.isNotEmpty)
+                      Text(details, style: theme.textTheme.bodyMedium),
                     if (done)
-                      Text(l10n.doneBy(check!.byName),
-                          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary)),
+                      Text(
+                        l10n.doneBy(check!.byName),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -407,7 +500,9 @@ class _FeedCard extends StatelessWidget {
                 scale: 1.5,
                 child: Checkbox(
                   value: done,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6),
+                  ),
                   onChanged: (_) => onToggle(),
                 ),
               ),
