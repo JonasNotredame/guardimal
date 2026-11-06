@@ -25,3 +25,6 @@
 
 ## Process
 - Record new decisions in `docs/DECISIONS.md` and scope changes in `DESIGN.md`.
+
+## Buttons
+- Enabled buttons must never look disabled: the theme (`_buildTheme` in `lib/main.dart`) gives filled, tonal, icon and FAB buttons a solid primary fill; disabled ones are grey. Don't use pale container colors for tappable controls.
