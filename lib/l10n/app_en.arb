@@ -299,5 +299,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "multiplePlacesQuestion": "Are there multiple locations?",
+  "yes": "Yes",
+  "no": "No",
+  "defaultPlaceName": "Home"
 }

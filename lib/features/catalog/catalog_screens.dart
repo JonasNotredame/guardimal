@@ -22,7 +22,6 @@ Future<ItemFormResult?> showItemForm(
   BuildContext context, {
   required String title,
   CatalogItem? item,
-  String? info,
 }) {
   final name = TextEditingController(text: item?.name ?? '');
   final description = TextEditingController(text: item?.description ?? '');
@@ -30,12 +29,7 @@ Future<ItemFormResult?> showItemForm(
   return showDialog<ItemFormResult>(
     context: context,
     builder: (dialogContext) => AlertDialog(
-      title: Row(
-        children: [
-          Expanded(child: Text(title)),
-          if (info != null) InfoButton(text: info),
-        ],
-      ),
+      title: Text(title),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -92,6 +86,7 @@ class ItemListScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final items = ref.watch(itemsProvider(kind)).value ?? const <CatalogItem>[];
     final canEdit = ref.watch(canEditProvider);
+    final repo = ref.watch(catalogRepositoryProvider);
     final links = ref.watch(hutchKindsProvider).value ?? const <HutchKind>[];
     final hutches = ref.watch(itemsProvider(CatalogKind.hutches)).value ?? const <CatalogItem>[];
     final isPlaces = kind == CatalogKind.places;
@@ -110,18 +105,45 @@ class ItemListScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(title),
-        actions: [if (isPlaces) InfoButton(text: '${l10n.placeInfo}\n\n${l10n.hutchInfo}')],
       ),
       floatingActionButton: canEdit
           ? FloatingActionButton.extended(
               icon: const Icon(Icons.add),
               label: Text(addLabel),
               onPressed: () async {
-                final result = await showItemForm(
-                  context,
-                  title: addLabel,
-                  info: isPlaces ? l10n.placeInfo : null,
-                );
+                if (isPlaces && items.isEmpty) {
+                  final multiple = await showDialog<bool>(
+                    context: context,
+                    builder: (dialogContext) => AlertDialog(
+                      title: Text(l10n.multiplePlacesQuestion),
+                      content: Text(l10n.placeInfo),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(dialogContext, false),
+                          child: Text(l10n.no),
+                        ),
+                        FilledButton(
+                          onPressed: () => Navigator.pop(dialogContext, true),
+                          child: Text(l10n.yes),
+                        ),
+                      ],
+                    ),
+                  );
+                  if (multiple == null || !context.mounted) return;
+                  if (!multiple) {
+                    final id = repo?.saveItem(CatalogKind.places,
+                        name: l10n.defaultPlaceName, description: '');
+                    if (id == null) return;
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => ItemDetailScreen(kind: kind, itemId: id),
+                      ),
+                    );
+                    return;
+                  }
+                }
+                final result = await showItemForm(context, title: addLabel);
                 if (result == null) return;
                 ref
                     .read(catalogRepositoryProvider)
@@ -272,11 +294,6 @@ class ItemDetailScreen extends ConsumerWidget {
     if (item == null) return Scaffold(appBar: AppBar());
 
     final isPlace = kind == CatalogKind.places;
-    final info = switch (kind) {
-      CatalogKind.places => l10n.placeInfo,
-      CatalogKind.hutches => l10n.hutchInfo,
-      CatalogKind.kinds => null,
-    };
     final hutches = isPlace
         ? (ref.watch(itemsProvider(CatalogKind.hutches)).value ?? const <CatalogItem>[])
             .where((h) => h.parentId == itemId)
@@ -294,7 +311,7 @@ class ItemDetailScreen extends ConsumerWidget {
               icon: const Icon(Icons.edit_outlined),
               onPressed: () async {
                 final result =
-                    await showItemForm(context, title: l10n.edit, item: item, info: info);
+                    await showItemForm(context, title: l10n.edit, item: item);
                 if (result == null) return;
                 repo?.saveItem(kind,
                     id: item.id, name: result.name, description: result.description);
@@ -335,7 +352,7 @@ class ItemDetailScreen extends ConsumerWidget {
               label: Text(l10n.addHutch),
               onPressed: () async {
                 final result =
-                    await showItemForm(context, title: l10n.addHutch, info: l10n.hutchInfo);
+                    await showItemForm(context, title: l10n.addHutch);
                 if (result == null) return;
                 repo?.saveItem(CatalogKind.hutches,
                     name: result.name, description: result.description, parentId: itemId);
@@ -358,12 +375,7 @@ class ItemDetailScreen extends ConsumerWidget {
           ],
           if (isPlace) ...[
             const SizedBox(height: 24),
-            Row(
-              children: [
-                Text(l10n.hutches, style: Theme.of(context).textTheme.titleMedium),
-                InfoButton(text: l10n.hutchInfo),
-              ],
-            ),
+            Text(l10n.hutches, style: Theme.of(context).textTheme.titleMedium),
             if (hutches.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 16),

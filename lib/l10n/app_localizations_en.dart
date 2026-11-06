@@ -644,4 +644,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String breedingReminderBody(String kind) {
     return 'Time to check: $kind';
   }
+
+  @override
+  String get multiplePlacesQuestion => 'Are there multiple locations?';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get defaultPlaceName => 'Home';
 }

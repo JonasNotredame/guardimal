@@ -299,5 +299,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "multiplePlacesQuestion": "Zijn er meerdere locaties?",
+  "yes": "Ja",
+  "no": "Nee",
+  "defaultPlaceName": "Thuis"
 }

@@ -52,3 +52,6 @@ Plans live in `feedingPlans`: doc id = kind id (default) or `hutchId_kindId` (hu
 - **Household name is no longer asked**: onboarding is a choice between new and join; the name defaults to the user's name and is not shown.
 - **Info icons** explain that a location is the physical place or address and a specific location is e.g. the coop.
 - **Multiple households per user** (e.g. grandma has her own and sits for ours): `users/{uid}` keeps `householdIds` (all) plus `householdId` (active). Joining with a code adds it and makes it active; Instellingen > Huishoudens switches or leaves (admins cannot leave). Existing accounts without `householdIds` still work. Households are named "Huishouden van {creator}".
+
+## Geen info-icoontjes bij locaties; vraag "meerdere locaties?"
+Bij de eerste locatie vragen we of er meerdere locaties zijn (uitleg staat in de vraag). Nee: automatisch locatie "Thuis" en meteen specifieke locaties toevoegen. Reden: info-icoontjes werden niet opgemerkt; een vraag stuurt de gebruiker rechtstreeks.

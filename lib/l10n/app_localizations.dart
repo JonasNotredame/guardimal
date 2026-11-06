@@ -1225,6 +1225,30 @@ abstract class AppLocalizations {
   /// In nl, this message translates to:
   /// **'Tijd om te controleren: {kind}'**
   String breedingReminderBody(String kind);
+
+  /// No description provided for @multiplePlacesQuestion.
+  ///
+  /// In nl, this message translates to:
+  /// **'Zijn er meerdere locaties?'**
+  String get multiplePlacesQuestion;
+
+  /// No description provided for @yes.
+  ///
+  /// In nl, this message translates to:
+  /// **'Ja'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nee'**
+  String get no;
+
+  /// No description provided for @defaultPlaceName.
+  ///
+  /// In nl, this message translates to:
+  /// **'Thuis'**
+  String get defaultPlaceName;
 }
 
 class _AppLocalizationsDelegate

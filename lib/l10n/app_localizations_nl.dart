@@ -646,4 +646,16 @@ class AppLocalizationsNl extends AppLocalizations {
   String breedingReminderBody(String kind) {
     return 'Tijd om te controleren: $kind';
   }
+
+  @override
+  String get multiplePlacesQuestion => 'Zijn er meerdere locaties?';
+
+  @override
+  String get yes => 'Ja';
+
+  @override
+  String get no => 'Nee';
+
+  @override
+  String get defaultPlaceName => 'Thuis';
 }
