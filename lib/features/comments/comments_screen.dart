@@ -92,7 +92,7 @@ class _CommentsScreenState extends ConsumerState<CommentsScreen> {
                       maxLines: 4,
                       textCapitalization: TextCapitalization.sentences,
                       decoration: InputDecoration(
-                        hintText: l10n.writeComment,
+                        labelText: l10n.writeComment,
                         border: const OutlineInputBorder(),
                       ),
                     ),
