@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "415573217111",
+    "project_id": "guardimal-70ff8",
+    "storage_bucket": "guardimal-70ff8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:415573217111:android:76541551cead3ea072b812",
+        "android_client_info": {
+          "package_name": "nl.notredame.guardimal"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "415573217111-na02rg2adc8hj4ern4ofh25vic16arpt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "nl.notredame.guardimal",
+            "certificate_hash": "67f05220db5920c36c9507c445ad0bc33e335672"
+          }
+        },
+        {
+          "client_id": "415573217111-k9nq69ang6cavo7ccqsn7a76ro5p08r9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDseQK38uISjxzim1-TBrRQrIZS22Opbgc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "415573217111-k9nq69ang6cavo7ccqsn7a76ro5p08r9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

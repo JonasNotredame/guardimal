@@ -20,7 +20,7 @@
 
 ## Security and privacy
 - Firestore rules: only household members can read or write that household's data. Sitters can only read, comment, and write feeding checks, and only within their date range.
-- No secrets in git: `google-services.json`, keystores, `.env`.
+- No secrets in git: keystores, service-account keys, `.env`. Firebase client config (`google-services.json`, `firebase_options.dart`) is committed.
 
 ## Process
 - Record new decisions in `docs/DECISIONS.md` and scope changes in `DESIGN.md`.
