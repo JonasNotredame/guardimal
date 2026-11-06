@@ -48,5 +48,40 @@
     }
   },
   "copied": "Copied",
-  "copy": "Copy"
+  "copy": "Copy",
+  "description": "Description",
+  "save": "Save",
+  "delete": "Delete",
+  "close": "Close",
+  "edit": "Edit",
+  "takePhoto": "Take photo",
+  "chooseFromGallery": "Choose from gallery",
+  "photoCount": "{count}/{max}",
+  "@photoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteConfirmTitle": "Delete '{name}'?",
+  "@deleteConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deletePlaceWarning": "The place, all its hutches and photos will be deleted.",
+  "deleteWarning": "This cannot be undone.",
+  "addHutch": "Add hutch",
+  "noHutchesYet": "No hutches in this place yet.",
+  "addPlace": "Add place",
+  "addKind": "Add animal kind",
+  "noPlacesYet": "No places yet. Add your garden or farm, for example.",
+  "noKindsYet": "No animal kinds yet. Add chickens or goats, for example.",
+  "household": "Household"
 }

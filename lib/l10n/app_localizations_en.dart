@@ -137,4 +137,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get copy => 'Copy';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get takePhoto => 'Take photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String photoCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String deleteConfirmTitle(String name) {
+    return 'Delete \'$name\'?';
+  }
+
+  @override
+  String get deletePlaceWarning =>
+      'The place, all its hutches and photos will be deleted.';
+
+  @override
+  String get deleteWarning => 'This cannot be undone.';
+
+  @override
+  String get addHutch => 'Add hutch';
+
+  @override
+  String get noHutchesYet => 'No hutches in this place yet.';
+
+  @override
+  String get addPlace => 'Add place';
+
+  @override
+  String get addKind => 'Add animal kind';
+
+  @override
+  String get noPlacesYet =>
+      'No places yet. Add your garden or farm, for example.';
+
+  @override
+  String get noKindsYet =>
+      'No animal kinds yet. Add chickens or goats, for example.';
+
+  @override
+  String get household => 'Household';
 }

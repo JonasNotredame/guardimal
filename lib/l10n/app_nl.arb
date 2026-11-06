@@ -48,5 +48,40 @@
     }
   },
   "copied": "Gekopieerd",
-  "copy": "Kopiëren"
+  "copy": "Kopiëren",
+  "description": "Omschrijving",
+  "save": "Opslaan",
+  "delete": "Verwijderen",
+  "close": "Sluiten",
+  "edit": "Bewerken",
+  "takePhoto": "Foto maken",
+  "chooseFromGallery": "Kies uit galerij",
+  "photoCount": "{count}/{max}",
+  "@photoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteConfirmTitle": "'{name}' verwijderen?",
+  "@deleteConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deletePlaceWarning": "De plaats, alle hokken en foto's worden verwijderd.",
+  "deleteWarning": "Dit kan niet ongedaan gemaakt worden.",
+  "addHutch": "Hok toevoegen",
+  "noHutchesYet": "Nog geen hokken in deze plaats.",
+  "addPlace": "Plaats toevoegen",
+  "addKind": "Diersoort toevoegen",
+  "noPlacesYet": "Nog geen plaatsen. Voeg bijvoorbeeld je tuin of boerderij toe.",
+  "noKindsYet": "Nog geen diersoorten. Voeg bijvoorbeeld kippen of geiten toe.",
+  "household": "Huishouden"
 }

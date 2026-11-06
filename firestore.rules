@@ -22,6 +22,14 @@ service cloud.firestore {
       return isMember(h) && get(memberPath(h, request.auth.uid)).data.role == 'owner';
     }
 
+    // Owners always; sitters only inside the date range of their invite.
+    function canRead(h) {
+      return isMember(h) && (
+        get(memberPath(h, request.auth.uid)).data.role == 'owner'
+        || (request.time >= get(memberPath(h, request.auth.uid)).data.validFrom
+            && request.time <= get(memberPath(h, request.auth.uid)).data.validUntil));
+    }
+
     function isAdmin(h) {
       return signedIn() && get(householdPath(h)).data.adminUid == request.auth.uid;
     }
@@ -54,6 +62,17 @@ service cloud.firestore {
           && (isCreatingHousehold(h) || matchesInvite(h));
         allow update: if isAdmin(h);
         allow delete: if isAdmin(h) || m == request.auth.uid;
+      }
+
+      match /{collection}/{doc} {
+        allow read: if collection in ['places', 'hutches', 'kinds', 'photos'] && canRead(h);
+        allow write: if collection in ['places', 'hutches', 'kinds'] && isOwner(h);
+      }
+
+      match /photos/{photo} {
+        allow read: if canRead(h);
+        allow create: if isOwner(h) && request.resource.data.data.size() <= 500000;
+        allow delete: if isOwner(h);
       }
 
       match /ownerOnly/{doc} {

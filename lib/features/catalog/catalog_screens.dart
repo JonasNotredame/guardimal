@@ -1,0 +1,263 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../l10n/app_localizations.dart';
+import 'catalog_repository.dart';
+import 'photo_strip.dart';
+
+class ItemFormResult {
+  const ItemFormResult(this.name, this.description);
+
+  final String name;
+  final String description;
+}
+
+Future<ItemFormResult?> showItemForm(
+  BuildContext context, {
+  required String title,
+  CatalogItem? item,
+}) {
+  final name = TextEditingController(text: item?.name ?? '');
+  final description = TextEditingController(text: item?.description ?? '');
+  final l10n = AppLocalizations.of(context);
+  return showDialog<ItemFormResult>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: Text(title),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: name,
+            autofocus: true,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(labelText: l10n.name),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: description,
+            maxLines: 3,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(labelText: l10n.description),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(dialogContext),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          onPressed: () {
+            if (name.text.trim().isEmpty) return;
+            Navigator.pop(dialogContext, ItemFormResult(name.text, description.text));
+          },
+          child: Text(l10n.save),
+        ),
+      ],
+    ),
+  );
+}
+
+class ItemListScreen extends ConsumerWidget {
+  const ItemListScreen({
+    super.key,
+    required this.kind,
+    required this.title,
+    required this.addLabel,
+    required this.emptyText,
+    required this.icon,
+  });
+
+  final CatalogKind kind;
+  final String title;
+  final String addLabel;
+  final String emptyText;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final items = ref.watch(itemsProvider(kind)).value ?? const <CatalogItem>[];
+    final canEdit = ref.watch(canEditProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      floatingActionButton: canEdit
+          ? FloatingActionButton.extended(
+              icon: const Icon(Icons.add),
+              label: Text(addLabel),
+              onPressed: () async {
+                final result = await showItemForm(context, title: addLabel);
+                if (result == null) return;
+                ref
+                    .read(catalogRepositoryProvider)
+                    ?.saveItem(kind, name: result.name, description: result.description);
+              },
+            )
+          : null,
+      body: items.isEmpty
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(32),
+                child: Text(emptyText, textAlign: TextAlign.center),
+              ),
+            )
+          : ListView(
+              padding: const EdgeInsets.only(bottom: 88),
+              children: [
+                for (final item in items)
+                  ListTile(
+                    leading: _Thumb(ownerId: item.id, icon: icon),
+                    title: Text(item.name),
+                    subtitle: item.description.isEmpty
+                        ? null
+                        : Text(item.description, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (_) => ItemDetailScreen(kind: kind, itemId: item.id),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+    );
+  }
+}
+
+class _Thumb extends ConsumerWidget {
+  const _Thumb({required this.ownerId, required this.icon});
+
+  final String ownerId;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final photos = ref.watch(photosProvider(ownerId)).value;
+    if (photos == null || photos.isEmpty) {
+      return CircleAvatar(child: Icon(icon));
+    }
+    return CircleAvatar(backgroundImage: MemoryImage(photos.first.bytes));
+  }
+}
+
+class ItemDetailScreen extends ConsumerWidget {
+  const ItemDetailScreen({super.key, required this.kind, required this.itemId});
+
+  final CatalogKind kind;
+  final String itemId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final items = ref.watch(itemsProvider(kind)).value ?? const <CatalogItem>[];
+    final item = items.where((i) => i.id == itemId).firstOrNull;
+    final canEdit = ref.watch(canEditProvider);
+    final repo = ref.watch(catalogRepositoryProvider);
+
+    if (item == null) return Scaffold(appBar: AppBar());
+
+    final isPlace = kind == CatalogKind.places;
+    final hutches = isPlace
+        ? (ref.watch(itemsProvider(CatalogKind.hutches)).value ?? const <CatalogItem>[])
+            .where((h) => h.parentId == itemId)
+            .toList()
+        : const <CatalogItem>[];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(item.name),
+        actions: [
+          if (canEdit) ...[
+            IconButton(
+              tooltip: l10n.edit,
+              icon: const Icon(Icons.edit_outlined),
+              onPressed: () async {
+                final result =
+                    await showItemForm(context, title: l10n.edit, item: item);
+                if (result == null) return;
+                repo?.saveItem(kind,
+                    id: item.id, name: result.name, description: result.description);
+              },
+            ),
+            IconButton(
+              tooltip: l10n.delete,
+              icon: const Icon(Icons.delete_outline),
+              onPressed: () async {
+                final confirmed = await showDialog<bool>(
+                  context: context,
+                  builder: (dialogContext) => AlertDialog(
+                    title: Text(l10n.deleteConfirmTitle(item.name)),
+                    content: Text(isPlace ? l10n.deletePlaceWarning : l10n.deleteWarning),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(dialogContext, false),
+                        child: Text(l10n.cancel),
+                      ),
+                      FilledButton(
+                        onPressed: () => Navigator.pop(dialogContext, true),
+                        child: Text(l10n.delete),
+                      ),
+                    ],
+                  ),
+                );
+                if (confirmed != true) return;
+                await repo?.deleteItem(kind, item.id);
+                if (context.mounted) Navigator.pop(context);
+              },
+            ),
+          ],
+        ],
+      ),
+      floatingActionButton: canEdit && isPlace
+          ? FloatingActionButton.extended(
+              icon: const Icon(Icons.add),
+              label: Text(l10n.addHutch),
+              onPressed: () async {
+                final result = await showItemForm(context, title: l10n.addHutch);
+                if (result == null) return;
+                repo?.saveItem(CatalogKind.hutches,
+                    name: result.name, description: result.description, parentId: itemId);
+              },
+            )
+          : null,
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
+        children: [
+          PhotoStrip(ownerId: item.id),
+          if (item.description.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text(item.description),
+          ],
+          if (isPlace) ...[
+            const SizedBox(height: 24),
+            Text(l10n.hutches, style: Theme.of(context).textTheme.titleMedium),
+            if (hutches.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Text(l10n.noHutchesYet),
+              ),
+            for (final hutch in hutches)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: _Thumb(ownerId: hutch.id, icon: Icons.house_siding),
+                title: Text(hutch.name),
+                subtitle: hutch.description.isEmpty
+                    ? null
+                    : Text(hutch.description, maxLines: 1, overflow: TextOverflow.ellipsis),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        ItemDetailScreen(kind: CatalogKind.hutches, itemId: hutch.id),
+                  ),
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+}

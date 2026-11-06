@@ -1,0 +1,163 @@
+import 'dart:async';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/providers.dart';
+import '../household/household_repository.dart';
+
+const maxPhotosPerItem = 5;
+
+enum CatalogKind {
+  places('places'),
+  hutches('hutches'),
+  kinds('kinds');
+
+  const CatalogKind(this.path);
+  final String path;
+}
+
+class CatalogItem {
+  const CatalogItem({
+    required this.id,
+    required this.name,
+    required this.description,
+    this.parentId,
+  });
+
+  final String id;
+  final String name;
+  final String description;
+  final String? parentId;
+}
+
+class Photo {
+  const Photo({required this.id, required this.bytes, required this.createdAt});
+
+  final String id;
+  final Uint8List bytes;
+  final DateTime createdAt;
+}
+
+/// Writes are never awaited by the UI: while offline a Firestore write only
+/// completes after the server acknowledged it, so awaiting would hang.
+class CatalogRepository {
+  CatalogRepository(this._db, this._householdId);
+
+  final FirebaseFirestore _db;
+  final String _householdId;
+
+  DocumentReference<Map<String, dynamic>> get _household =>
+      _db.collection('households').doc(_householdId);
+
+  CollectionReference<Map<String, dynamic>> _col(CatalogKind kind) =>
+      _household.collection(kind.path);
+
+  CollectionReference<Map<String, dynamic>> get _photos => _household.collection('photos');
+
+  Stream<List<CatalogItem>> watchItems(CatalogKind kind) {
+    return _col(kind).snapshots().map((snap) {
+      final items = snap.docs.map((d) {
+        final data = d.data();
+        return CatalogItem(
+          id: d.id,
+          name: data['name'] as String? ?? '',
+          description: data['description'] as String? ?? '',
+          parentId: data['parentId'] as String?,
+        );
+      }).toList()
+        ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+      return items;
+    });
+  }
+
+  void saveItem(
+    CatalogKind kind, {
+    String? id,
+    required String name,
+    required String description,
+    String? parentId,
+  }) {
+    final doc = id == null ? _col(kind).doc() : _col(kind).doc(id);
+    final data = <String, dynamic>{
+      'name': name.trim(),
+      'description': description.trim(),
+      if (id == null) 'createdAt': FieldValue.serverTimestamp(),
+      if (id == null && parentId != null) 'parentId': parentId,
+    };
+    unawaited(doc.set(data, SetOptions(merge: true)).catchError(_logError));
+  }
+
+  /// Removes an item with its photos and, for places, its hutches.
+  Future<void> deleteItem(CatalogKind kind, String id) async {
+    final batch = _db.batch();
+    final ownerIds = <String>[id];
+    if (kind == CatalogKind.places) {
+      final hutches = await _col(CatalogKind.hutches).where('parentId', isEqualTo: id).get();
+      for (final h in hutches.docs) {
+        ownerIds.add(h.id);
+        batch.delete(h.reference);
+      }
+    }
+    for (final ownerId in ownerIds) {
+      final photos = await _photos.where('ownerId', isEqualTo: ownerId).get();
+      for (final p in photos.docs) {
+        batch.delete(p.reference);
+      }
+    }
+    batch.delete(_col(kind).doc(id));
+    unawaited(batch.commit().catchError(_logError));
+  }
+
+  Stream<List<Photo>> watchPhotos(String ownerId) {
+    return _photos.where('ownerId', isEqualTo: ownerId).snapshots().map((snap) {
+      final photos = snap.docs.map((d) {
+        final data = d.data();
+        return Photo(
+          id: d.id,
+          bytes: (data['data'] as Blob).bytes,
+          createdAt: (data['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+        );
+      }).toList()
+        ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
+      return photos;
+    });
+  }
+
+  void addPhoto(String ownerId, Uint8List bytes, String uid) {
+    unawaited(_photos.add({
+      'ownerId': ownerId,
+      'data': Blob(bytes),
+      'createdBy': uid,
+      'createdAt': FieldValue.serverTimestamp(),
+    }).then((_) {}).catchError(_logError));
+  }
+
+  void deletePhoto(String photoId) {
+    unawaited(_photos.doc(photoId).delete().catchError(_logError));
+  }
+
+  void _logError(Object error) => debugPrint('Firestore write failed: $error');
+}
+
+final catalogRepositoryProvider = Provider<CatalogRepository?>((ref) {
+  final householdId = ref.watch(householdIdProvider).value;
+  if (householdId == null) return null;
+  return CatalogRepository(ref.watch(firestoreProvider), householdId);
+});
+
+final itemsProvider = StreamProvider.family<List<CatalogItem>, CatalogKind>((ref, kind) {
+  final repo = ref.watch(catalogRepositoryProvider);
+  if (repo == null) return Stream.value(const []);
+  return repo.watchItems(kind);
+});
+
+final photosProvider = StreamProvider.family<List<Photo>, String>((ref, ownerId) {
+  final repo = ref.watch(catalogRepositoryProvider);
+  if (repo == null) return Stream.value(const []);
+  return repo.watchPhotos(ownerId);
+});
+
+final canEditProvider =
+    Provider<bool>((ref) => ref.watch(membershipProvider).value?.isOwner ?? false);

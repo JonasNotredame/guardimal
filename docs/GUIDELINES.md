@@ -5,6 +5,7 @@
 - Structure by feature: `lib/features/<feature>/{data,domain,presentation}`, shared code in `lib/core`.
 - State management: Riverpod.
 - Data access only through repositories. UI never calls Firestore directly.
+- Never `await` Firestore writes in UI code (they hang offline); fire and forget with error logging.
 - Models are immutable. Count changes are always written as `CountEvent`s, never by overwriting a number.
 - Lint with `flutter analyze`. Add tests for domain logic (count sums, feeding checks, breeding reminders).
 - Comments only where the code needs clarification.

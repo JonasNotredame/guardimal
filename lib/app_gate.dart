@@ -3,9 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'features/auth/auth_repository.dart';
 import 'features/auth/login_screen.dart';
-import 'features/household/home_screen.dart';
 import 'features/household/household_repository.dart';
 import 'features/household/onboarding_screen.dart';
+import 'main_shell.dart';
 
 class AppGate extends ConsumerWidget {
   const AppGate({super.key});
@@ -22,7 +22,7 @@ class AppGate extends ConsumerWidget {
 
     final membership = ref.watch(membershipProvider);
     if (membership.isLoading) return const _Loading();
-    return const HomeScreen();
+    return const MainShell();
   }
 }
 

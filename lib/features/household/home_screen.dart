@@ -22,7 +22,7 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(household?.name ?? l10n.appTitle),
+        title: Text(household?.name ?? l10n.household),
         actions: [
           IconButton(
             tooltip: l10n.signOut,

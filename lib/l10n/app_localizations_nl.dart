@@ -138,4 +138,65 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get copy => 'Kopiëren';
+
+  @override
+  String get description => 'Omschrijving';
+
+  @override
+  String get save => 'Opslaan';
+
+  @override
+  String get delete => 'Verwijderen';
+
+  @override
+  String get close => 'Sluiten';
+
+  @override
+  String get edit => 'Bewerken';
+
+  @override
+  String get takePhoto => 'Foto maken';
+
+  @override
+  String get chooseFromGallery => 'Kies uit galerij';
+
+  @override
+  String photoCount(int count, int max) {
+    return '$count/$max';
+  }
+
+  @override
+  String deleteConfirmTitle(String name) {
+    return '\'$name\' verwijderen?';
+  }
+
+  @override
+  String get deletePlaceWarning =>
+      'De plaats, alle hokken en foto\'s worden verwijderd.';
+
+  @override
+  String get deleteWarning => 'Dit kan niet ongedaan gemaakt worden.';
+
+  @override
+  String get addHutch => 'Hok toevoegen';
+
+  @override
+  String get noHutchesYet => 'Nog geen hokken in deze plaats.';
+
+  @override
+  String get addPlace => 'Plaats toevoegen';
+
+  @override
+  String get addKind => 'Diersoort toevoegen';
+
+  @override
+  String get noPlacesYet =>
+      'Nog geen plaatsen. Voeg bijvoorbeeld je tuin of boerderij toe.';
+
+  @override
+  String get noKindsYet =>
+      'Nog geen diersoorten. Voeg bijvoorbeeld kippen of geiten toe.';
+
+  @override
+  String get household => 'Huishouden';
 }

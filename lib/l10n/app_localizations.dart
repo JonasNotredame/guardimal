@@ -349,6 +349,114 @@ abstract class AppLocalizations {
   /// In nl, this message translates to:
   /// **'Kopiëren'**
   String get copy;
+
+  /// No description provided for @description.
+  ///
+  /// In nl, this message translates to:
+  /// **'Omschrijving'**
+  String get description;
+
+  /// No description provided for @save.
+  ///
+  /// In nl, this message translates to:
+  /// **'Opslaan'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In nl, this message translates to:
+  /// **'Verwijderen'**
+  String get delete;
+
+  /// No description provided for @close.
+  ///
+  /// In nl, this message translates to:
+  /// **'Sluiten'**
+  String get close;
+
+  /// No description provided for @edit.
+  ///
+  /// In nl, this message translates to:
+  /// **'Bewerken'**
+  String get edit;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In nl, this message translates to:
+  /// **'Foto maken'**
+  String get takePhoto;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In nl, this message translates to:
+  /// **'Kies uit galerij'**
+  String get chooseFromGallery;
+
+  /// No description provided for @photoCount.
+  ///
+  /// In nl, this message translates to:
+  /// **'{count}/{max}'**
+  String photoCount(int count, int max);
+
+  /// No description provided for @deleteConfirmTitle.
+  ///
+  /// In nl, this message translates to:
+  /// **'\'{name}\' verwijderen?'**
+  String deleteConfirmTitle(String name);
+
+  /// No description provided for @deletePlaceWarning.
+  ///
+  /// In nl, this message translates to:
+  /// **'De plaats, alle hokken en foto\'s worden verwijderd.'**
+  String get deletePlaceWarning;
+
+  /// No description provided for @deleteWarning.
+  ///
+  /// In nl, this message translates to:
+  /// **'Dit kan niet ongedaan gemaakt worden.'**
+  String get deleteWarning;
+
+  /// No description provided for @addHutch.
+  ///
+  /// In nl, this message translates to:
+  /// **'Hok toevoegen'**
+  String get addHutch;
+
+  /// No description provided for @noHutchesYet.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nog geen hokken in deze plaats.'**
+  String get noHutchesYet;
+
+  /// No description provided for @addPlace.
+  ///
+  /// In nl, this message translates to:
+  /// **'Plaats toevoegen'**
+  String get addPlace;
+
+  /// No description provided for @addKind.
+  ///
+  /// In nl, this message translates to:
+  /// **'Diersoort toevoegen'**
+  String get addKind;
+
+  /// No description provided for @noPlacesYet.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nog geen plaatsen. Voeg bijvoorbeeld je tuin of boerderij toe.'**
+  String get noPlacesYet;
+
+  /// No description provided for @noKindsYet.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nog geen diersoorten. Voeg bijvoorbeeld kippen of geiten toe.'**
+  String get noKindsYet;
+
+  /// No description provided for @household.
+  ///
+  /// In nl, this message translates to:
+  /// **'Huishouden'**
+  String get household;
 }
 
 class _AppLocalizationsDelegate
