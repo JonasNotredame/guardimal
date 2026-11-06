@@ -1,0 +1,9 @@
+{
+  "@@locale": "en",
+  "appTitle": "Animal Manager",
+  "welcome": "Welcome to the farm",
+  "places": "Places",
+  "hutches": "Hutches",
+  "animalKinds": "Animal kinds",
+  "today": "Today"
+}

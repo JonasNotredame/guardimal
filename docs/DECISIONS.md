@@ -1,0 +1,13 @@
+# Decisions
+
+Format: date, decision, reason. Newest at the bottom.
+
+- 2026-11-06 **Flutter, Android only (sideload)**: the family uses Android. No store accounts or fees are needed in the beta.
+- 2026-11-06 **Firebase Spark, no Cloud Storage**: cost must be €0. Cloud Storage needs a billing account, so photos are compressed (~150 KB) and stored in Firestore, max 5 per place, hutch, or kind.
+- 2026-11-06 **Offline-first with Firestore persistence**: poor coverage on the farm.
+- 2026-11-06 **Count changes as events**: two people editing offline never lose updates. Text fields use last-write-wins.
+- 2026-11-06 **No map or GPS in v1**: words and photos are enough. A drawn layout and satellite map are future work.
+- 2026-11-06 **Sitter is a role in the app, not a web link**: the beta sitter (family) installs the app. This keeps offline working. Sign-in by Google or email/password, by owner invite, limited to a date range.
+- 2026-11-06 **All owners have equal rights**: the household creator is admin (remove owners, delete household).
+- 2026-11-06 **Feeding plan per kind with per-hutch override**: a sitter walks hutch by hutch.
+- 2026-11-06 **Dutch default, English supported**.

@@ -66,5 +66,6 @@ Place → Hutch → (Kind + count)
 - Cloud Storage: avoided to keep the cost at zero.
 
 ## Open points
-- Repository visibility and name (assumed: private, `farm-animal-manager`).
-- Sitter sign-in method inside the app (assumed: Google or email invite).
+- None. The sitter signs in with Google or email/password, by owner invite. The repo is private: `farm-animal-manager`.
+
+See `AGENTS.md` for how decisions are recorded, `docs/DECISIONS.md` for the reasons, and `docs/GUIDELINES.md` for conventions.

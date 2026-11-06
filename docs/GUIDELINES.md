@@ -1,0 +1,26 @@
+# Guidelines
+
+## Code
+- Flutter stable, Dart null safety, Material 3.
+- Structure by feature: `lib/features/<feature>/{data,domain,presentation}`, shared code in `lib/core`.
+- State management: Riverpod.
+- Data access only through repositories. UI never calls Firestore directly.
+- Models are immutable. Count changes are always written as `CountEvent`s, never by overwriting a number.
+- Lint with `flutter analyze`. Add tests for domain logic (count sums, feeding checks, breeding reminders).
+- Comments only where the code needs clarification.
+
+## Offline
+- Enable Firestore persistence. Every write must work without a connection.
+- Photos are resized and compressed on the device before saving. Reject more than 5 per entity.
+
+## UI
+- Text comes from localisation files (`lib/l10n`, `app_nl.arb` is the default, `app_en.arb`). No hard-coded strings.
+- Owner UI: efficient and clear. Sitter UI: very simple, large buttons, one screen for "today", few words, no menus.
+- Always show a hutch photo next to its name so it is recognisable.
+
+## Security and privacy
+- Firestore rules: only household members can read or write that household's data. Sitters can only read, comment, and write feeding checks, and only within their date range.
+- No secrets in git: `google-services.json`, keystores, `.env`.
+
+## Process
+- Record new decisions in `docs/DECISIONS.md` and scope changes in `DESIGN.md`.
