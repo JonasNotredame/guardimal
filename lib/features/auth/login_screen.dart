@@ -72,8 +72,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Icon(Icons.pets,
-                        size: 64, color: Theme.of(context).colorScheme.primary),
+                    Center(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(28),
+                        child: Image.asset('assets/icon/logo.png', width: 112, height: 112),
+                      ),
+                    ),
                     const SizedBox(height: 8),
                     Text(l10n.appTitle,
                         textAlign: TextAlign.center,
@@ -88,9 +92,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       label: Text(l10n.signInWithGoogle),
                     ),
                     const SizedBox(height: 24),
-                    Text(l10n.orWithEmail,
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodySmall),
+                    const Divider(),
                     const SizedBox(height: 16),
                     if (_register) ...[
                       TextFormField(
