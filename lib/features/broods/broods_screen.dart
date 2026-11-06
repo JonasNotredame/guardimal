@@ -318,8 +318,6 @@ Future<void> showBroodEditor(BuildContext context, WidgetRef ref, {Brood? initia
   );
   final eggCount = int.tryParse(eggs.text.trim());
   final noteText = note.text;
-  eggs.dispose();
-  note.dispose();
   if (result != true) return;
   repo?.save(Brood(
     id: initial?.id ?? '',

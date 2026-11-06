@@ -364,7 +364,8 @@ class _HouseholdsSection extends ConsumerWidget {
                           busy = false;
                           error = l10n.invalidCode;
                         });
-                      } catch (_) {
+                      } catch (e) {
+                        debugPrint('Join failed: $e');
                         setState(() {
                           busy = false;
                           error = l10n.errorGeneric;
@@ -377,7 +378,6 @@ class _HouseholdsSection extends ConsumerWidget {
         ),
       ),
     );
-    code.dispose();
   }
 }
 
