@@ -26,3 +26,5 @@ Never leave a decision only in chat.
 - Small, focused commits. Do not commit secrets. keystores, service-account keys, and `.env` files stay out of git. `google-services.json` and `firebase_options.dart` hold public client identifiers and are committed (the repo is private; security comes from Firestore rules).
 - Run `flutter analyze` and `flutter test` before committing.
 - Ask the owner before changing scope or adding dependencies with a cost.
+
+- Database changes must be backward compatible with existing data (additive only), see `docs/GUIDELINES.md` "Data compatibility".

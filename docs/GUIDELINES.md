@@ -34,3 +34,9 @@
 - Buttons are rounded rectangles of normal size; icon buttons stay plain. Theme lives in `lib/core/theme.dart`.
 - Vandaag cards open `FeedingDetailScreen` (where, how many, when, what, breeding, photos).
 - Work in tiles: photo tiles for lists (`ItemTile`) and `StatTile`/`TileGrid` for summaries (`lib/core/widgets.dart`). Use `InfoButton` to explain terms that may be unclear.
+
+## Data compatibility
+- Apps in the field hold old data and an older APK may run next to a newer one. Never change the database in a way that breaks old data or old app versions.
+- Only additive changes: new optional fields with a safe default when missing, new collections. Never rename or remove fields or collections, never change the type or meaning of existing fields, never require a migration.
+- Firestore rules may only be loosened or extended, never tightened for existing data or paths.
+- Test new code against documents that lack the new fields.

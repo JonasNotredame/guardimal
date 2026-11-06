@@ -59,3 +59,6 @@ Bij de eerste locatie vragen we of er meerdere locaties zijn (uitleg staat in de
 Bij "Nee" op de vraag naar meerdere locaties wordt een verborgen locatie (`single: true`) aangemaakt. De Locaties-tab toont dan direct de specifieke locaties, gewoon "locaties" genoemd.
 
 De Locaties-tab toont altijd de specifieke locaties van het gekozen adres. Bij meerdere adressen staat in de header een dropdown om van adres te wisselen; extra adres toevoegen/bewerken kan via de icoontjes rechtsboven. Vervangt de aparte "single place"-weergave.
+
+## Database changes must stay backward compatible
+De eigenaar verstuurt updates via APK; oude data moet blijven werken. Daarom alleen additieve wijzigingen (optionele velden met default, nieuwe collecties), geen hernoemen/verwijderen/hertypen. Zie docs/GUIDELINES.md.
