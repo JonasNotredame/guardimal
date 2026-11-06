@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'features/catalog/catalog_repository.dart';
 import 'features/catalog/catalog_screens.dart';
+import 'features/feeding/feeding_widgets.dart';
 import 'features/household/home_screen.dart';
 import 'l10n/app_localizations.dart';
 
@@ -19,6 +20,7 @@ class _MainShellState extends State<MainShell> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final pages = <Widget>[
+      const TodayScreen(),
       ItemListScreen(
         kind: CatalogKind.places,
         title: l10n.places,
@@ -42,6 +44,7 @@ class _MainShellState extends State<MainShell> {
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: [
+          NavigationDestination(icon: const Icon(Icons.today), label: l10n.today),
           NavigationDestination(icon: const Icon(Icons.landscape), label: l10n.places),
           NavigationDestination(icon: const Icon(Icons.pets), label: l10n.animalKinds),
           NavigationDestination(icon: const Icon(Icons.home), label: l10n.household),

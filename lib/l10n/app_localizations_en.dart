@@ -268,4 +268,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noHistoryYet => 'No changes yet.';
+
+  @override
+  String get feedingPlan => 'Feeding plan';
+
+  @override
+  String get noFeedingPlan => 'No feeding plan yet.';
+
+  @override
+  String get feedFood => 'Food';
+
+  @override
+  String get feedAmount => 'Amount';
+
+  @override
+  String get feedAmountHint => 'e.g. 2 scoops';
+
+  @override
+  String get feedTimes => 'Times';
+
+  @override
+  String get addTime => 'Add time';
+
+  @override
+  String get feedNotes => 'Notes (water, medication, do not give...)';
+
+  @override
+  String get feedingForThisHutch => 'Feeding plan for this hutch';
+
+  @override
+  String get nothingToFeed =>
+      'Nothing to feed. Set a feeding plan with times on a kind.';
+
+  @override
+  String doneBy(String name) {
+    return 'done by $name';
+  }
 }

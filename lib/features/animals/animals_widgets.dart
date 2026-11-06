@@ -6,6 +6,7 @@ import '../../l10n/app_localizations.dart';
 import '../auth/auth_repository.dart';
 import '../catalog/catalog_repository.dart';
 import '../catalog/catalog_screens.dart';
+import '../feeding/feeding_widgets.dart';
 import 'animals_repository.dart';
 
 String reasonLabel(AppLocalizations l10n, CountReason reason) => switch (reason) {
@@ -365,6 +366,11 @@ class _CountSheetState extends ConsumerState<_CountSheet> {
                   onPressed: _remove,
                 ),
               ],
+            ),
+            TextButton.icon(
+              icon: const Icon(Icons.restaurant),
+              label: Text(l10n.feedingForThisHutch),
+              onPressed: () => editHutchPlan(context, ref, hutch: widget.hutch, kind: widget.kind),
             ),
           ],
         ),

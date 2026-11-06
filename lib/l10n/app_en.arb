@@ -119,5 +119,23 @@
   },
   "whereAreThey": "Where are they?",
   "notInAnyHutch": "This kind is not in any hutch.",
-  "noHistoryYet": "No changes yet."
+  "noHistoryYet": "No changes yet.",
+  "feedingPlan": "Feeding plan",
+  "noFeedingPlan": "No feeding plan yet.",
+  "feedFood": "Food",
+  "feedAmount": "Amount",
+  "feedAmountHint": "e.g. 2 scoops",
+  "feedTimes": "Times",
+  "addTime": "Add time",
+  "feedNotes": "Notes (water, medication, do not give...)",
+  "feedingForThisHutch": "Feeding plan for this hutch",
+  "nothingToFeed": "Nothing to feed. Set a feeding plan with times on a kind.",
+  "doneBy": "done by {name}",
+  "@doneBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

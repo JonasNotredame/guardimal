@@ -21,3 +21,6 @@ Format: date, decision, reason. Newest at the bottom.
 
 ## Counts via increments plus events
 Counts live in `hutchKinds/{hutchId_kindId}` and change only through `FieldValue.increment`, so concurrent offline edits merge. Each change also writes an immutable `countEvents` doc (delta, reason, who, hutch/kind name snapshots) used for the history screen. Events survive deletes of hutches and kinds; links are removed in cascade.
+
+## Feeding plans and daily check-offs
+Plans live in `feedingPlans`: doc id = kind id (default) or `hutchId_kindId` (hutch override; wins when non-empty). A plan has food, amount, times (HH:mm) and notes. Each time is one tick per day in `feedingChecks/{date}_{linkId}_{slot}` with who ticked. Owners edit plans; every member who can read (sitters included) can tick and untick. The "Vandaag" tab is the first tab.

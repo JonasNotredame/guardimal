@@ -589,6 +589,72 @@ abstract class AppLocalizations {
   /// In nl, this message translates to:
   /// **'Nog geen wijzigingen.'**
   String get noHistoryYet;
+
+  /// No description provided for @feedingPlan.
+  ///
+  /// In nl, this message translates to:
+  /// **'Voerschema'**
+  String get feedingPlan;
+
+  /// No description provided for @noFeedingPlan.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nog geen voerschema.'**
+  String get noFeedingPlan;
+
+  /// No description provided for @feedFood.
+  ///
+  /// In nl, this message translates to:
+  /// **'Voer'**
+  String get feedFood;
+
+  /// No description provided for @feedAmount.
+  ///
+  /// In nl, this message translates to:
+  /// **'Hoeveelheid'**
+  String get feedAmount;
+
+  /// No description provided for @feedAmountHint.
+  ///
+  /// In nl, this message translates to:
+  /// **'bv. 2 scheppen'**
+  String get feedAmountHint;
+
+  /// No description provided for @feedTimes.
+  ///
+  /// In nl, this message translates to:
+  /// **'Tijdstippen'**
+  String get feedTimes;
+
+  /// No description provided for @addTime.
+  ///
+  /// In nl, this message translates to:
+  /// **'Tijd toevoegen'**
+  String get addTime;
+
+  /// No description provided for @feedNotes.
+  ///
+  /// In nl, this message translates to:
+  /// **'Opmerkingen (water, medicatie, niet geven...)'**
+  String get feedNotes;
+
+  /// No description provided for @feedingForThisHutch.
+  ///
+  /// In nl, this message translates to:
+  /// **'Voerschema voor dit hok'**
+  String get feedingForThisHutch;
+
+  /// No description provided for @nothingToFeed.
+  ///
+  /// In nl, this message translates to:
+  /// **'Niets te voeren. Stel een voerschema met tijdstippen in bij een diersoort.'**
+  String get nothingToFeed;
+
+  /// No description provided for @doneBy.
+  ///
+  /// In nl, this message translates to:
+  /// **'gedaan door {name}'**
+  String doneBy(String name);
 }
 
 class _AppLocalizationsDelegate

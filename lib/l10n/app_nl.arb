@@ -119,5 +119,23 @@
   },
   "whereAreThey": "Waar zitten ze?",
   "notInAnyHutch": "Deze soort zit in geen enkel hok.",
-  "noHistoryYet": "Nog geen wijzigingen."
+  "noHistoryYet": "Nog geen wijzigingen.",
+  "feedingPlan": "Voerschema",
+  "noFeedingPlan": "Nog geen voerschema.",
+  "feedFood": "Voer",
+  "feedAmount": "Hoeveelheid",
+  "feedAmountHint": "bv. 2 scheppen",
+  "feedTimes": "Tijdstippen",
+  "addTime": "Tijd toevoegen",
+  "feedNotes": "Opmerkingen (water, medicatie, niet geven...)",
+  "feedingForThisHutch": "Voerschema voor dit hok",
+  "nothingToFeed": "Niets te voeren. Stel een voerschema met tijdstippen in bij een diersoort.",
+  "doneBy": "gedaan door {name}",
+  "@doneBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

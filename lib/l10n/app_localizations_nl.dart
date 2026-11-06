@@ -271,4 +271,40 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get noHistoryYet => 'Nog geen wijzigingen.';
+
+  @override
+  String get feedingPlan => 'Voerschema';
+
+  @override
+  String get noFeedingPlan => 'Nog geen voerschema.';
+
+  @override
+  String get feedFood => 'Voer';
+
+  @override
+  String get feedAmount => 'Hoeveelheid';
+
+  @override
+  String get feedAmountHint => 'bv. 2 scheppen';
+
+  @override
+  String get feedTimes => 'Tijdstippen';
+
+  @override
+  String get addTime => 'Tijd toevoegen';
+
+  @override
+  String get feedNotes => 'Opmerkingen (water, medicatie, niet geven...)';
+
+  @override
+  String get feedingForThisHutch => 'Voerschema voor dit hok';
+
+  @override
+  String get nothingToFeed =>
+      'Niets te voeren. Stel een voerschema met tijdstippen in bij een diersoort.';
+
+  @override
+  String doneBy(String name) {
+    return 'gedaan door $name';
+  }
 }
