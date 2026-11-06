@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import 'core/main_nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/navigation.dart';
@@ -55,17 +57,7 @@ class _MainShellState extends ConsumerState<MainShell> {
 
     return Scaffold(
       body: IndexedStack(index: index, children: pages),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: index,
-        onDestinationSelected: (i) => ref.read(tabIndexProvider.notifier).select(i),
-        destinations: [
-          NavigationDestination(icon: const Icon(Icons.today), label: l10n.today),
-          NavigationDestination(icon: const Icon(Icons.landscape), label: l10n.places),
-          NavigationDestination(icon: const Icon(Icons.pets), label: l10n.animalKinds),
-          NavigationDestination(icon: const Icon(Icons.egg), label: l10n.eggs),
-          NavigationDestination(icon: const Icon(Icons.egg_alt), label: l10n.brooding),
-        ],
-      ),
+      bottomNavigationBar: const MainNavBar(),
     );
   }
 }

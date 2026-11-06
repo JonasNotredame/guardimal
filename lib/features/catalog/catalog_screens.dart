@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../../core/main_nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme.dart';
@@ -298,6 +300,7 @@ class ItemDetailScreen extends ConsumerWidget {
         ref.watch(hutchKindsProvider).value ?? const <HutchKind>[];
 
     return Scaffold(
+      bottomNavigationBar: const MainNavBar(popToRoot: true),
       appBar: AppBar(
         title: Text(item.name),
         actions: [

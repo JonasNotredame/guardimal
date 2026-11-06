@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../../core/main_nav_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
@@ -65,6 +67,7 @@ class FeedingDetailScreen extends ConsumerWidget {
     final dayMonth = DateFormat.MMMd(locale);
 
     return Scaffold(
+      bottomNavigationBar: const MainNavBar(popToRoot: true),
       appBar: AppBar(title: Text(kind.name)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),

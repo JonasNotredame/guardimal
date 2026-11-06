@@ -1,3 +1,4 @@
+import '../../core/main_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -481,6 +482,7 @@ class HistoryScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text('${l10n.history} · $title')),
+      bottomNavigationBar: const MainNavBar(popToRoot: true),
       body: events.isEmpty
           ? Center(child: Text(l10n.noHistoryYet))
           : ListView(

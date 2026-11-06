@@ -1,3 +1,4 @@
+import '../../core/main_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -59,6 +60,7 @@ class _CommentsScreenState extends ConsumerState<CommentsScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.comments)),
+      bottomNavigationBar: const MainNavBar(popToRoot: true),
       body: Column(
         children: [
           Expanded(
