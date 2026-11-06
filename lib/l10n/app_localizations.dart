@@ -113,13 +113,13 @@ abstract class AppLocalizations {
   /// No description provided for @places.
   ///
   /// In nl, this message translates to:
-  /// **'Plaatsen'**
+  /// **'Locaties'**
   String get places;
 
   /// No description provided for @hutches.
   ///
   /// In nl, this message translates to:
-  /// **'Hokken'**
+  /// **'Specifieke locaties'**
   String get hutches;
 
   /// No description provided for @animalKinds.
@@ -407,7 +407,7 @@ abstract class AppLocalizations {
   /// No description provided for @deletePlaceWarning.
   ///
   /// In nl, this message translates to:
-  /// **'De plaats, alle hokken en foto\'s worden verwijderd.'**
+  /// **'De locatie, alle specifieke locaties en foto\'s worden verwijderd.'**
   String get deletePlaceWarning;
 
   /// No description provided for @deleteWarning.
@@ -419,19 +419,19 @@ abstract class AppLocalizations {
   /// No description provided for @addHutch.
   ///
   /// In nl, this message translates to:
-  /// **'Hok toevoegen'**
+  /// **'Specifieke locatie toevoegen'**
   String get addHutch;
 
   /// No description provided for @noHutchesYet.
   ///
   /// In nl, this message translates to:
-  /// **'Nog geen hokken in deze plaats.'**
+  /// **'Nog geen specifieke locaties in deze locatie.'**
   String get noHutchesYet;
 
   /// No description provided for @addPlace.
   ///
   /// In nl, this message translates to:
-  /// **'Plaats toevoegen'**
+  /// **'Locatie toevoegen'**
   String get addPlace;
 
   /// No description provided for @addKind.
@@ -443,7 +443,7 @@ abstract class AppLocalizations {
   /// No description provided for @noPlacesYet.
   ///
   /// In nl, this message translates to:
-  /// **'Nog geen plaatsen. Voeg bijvoorbeeld je tuin of boerderij toe.'**
+  /// **'Nog geen locaties. Voeg bijvoorbeeld je tuin of boerderij toe.'**
   String get noPlacesYet;
 
   /// No description provided for @noKindsYet.
@@ -473,7 +473,7 @@ abstract class AppLocalizations {
   /// No description provided for @noAnimalsYet.
   ///
   /// In nl, this message translates to:
-  /// **'Nog geen dieren in dit hok.'**
+  /// **'Nog geen dieren op deze specifieke locatie.'**
   String get noAnimalsYet;
 
   /// No description provided for @addAnimals.
@@ -539,7 +539,7 @@ abstract class AppLocalizations {
   /// No description provided for @noOtherHutches.
   ///
   /// In nl, this message translates to:
-  /// **'Er is geen ander hok om naartoe te verplaatsen.'**
+  /// **'Er is geen andere specifieke locatie om naartoe te verplaatsen.'**
   String get noOtherHutches;
 
   /// No description provided for @moveTo.
@@ -557,7 +557,7 @@ abstract class AppLocalizations {
   /// No description provided for @removeFromHutch.
   ///
   /// In nl, this message translates to:
-  /// **'Uit hok halen'**
+  /// **'Van deze locatie halen'**
   String get removeFromHutch;
 
   /// No description provided for @currentCount.
@@ -581,7 +581,7 @@ abstract class AppLocalizations {
   /// No description provided for @notInAnyHutch.
   ///
   /// In nl, this message translates to:
-  /// **'Deze soort zit in geen enkel hok.'**
+  /// **'Deze soort zit op geen enkele locatie.'**
   String get notInAnyHutch;
 
   /// No description provided for @noHistoryYet.
@@ -641,7 +641,7 @@ abstract class AppLocalizations {
   /// No description provided for @feedingForThisHutch.
   ///
   /// In nl, this message translates to:
-  /// **'Voerschema voor dit hok'**
+  /// **'Voerschema voor deze specifieke locatie'**
   String get feedingForThisHutch;
 
   /// No description provided for @nothingToFeed.

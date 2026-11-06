@@ -31,3 +31,7 @@ Plans live in `feedingPlans`: doc id = kind id (default) or `hutchId_kindId` (hu
 - Reminders are LOCAL notifications on owner devices only (09:00, 180-day horizon, max 40, inexact). Rescheduled when the app runs and after boot.
 - Limitation: Spark plan has no Cloud Functions, so no server push. Owners are not notified of sitter comments or ticks while the app is closed. Future work.
 - compileSdk = 37 and core library desugaring are required by flutter_local_notifications 23.
+
+## Naming and inline kinds
+- UI names: "Plaats" -> "Locatie" and "Hok" -> "Specifieke locatie" (EN: Location / Specific location). Code keeps place/hutch.
+- Adding animals: the kind dropdown has a "+ Diersoort toevoegen" option that creates the kind inline (name only) and then adds the animals.

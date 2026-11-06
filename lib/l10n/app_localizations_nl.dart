@@ -16,10 +16,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get welcome => 'Welkom op de boerderij';
 
   @override
-  String get places => 'Plaatsen';
+  String get places => 'Locaties';
 
   @override
-  String get hutches => 'Hokken';
+  String get hutches => 'Specifieke locaties';
 
   @override
   String get animalKinds => 'Diersoorten';
@@ -172,26 +172,26 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get deletePlaceWarning =>
-      'De plaats, alle hokken en foto\'s worden verwijderd.';
+      'De locatie, alle specifieke locaties en foto\'s worden verwijderd.';
 
   @override
   String get deleteWarning => 'Dit kan niet ongedaan gemaakt worden.';
 
   @override
-  String get addHutch => 'Hok toevoegen';
+  String get addHutch => 'Specifieke locatie toevoegen';
 
   @override
-  String get noHutchesYet => 'Nog geen hokken in deze plaats.';
+  String get noHutchesYet => 'Nog geen specifieke locaties in deze locatie.';
 
   @override
-  String get addPlace => 'Plaats toevoegen';
+  String get addPlace => 'Locatie toevoegen';
 
   @override
   String get addKind => 'Diersoort toevoegen';
 
   @override
   String get noPlacesYet =>
-      'Nog geen plaatsen. Voeg bijvoorbeeld je tuin of boerderij toe.';
+      'Nog geen locaties. Voeg bijvoorbeeld je tuin of boerderij toe.';
 
   @override
   String get noKindsYet =>
@@ -207,7 +207,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get history => 'Geschiedenis';
 
   @override
-  String get noAnimalsYet => 'Nog geen dieren in dit hok.';
+  String get noAnimalsYet => 'Nog geen dieren op deze specifieke locatie.';
 
   @override
   String get addAnimals => 'Dieren toevoegen';
@@ -242,7 +242,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get noOtherHutches =>
-      'Er is geen ander hok om naartoe te verplaatsen.';
+      'Er is geen andere specifieke locatie om naartoe te verplaatsen.';
 
   @override
   String get moveTo => 'Verplaatsen naar';
@@ -251,7 +251,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get move => 'Verplaatsen';
 
   @override
-  String get removeFromHutch => 'Uit hok halen';
+  String get removeFromHutch => 'Van deze locatie halen';
 
   @override
   String currentCount(int count) {
@@ -267,7 +267,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get whereAreThey => 'Waar zitten ze?';
 
   @override
-  String get notInAnyHutch => 'Deze soort zit in geen enkel hok.';
+  String get notInAnyHutch => 'Deze soort zit op geen enkele locatie.';
 
   @override
   String get noHistoryYet => 'Nog geen wijzigingen.';
@@ -297,7 +297,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get feedNotes => 'Opmerkingen (water, medicatie, niet geven...)';
 
   @override
-  String get feedingForThisHutch => 'Voerschema voor dit hok';
+  String get feedingForThisHutch => 'Voerschema voor deze specifieke locatie';
 
   @override
   String get nothingToFeed =>

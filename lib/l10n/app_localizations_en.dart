@@ -16,10 +16,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcome => 'Welcome to the farm';
 
   @override
-  String get places => 'Places';
+  String get places => 'Locations';
 
   @override
-  String get hutches => 'Hutches';
+  String get hutches => 'Specific locations';
 
   @override
   String get animalKinds => 'Animal kinds';
@@ -171,26 +171,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deletePlaceWarning =>
-      'The place, all its hutches and photos will be deleted.';
+      'The location, all its specific locations and photos will be deleted.';
 
   @override
   String get deleteWarning => 'This cannot be undone.';
 
   @override
-  String get addHutch => 'Add hutch';
+  String get addHutch => 'Add specific location';
 
   @override
-  String get noHutchesYet => 'No hutches in this place yet.';
+  String get noHutchesYet => 'No specific locations in this location yet.';
 
   @override
-  String get addPlace => 'Add place';
+  String get addPlace => 'Add location';
 
   @override
   String get addKind => 'Add animal kind';
 
   @override
   String get noPlacesYet =>
-      'No places yet. Add your garden or farm, for example.';
+      'No locations yet. Add your garden or farm, for example.';
 
   @override
   String get noKindsYet =>
@@ -206,7 +206,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get history => 'History';
 
   @override
-  String get noAnimalsYet => 'No animals in this hutch yet.';
+  String get noAnimalsYet => 'No animals at this specific location yet.';
 
   @override
   String get addAnimals => 'Add animals';
@@ -239,7 +239,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reasonOther => 'Other reason';
 
   @override
-  String get noOtherHutches => 'There is no other hutch to move to.';
+  String get noOtherHutches =>
+      'There is no other specific location to move to.';
 
   @override
   String get moveTo => 'Move to';
@@ -248,7 +249,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get move => 'Move';
 
   @override
-  String get removeFromHutch => 'Remove from hutch';
+  String get removeFromHutch => 'Remove from this location';
 
   @override
   String currentCount(int count) {
@@ -264,7 +265,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whereAreThey => 'Where are they?';
 
   @override
-  String get notInAnyHutch => 'This kind is not in any hutch.';
+  String get notInAnyHutch => 'This kind is not at any location.';
 
   @override
   String get noHistoryYet => 'No changes yet.';
@@ -294,7 +295,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedNotes => 'Notes (water, medication, do not give...)';
 
   @override
-  String get feedingForThisHutch => 'Feeding plan for this hutch';
+  String get feedingForThisHutch => 'Feeding plan for this specific location';
 
   @override
   String get nothingToFeed =>

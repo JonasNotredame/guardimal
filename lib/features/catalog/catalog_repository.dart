@@ -72,7 +72,7 @@ class CatalogRepository {
     });
   }
 
-  void saveItem(
+  String saveItem(
     CatalogKind kind, {
     String? id,
     required String name,
@@ -87,6 +87,7 @@ class CatalogRepository {
       if (id == null && parentId != null) 'parentId': parentId,
     };
     unawaited(doc.set(data, SetOptions(merge: true)).catchError(_logError));
+    return doc.id;
   }
 
   /// Removes an item with its photos and, for places, its hutches.

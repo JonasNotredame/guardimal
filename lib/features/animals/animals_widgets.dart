@@ -68,22 +68,12 @@ class _Stepper extends StatelessWidget {
 Future<void> showAddAnimalDialog(BuildContext context, WidgetRef ref, CatalogItem hutch) async {
   final l10n = AppLocalizations.of(context);
   final kinds = ref.read(itemsProvider(CatalogKind.kinds)).value ?? const <CatalogItem>[];
-  if (kinds.isEmpty) {
-    await showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        content: Text(l10n.createKindFirst),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l10n.close)),
-        ],
-      ),
-    );
-    return;
-  }
   final actor = currentActor(ref);
   if (actor == null || !context.mounted) return;
 
-  String kindId = kinds.first.id;
+  const newKind = '\u0000new';
+  String kindId = kinds.isEmpty ? newKind : kinds.first.id;
+  final newName = TextEditingController();
   int count = 1;
   final confirmed = await showDialog<bool>(
     context: context,
@@ -98,9 +88,24 @@ Future<void> showAddAnimalDialog(BuildContext context, WidgetRef ref, CatalogIte
               decoration: InputDecoration(labelText: l10n.animalKind),
               items: [
                 for (final k in kinds) DropdownMenuItem(value: k.id, child: Text(k.name)),
+                DropdownMenuItem(
+                  value: newKind,
+                  child: Text('+ ${l10n.addKind}',
+                      style: TextStyle(color: Theme.of(context).colorScheme.primary)),
+                ),
               ],
               onChanged: (v) => setState(() => kindId = v ?? kindId),
             ),
+            if (kindId == newKind) ...[
+              const SizedBox(height: 12),
+              TextField(
+                controller: newName,
+                autofocus: true,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: InputDecoration(labelText: l10n.name),
+                onChanged: (_) => setState(() {}),
+              ),
+            ],
             const SizedBox(height: 16),
             _Stepper(value: count, min: 1, onChanged: (v) => setState(() => count = v)),
           ],
@@ -109,18 +114,36 @@ Future<void> showAddAnimalDialog(BuildContext context, WidgetRef ref, CatalogIte
           TextButton(
               onPressed: () => Navigator.pop(dialogContext, false), child: Text(l10n.cancel)),
           FilledButton(
-              onPressed: () => Navigator.pop(dialogContext, true), child: Text(l10n.save)),
+              onPressed: kindId == newKind && newName.text.trim().isEmpty
+                  ? null
+                  : () => Navigator.pop(dialogContext, true),
+              child: Text(l10n.save)),
         ],
       ),
     ),
   );
+  final typedName = newName.text.trim();
+  newName.dispose();
   if (confirmed != true) return;
-  final kind = kinds.firstWhere((k) => k.id == kindId);
+  final String resolvedId;
+  final String resolvedName;
+  if (kindId == newKind) {
+    final created = ref
+        .read(catalogRepositoryProvider)
+        ?.saveItem(CatalogKind.kinds, name: typedName, description: '');
+    if (created == null) return;
+    resolvedId = created;
+    resolvedName = typedName;
+  } else {
+    final kind = kinds.firstWhere((k) => k.id == kindId);
+    resolvedId = kind.id;
+    resolvedName = kind.name;
+  }
   ref.read(animalsRepositoryProvider)?.changeCount(
         hutchId: hutch.id,
-        kindId: kind.id,
+        kindId: resolvedId,
         hutchName: hutch.name,
-        kindName: kind.name,
+        kindName: resolvedName,
         delta: count,
         reason: CountReason.initial,
         actor: actor,
