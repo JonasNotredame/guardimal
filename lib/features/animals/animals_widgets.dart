@@ -124,7 +124,6 @@ Future<void> showAddAnimalDialog(BuildContext context, WidgetRef ref, CatalogIte
     ),
   );
   final typedName = newName.text.trim();
-  newName.dispose();
   if (confirmed != true) return;
   final String resolvedId;
   final String resolvedName;
