@@ -1261,6 +1261,12 @@ abstract class AppLocalizations {
   /// In nl, this message translates to:
   /// **'Thuis'**
   String get defaultPlaceName;
+
+  /// No description provided for @addOtherAddress.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nog een adres toevoegen'**
+  String get addOtherAddress;
 }
 
 class _AppLocalizationsDelegate

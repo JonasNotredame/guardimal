@@ -100,6 +100,11 @@ class CatalogRepository {
     return doc.id;
   }
 
+  /// Turns the automatic single place into a normal place.
+  void clearSingle(String id) {
+    unawaited(_col(CatalogKind.places).doc(id).update({'single': false}).catchError(_logError));
+  }
+
   /// Removes an item with its photos and, for places, its hutches.
   Future<void> deleteItem(CatalogKind kind, String id) async {
     final batch = _db.batch();

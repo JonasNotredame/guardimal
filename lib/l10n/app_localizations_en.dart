@@ -662,4 +662,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get defaultPlaceName => 'Home';
+
+  @override
+  String get addOtherAddress => 'Add another address';
 }

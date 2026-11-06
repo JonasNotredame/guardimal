@@ -664,4 +664,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get defaultPlaceName => 'Thuis';
+
+  @override
+  String get addOtherAddress => 'Nog een adres toevoegen';
 }

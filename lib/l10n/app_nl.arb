@@ -305,5 +305,6 @@
   "multiplePlacesAnswer": "Op meerdere adressen",
   "yes": "Ja",
   "no": "Nee",
-  "defaultPlaceName": "Thuis"
+  "defaultPlaceName": "Thuis",
+  "addOtherAddress": "Nog een adres toevoegen"
 }

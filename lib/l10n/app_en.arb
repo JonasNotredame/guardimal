@@ -305,5 +305,6 @@
   "multiplePlacesAnswer": "At multiple addresses",
   "yes": "Yes",
   "no": "No",
-  "defaultPlaceName": "Home"
+  "defaultPlaceName": "Home",
+  "addOtherAddress": "Add another address"
 }
