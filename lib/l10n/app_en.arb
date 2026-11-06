@@ -137,5 +137,29 @@
         "type": "String"
       }
     }
+  },
+  "comments": "Comments",
+  "noCommentsYet": "No comments yet.",
+  "writeComment": "Write a comment...",
+  "breeding": "Breeding period",
+  "noBreedingPlan": "No breeding period set.",
+  "breedingStart": "Start",
+  "breedingEnd": "End",
+  "pickDayMonth": "Pick day and month",
+  "checkEveryDays": "Check every {days} days",
+  "breedingReminderBody": "Time to check: {kind}",
+  "@checkEveryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@breedingReminderBody": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
   }
 }

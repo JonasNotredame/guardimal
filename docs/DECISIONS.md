@@ -24,3 +24,10 @@ Counts live in `hutchKinds/{hutchId_kindId}` and change only through `FieldValue
 
 ## Feeding plans and daily check-offs
 Plans live in `feedingPlans`: doc id = kind id (default) or `hutchId_kindId` (hutch override; wins when non-empty). A plan has food, amount, times (HH:mm) and notes. Each time is one tick per day in `feedingChecks/{date}_{linkId}_{slot}` with who ticked. Owners edit plans; every member who can read (sitters included) can tick and untick. The "Vandaag" tab is the first tab.
+
+## Comments, breeding, reminders (blocks 5-6)
+- Comments: everyone with read access (incl. sitters) can post; owners or the author can delete.
+- Breeding plan per kind: window (day/month, may cross new year), recurring check interval, note.
+- Reminders are LOCAL notifications on owner devices only (09:00, 180-day horizon, max 40, inexact). Rescheduled when the app runs and after boot.
+- Limitation: Spark plan has no Cloud Functions, so no server push. Owners are not notified of sitter comments or ticks while the app is closed. Future work.
+- compileSdk = 37 and core library desugaring are required by flutter_local_notifications 23.

@@ -5,6 +5,7 @@ import '../../l10n/app_localizations.dart';
 import '../animals/animals_repository.dart';
 import '../animals/animals_widgets.dart';
 import '../catalog/catalog_repository.dart';
+import '../comments/comments_screen.dart';
 import 'feeding_repository.dart';
 
 String planSummary(AppLocalizations l10n, FeedingPlan plan) {
@@ -221,7 +222,19 @@ class TodayScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.today)),
+      appBar: AppBar(
+        title: Text(l10n.today),
+        actions: [
+          IconButton(
+            tooltip: l10n.comments,
+            icon: const Icon(Icons.chat_bubble_outline),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(builder: (_) => const CommentsScreen()),
+            ),
+          ),
+        ],
+      ),
       body: groups.isEmpty
           ? Center(
               child: Padding(

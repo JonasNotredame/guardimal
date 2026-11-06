@@ -304,4 +304,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String doneBy(String name) {
     return 'done by $name';
   }
+
+  @override
+  String get comments => 'Comments';
+
+  @override
+  String get noCommentsYet => 'No comments yet.';
+
+  @override
+  String get writeComment => 'Write a comment...';
+
+  @override
+  String get breeding => 'Breeding period';
+
+  @override
+  String get noBreedingPlan => 'No breeding period set.';
+
+  @override
+  String get breedingStart => 'Start';
+
+  @override
+  String get breedingEnd => 'End';
+
+  @override
+  String get pickDayMonth => 'Pick day and month';
+
+  @override
+  String checkEveryDays(int days) {
+    return 'Check every $days days';
+  }
+
+  @override
+  String breedingReminderBody(String kind) {
+    return 'Time to check: $kind';
+  }
 }

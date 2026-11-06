@@ -137,5 +137,29 @@
         "type": "String"
       }
     }
+  },
+  "comments": "Opmerkingen",
+  "noCommentsYet": "Nog geen opmerkingen.",
+  "writeComment": "Schrijf een opmerking...",
+  "breeding": "Broedperiode",
+  "noBreedingPlan": "Geen broedperiode ingesteld.",
+  "breedingStart": "Begin",
+  "breedingEnd": "Einde",
+  "pickDayMonth": "Kies dag en maand",
+  "checkEveryDays": "Controleer elke {days} dagen",
+  "breedingReminderBody": "Tijd om te controleren: {kind}",
+  "@checkEveryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "@breedingReminderBody": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -307,4 +307,38 @@ class AppLocalizationsNl extends AppLocalizations {
   String doneBy(String name) {
     return 'gedaan door $name';
   }
+
+  @override
+  String get comments => 'Opmerkingen';
+
+  @override
+  String get noCommentsYet => 'Nog geen opmerkingen.';
+
+  @override
+  String get writeComment => 'Schrijf een opmerking...';
+
+  @override
+  String get breeding => 'Broedperiode';
+
+  @override
+  String get noBreedingPlan => 'Geen broedperiode ingesteld.';
+
+  @override
+  String get breedingStart => 'Begin';
+
+  @override
+  String get breedingEnd => 'Einde';
+
+  @override
+  String get pickDayMonth => 'Kies dag en maand';
+
+  @override
+  String checkEveryDays(int days) {
+    return 'Controleer elke $days dagen';
+  }
+
+  @override
+  String breedingReminderBody(String kind) {
+    return 'Tijd om te controleren: $kind';
+  }
 }

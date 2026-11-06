@@ -655,6 +655,66 @@ abstract class AppLocalizations {
   /// In nl, this message translates to:
   /// **'gedaan door {name}'**
   String doneBy(String name);
+
+  /// No description provided for @comments.
+  ///
+  /// In nl, this message translates to:
+  /// **'Opmerkingen'**
+  String get comments;
+
+  /// No description provided for @noCommentsYet.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nog geen opmerkingen.'**
+  String get noCommentsYet;
+
+  /// No description provided for @writeComment.
+  ///
+  /// In nl, this message translates to:
+  /// **'Schrijf een opmerking...'**
+  String get writeComment;
+
+  /// No description provided for @breeding.
+  ///
+  /// In nl, this message translates to:
+  /// **'Broedperiode'**
+  String get breeding;
+
+  /// No description provided for @noBreedingPlan.
+  ///
+  /// In nl, this message translates to:
+  /// **'Geen broedperiode ingesteld.'**
+  String get noBreedingPlan;
+
+  /// No description provided for @breedingStart.
+  ///
+  /// In nl, this message translates to:
+  /// **'Begin'**
+  String get breedingStart;
+
+  /// No description provided for @breedingEnd.
+  ///
+  /// In nl, this message translates to:
+  /// **'Einde'**
+  String get breedingEnd;
+
+  /// No description provided for @pickDayMonth.
+  ///
+  /// In nl, this message translates to:
+  /// **'Kies dag en maand'**
+  String get pickDayMonth;
+
+  /// No description provided for @checkEveryDays.
+  ///
+  /// In nl, this message translates to:
+  /// **'Controleer elke {days} dagen'**
+  String checkEveryDays(int days);
+
+  /// No description provided for @breedingReminderBody.
+  ///
+  /// In nl, this message translates to:
+  /// **'Tijd om te controleren: {kind}'**
+  String breedingReminderBody(String kind);
 }
 
 class _AppLocalizationsDelegate
