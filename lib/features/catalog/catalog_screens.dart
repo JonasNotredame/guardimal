@@ -149,15 +149,14 @@ class ItemListScreen extends ConsumerWidget {
                     context: context,
                     builder: (dialogContext) => AlertDialog(
                       title: Text(l10n.multiplePlacesQuestion),
-                      content: Text(l10n.placeInfo),
                       actions: [
                         TextButton(
                           onPressed: () => Navigator.pop(dialogContext, false),
-                          child: Text(l10n.no),
+                          child: Text(l10n.onePlaceAnswer),
                         ),
                         FilledButton(
                           onPressed: () => Navigator.pop(dialogContext, true),
-                          child: Text(l10n.yes),
+                          child: Text(l10n.multiplePlacesAnswer),
                         ),
                       ],
                     ),

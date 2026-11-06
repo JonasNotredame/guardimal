@@ -648,7 +648,14 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get multiplePlacesQuestion => 'Zijn er meerdere locaties?';
+  String get multiplePlacesQuestion =>
+      'Zitten alle dieren op 1 fysiek adres of op meerdere adressen (bijvoorbeeld bij jou thuis en bij je ouders)?';
+
+  @override
+  String get onePlaceAnswer => '1 adres';
+
+  @override
+  String get multiplePlacesAnswer => 'Meerdere adressen';
 
   @override
   String get yes => 'Ja';

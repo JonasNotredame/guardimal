@@ -300,7 +300,9 @@
       }
     }
   },
-  "multiplePlacesQuestion": "Are there multiple locations?",
+  "multiplePlacesQuestion": "Are all animals at 1 physical address or at multiple addresses (for example at your home and at your parents')?",
+  "onePlaceAnswer": "1 address",
+  "multiplePlacesAnswer": "Multiple addresses",
   "yes": "Yes",
   "no": "No",
   "defaultPlaceName": "Home"
