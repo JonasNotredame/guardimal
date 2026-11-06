@@ -80,6 +80,7 @@ class AnimalsRepository {
             kindId: d.data()['kindId'] as String,
             count: (d.data()['count'] as num?)?.toInt() ?? 0,
           ))
+      .where((l) => l.count > 0) // old zero-count links no longer show
       .toList());
 
   Stream<List<CountEvent>> watchEvents() {
@@ -112,14 +113,20 @@ class AnimalsRepository {
     required int delta,
     required CountReason reason,
     required Actor actor,
+    int? currentCount,
   }) {
-    batch
-      ..set(
-        _links.doc(linkId(hutchId, kindId)),
+    final link = _links.doc(linkId(hutchId, kindId));
+    // An animal that reaches 0 leaves the location.
+    if (currentCount != null && currentCount + delta <= 0) {
+      batch.delete(link);
+    } else {
+      batch.set(
+        link,
         {'hutchId': hutchId, 'kindId': kindId, 'count': FieldValue.increment(delta)},
         SetOptions(merge: true),
-      )
-      ..set(_events.doc(), {
+      );
+    }
+    batch.set(_events.doc(), {
         'hutchId': hutchId,
         'kindId': kindId,
         'hutchName': hutchName,
@@ -140,9 +147,11 @@ class AnimalsRepository {
     required int delta,
     required CountReason reason,
     required Actor actor,
+    int? currentCount,
   }) {
     final batch = _db.batch();
     _stage(batch,
+        currentCount: currentCount,
         hutchId: hutchId,
         kindId: kindId,
         hutchName: hutchName,
@@ -162,9 +171,11 @@ class AnimalsRepository {
     required String kindName,
     required int amount,
     required Actor actor,
+    int? fromCount,
   }) {
     final batch = _db.batch();
     _stage(batch,
+        currentCount: fromCount,
         hutchId: fromHutchId,
         kindId: kindId,
         hutchName: fromHutchName,

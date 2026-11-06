@@ -235,6 +235,7 @@ class _CountSheetState extends ConsumerState<_CountSheet> {
           hutchName: widget.hutch.name,
           kindName: widget.kind.name,
           delta: _delta,
+          currentCount: widget.link.count,
           reason: _reason ?? CountReason.other,
           actor: actor,
         );
@@ -314,6 +315,7 @@ class _CountSheetState extends ConsumerState<_CountSheet> {
       kindId: widget.kind.id,
       kindName: widget.kind.name,
       amount: amount,
+      fromCount: widget.link.count,
       actor: actor,
     );
     navigator.pop();
