@@ -1,4 +1,4 @@
-package nl.notredame.farm_animal_manager
+package nl.notredame.guardimal
 
 import io.flutter.embedding.android.FlutterActivity
 

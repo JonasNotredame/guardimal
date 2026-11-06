@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:farm_animal_manager/main.dart';
+import 'package:guardimal/main.dart';
 
 void main() {
   testWidgets('shows Dutch welcome text by default', (tester) async {

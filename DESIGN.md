@@ -1,4 +1,4 @@
-# Farm Animal Manager: Design (v0.1, beta)
+# Guardimal: Design (v0.1, beta)
 
 ## Goal
 A shared household app for managing the animals on a family farm and garden. It shows what animals live where, how many there are, and how and when they are fed. It makes handing over care to a sitter (for example grandma) during a holiday easy.
@@ -66,6 +66,6 @@ Place → Hutch → (Kind + count)
 - Cloud Storage: avoided to keep the cost at zero.
 
 ## Open points
-- None. The sitter signs in with Google or email/password, by owner invite. The repo is private: `farm-animal-manager`.
+- None. The sitter signs in with Google or email/password, by owner invite. The repo is private: `guardimal`.
 
 See `AGENTS.md` for how decisions are recorded, `docs/DECISIONS.md` for the reasons, and `docs/GUIDELINES.md` for conventions.

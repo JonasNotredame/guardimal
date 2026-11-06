@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "nl.notredame.farm_animal_manager"
+    namespace = "nl.notredame.guardimal"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "nl.notredame.farm_animal_manager"
+        applicationId = "nl.notredame.guardimal"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
