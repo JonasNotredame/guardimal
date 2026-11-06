@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../animals/animals_widgets.dart';
 import '../breeding/breeding_widgets.dart';
@@ -106,20 +107,26 @@ class ItemListScreen extends ConsumerWidget {
               ),
             )
           : ListView(
-              padding: const EdgeInsets.only(bottom: 88),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
               children: [
                 for (final item in items)
-                  ListTile(
-                    leading: ItemThumb(ownerId: item.id, icon: icon),
-                    title: Text(item.name),
-                    subtitle: item.description.isEmpty
-                        ? null
-                        : Text(item.description, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute<void>(
-                        builder: (_) => ItemDetailScreen(kind: kind, itemId: item.id),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Card(
+                      child: ListTile(
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                        leading: ItemThumb(ownerId: item.id, icon: icon, size: 56),
+                        title: Text(item.name, style: Theme.of(context).textTheme.titleMedium),
+                        subtitle: item.description.isEmpty
+                            ? null
+                            : Text(item.description, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (_) => ItemDetailScreen(kind: kind, itemId: item.id),
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -130,18 +137,31 @@ class ItemListScreen extends ConsumerWidget {
 }
 
 class ItemThumb extends ConsumerWidget {
-  const ItemThumb({super.key, required this.ownerId, required this.icon});
+  const ItemThumb({super.key, required this.ownerId, required this.icon, this.size = 52});
 
   final String ownerId;
   final IconData icon;
+  final double size;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final photos = ref.watch(photosProvider(ownerId)).value;
+    final radius = BorderRadius.circular(size * 0.32);
     if (photos == null || photos.isEmpty) {
-      return CircleAvatar(child: Icon(icon));
+      return Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: sunny.withValues(alpha: 0.30),
+          borderRadius: radius,
+        ),
+        child: Icon(icon, size: size * 0.5, color: Theme.of(context).colorScheme.primary),
+      );
     }
-    return CircleAvatar(backgroundImage: MemoryImage(photos.first.bytes));
+    return ClipRRect(
+      borderRadius: radius,
+      child: Image.memory(photos.first.bytes, width: size, height: size, fit: BoxFit.cover),
+    );
   }
 }
 

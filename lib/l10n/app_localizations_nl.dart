@@ -140,6 +140,55 @@ class AppLocalizationsNl extends AppLocalizations {
   String get copy => 'Kopiëren';
 
   @override
+  String get greetingMorning => 'Goedemorgen!';
+
+  @override
+  String get greetingAfternoon => 'Goedemiddag!';
+
+  @override
+  String get greetingEvening => 'Goedenavond!';
+
+  @override
+  String progressDone(int done, int total) {
+    return '$done van $total gedaan';
+  }
+
+  @override
+  String get allDone => 'Alles gedaan, top gedaan! 🎉';
+
+  @override
+  String get whereLabel => 'Waar';
+
+  @override
+  String get howManyLabel => 'Hoeveel dieren';
+
+  @override
+  String get whenLabel => 'Wanneer';
+
+  @override
+  String get whatLabel => 'Wat en hoeveel voer';
+
+  @override
+  String get markDone => 'Markeer als gedaan';
+
+  @override
+  String get markUndone => 'Ongedaan maken';
+
+  @override
+  String get feedingToday => 'Voeren vandaag';
+
+  @override
+  String animalsCount(int count) {
+    return '$count dieren';
+  }
+
+  @override
+  String get openKind => 'Alles over deze diersoort';
+
+  @override
+  String get openLocation => 'Bekijk deze specifieke locatie';
+
+  @override
   String get description => 'Omschrijving';
 
   @override

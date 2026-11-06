@@ -139,6 +139,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get copy => 'Copy';
 
   @override
+  String get greetingMorning => 'Good morning!';
+
+  @override
+  String get greetingAfternoon => 'Good afternoon!';
+
+  @override
+  String get greetingEvening => 'Good evening!';
+
+  @override
+  String progressDone(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get allDone => 'All done, great job! 🎉';
+
+  @override
+  String get whereLabel => 'Where';
+
+  @override
+  String get howManyLabel => 'How many animals';
+
+  @override
+  String get whenLabel => 'When';
+
+  @override
+  String get whatLabel => 'What and how much food';
+
+  @override
+  String get markDone => 'Mark as done';
+
+  @override
+  String get markUndone => 'Undo';
+
+  @override
+  String get feedingToday => 'Feeding today';
+
+  @override
+  String animalsCount(int count) {
+    return '$count animals';
+  }
+
+  @override
+  String get openKind => 'Everything about this kind';
+
+  @override
+  String get openLocation => 'View this specific location';
+
+  @override
   String get description => 'Description';
 
   @override

@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../animals/animals_repository.dart';
 import '../animals/animals_widgets.dart';
 import '../catalog/catalog_repository.dart';
+import '../catalog/catalog_screens.dart';
 import '../comments/comments_screen.dart';
+import 'feeding_detail_screen.dart';
 import 'feeding_repository.dart';
 
 String planSummary(AppLocalizations l10n, FeedingPlan plan) {
@@ -172,6 +175,7 @@ class TodayScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     final day = dayKey(DateTime.now());
     final links = (ref.watch(hutchKindsProvider).value ?? const <HutchKind>[])
         .where((l) => l.count > 0)
@@ -182,6 +186,8 @@ class TodayScreen extends ConsumerWidget {
     final plans = ref.watch(feedingPlansProvider).value ?? const <String, FeedingPlan>{};
     final checks = ref.watch(feedingChecksProvider(day)).value ?? const <String, FeedingCheck>{};
 
+    var total = 0;
+    var done = 0;
     final groups = <(CatalogItem, List<Widget>)>[];
     for (final hutch in hutches) {
       final rows = <Widget>[];
@@ -190,40 +196,40 @@ class TodayScreen extends ConsumerWidget {
         final plan = effectivePlan(plans, hutch.id, link.kindId);
         if (kind == null || plan == null) continue;
         for (var slot = 0; slot < plan.times.length; slot++) {
-          final id = checkId(day, link.id, slot);
-          final check = checks[id];
+          final check = checks[checkId(day, link.id, slot)];
           final s = slot;
-          rows.add(CheckboxListTile(
-            value: check != null,
-            controlAffinity: ListTileControlAffinity.leading,
-            title: Text('${plan.times[slot]} · ${link.count}× ${kind.name}',
-                style: Theme.of(context).textTheme.titleMedium),
-            subtitle: Text([
-              if (plan.food.isNotEmpty) plan.food,
-              if (plan.amount.isNotEmpty) plan.amount,
-              if (plan.notes.isNotEmpty) plan.notes,
-              if (check != null) l10n.doneBy(check.byName),
-            ].join(' · ')),
-            onChanged: (v) {
-              final actor = currentActor(ref);
-              if (actor == null) return;
-              ref.read(feedingRepositoryProvider)?.setChecked(
-                    day: day,
-                    linkId: link.id,
-                    slot: s,
-                    checked: v ?? false,
-                    actor: actor,
-                  );
-            },
+          total++;
+          if (check != null) done++;
+          rows.add(_FeedCard(
+            time: plan.times[slot],
+            kind: kind,
+            count: link.count,
+            plan: plan,
+            check: check,
+            onToggle: () => toggleFeedingCheck(ref,
+                day: day, linkId: link.id, slot: s, checked: check == null),
+            onOpen: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => FeedingDetailScreen(hutchId: hutch.id, kindId: link.kindId),
+              ),
+            ),
           ));
         }
       }
       if (rows.isNotEmpty) groups.add((hutch, rows));
     }
 
+    final hour = DateTime.now().hour;
+    final greeting = hour < 12
+        ? l10n.greetingMorning
+        : hour < 18
+            ? l10n.greetingAfternoon
+            : l10n.greetingEvening;
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.today),
+        title: Text(greeting),
         actions: [
           IconButton(
             tooltip: l10n.comments,
@@ -233,6 +239,7 @@ class TodayScreen extends ConsumerWidget {
               MaterialPageRoute<void>(builder: (_) => const CommentsScreen()),
             ),
           ),
+          const SizedBox(width: 8),
         ],
       ),
       body: groups.isEmpty
@@ -243,18 +250,123 @@ class TodayScreen extends ConsumerWidget {
               ),
             )
           : ListView(
-              padding: const EdgeInsets.only(bottom: 24),
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
               children: [
+                Card(
+                  color: theme.colorScheme.primary,
+                  child: Padding(
+                    padding: const EdgeInsets.all(18),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          done == total ? l10n.allDone : l10n.progressDone(done, total),
+                          style: theme.textTheme.titleLarge?.copyWith(color: Colors.white),
+                        ),
+                        const SizedBox(height: 12),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: LinearProgressIndicator(
+                            value: total == 0 ? 0 : done / total,
+                            minHeight: 12,
+                            backgroundColor: Colors.white24,
+                            color: sunny,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
                 for (final (hutch, rows) in groups) ...[
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-                    child: Text(hutchLabel(hutch, places),
-                        style: Theme.of(context).textTheme.titleLarge),
+                    padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.place, size: 20, color: berry),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(hutchLabel(hutch, places), style: theme.textTheme.titleLarge),
+                        ),
+                      ],
+                    ),
                   ),
-                  ...rows,
+                  for (final row in rows) Padding(padding: const EdgeInsets.only(bottom: 10), child: row),
                 ],
               ],
             ),
+    );
+  }
+}
+
+class _FeedCard extends StatelessWidget {
+  const _FeedCard({
+    required this.time,
+    required this.kind,
+    required this.count,
+    required this.plan,
+    required this.check,
+    required this.onToggle,
+    required this.onOpen,
+  });
+
+  final String time;
+  final CatalogItem kind;
+  final int count;
+  final FeedingPlan plan;
+  final FeedingCheck? check;
+  final VoidCallback onToggle;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final done = check != null;
+    final details = [
+      if (plan.food.isNotEmpty) plan.food,
+      if (plan.amount.isNotEmpty) plan.amount,
+    ].join(' · ');
+
+    return Card(
+      color: done ? theme.colorScheme.primary.withValues(alpha: 0.10) : Colors.white,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onOpen,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              ItemThumb(ownerId: kind.id, icon: Icons.pets, size: 60),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('$time · ${kind.name}',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          decoration: done ? TextDecoration.lineThrough : null,
+                        )),
+                    Text(l10n.animalsCount(count), style: theme.textTheme.bodyMedium),
+                    if (details.isNotEmpty) Text(details, style: theme.textTheme.bodyMedium),
+                    if (done)
+                      Text(l10n.doneBy(check!.byName),
+                          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary)),
+                  ],
+                ),
+              ),
+              Transform.scale(
+                scale: 1.5,
+                child: Checkbox(
+                  value: done,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+                  onChanged: (_) => onToggle(),
+                ),
+              ),
+              const SizedBox(width: 6),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

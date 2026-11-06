@@ -49,6 +49,32 @@
   },
   "copied": "Copied",
   "copy": "Copy",
+  "greetingMorning": "Good morning!",
+  "greetingAfternoon": "Good afternoon!",
+  "greetingEvening": "Good evening!",
+  "progressDone": "{done} of {total} done",
+  "@progressDone": {
+    "placeholders": {
+      "done": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "allDone": "All done, great job! 🎉",
+  "whereLabel": "Where",
+  "howManyLabel": "How many animals",
+  "whenLabel": "When",
+  "whatLabel": "What and how much food",
+  "markDone": "Mark as done",
+  "markUndone": "Undo",
+  "feedingToday": "Feeding today",
+  "animalsCount": "{count} animals",
+  "@animalsCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "openKind": "Everything about this kind",
+  "openLocation": "View this specific location",
   "description": "Description",
   "save": "Save",
   "delete": "Delete",

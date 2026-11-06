@@ -28,3 +28,8 @@
 
 ## Buttons
 - Enabled buttons must never look disabled: the theme (`_buildTheme` in `lib/main.dart`) gives filled, tonal, icon and FAB buttons a solid primary fill; disabled ones are grey. Don't use pale container colors for tappable controls.
+
+## Look and feel
+- Warm cream background, white rounded cards, fresh green primary, sunny yellow accent. Calm: no loud circles around controls. Feeding ticks are plain checkboxes.
+- Buttons are rounded rectangles of normal size; icon buttons stay plain. Theme lives in `lib/core/theme.dart`.
+- Vandaag cards open `FeedingDetailScreen` (where, how many, when, what, breeding, photos).

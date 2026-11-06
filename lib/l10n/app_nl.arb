@@ -49,6 +49,32 @@
   },
   "copied": "Gekopieerd",
   "copy": "Kopiëren",
+  "greetingMorning": "Goedemorgen!",
+  "greetingAfternoon": "Goedemiddag!",
+  "greetingEvening": "Goedenavond!",
+  "progressDone": "{done} van {total} gedaan",
+  "@progressDone": {
+    "placeholders": {
+      "done": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "allDone": "Alles gedaan, top gedaan! 🎉",
+  "whereLabel": "Waar",
+  "howManyLabel": "Hoeveel dieren",
+  "whenLabel": "Wanneer",
+  "whatLabel": "Wat en hoeveel voer",
+  "markDone": "Markeer als gedaan",
+  "markUndone": "Ongedaan maken",
+  "feedingToday": "Voeren vandaag",
+  "animalsCount": "{count} dieren",
+  "@animalsCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "openKind": "Alles over deze diersoort",
+  "openLocation": "Bekijk deze specifieke locatie",
   "description": "Omschrijving",
   "save": "Opslaan",
   "delete": "Verwijderen",

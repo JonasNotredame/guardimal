@@ -44,7 +44,7 @@ class _Stepper extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        IconButton.filledTonal(
+        IconButton.filled(
           iconSize: 32,
           icon: const Icon(Icons.remove),
           onPressed: (min != null && value <= min!) ? null : () => onChanged(value - 1),
@@ -55,7 +55,7 @@ class _Stepper extends StatelessWidget {
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.headlineMedium),
         ),
-        IconButton.filledTonal(
+        IconButton.filled(
           iconSize: 32,
           icon: const Icon(Icons.add),
           onPressed: (max != null && value >= max!) ? null : () => onChanged(value + 1),

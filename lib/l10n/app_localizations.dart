@@ -350,6 +350,96 @@ abstract class AppLocalizations {
   /// **'Kopiëren'**
   String get copy;
 
+  /// No description provided for @greetingMorning.
+  ///
+  /// In nl, this message translates to:
+  /// **'Goedemorgen!'**
+  String get greetingMorning;
+
+  /// No description provided for @greetingAfternoon.
+  ///
+  /// In nl, this message translates to:
+  /// **'Goedemiddag!'**
+  String get greetingAfternoon;
+
+  /// No description provided for @greetingEvening.
+  ///
+  /// In nl, this message translates to:
+  /// **'Goedenavond!'**
+  String get greetingEvening;
+
+  /// No description provided for @progressDone.
+  ///
+  /// In nl, this message translates to:
+  /// **'{done} van {total} gedaan'**
+  String progressDone(int done, int total);
+
+  /// No description provided for @allDone.
+  ///
+  /// In nl, this message translates to:
+  /// **'Alles gedaan, top gedaan! 🎉'**
+  String get allDone;
+
+  /// No description provided for @whereLabel.
+  ///
+  /// In nl, this message translates to:
+  /// **'Waar'**
+  String get whereLabel;
+
+  /// No description provided for @howManyLabel.
+  ///
+  /// In nl, this message translates to:
+  /// **'Hoeveel dieren'**
+  String get howManyLabel;
+
+  /// No description provided for @whenLabel.
+  ///
+  /// In nl, this message translates to:
+  /// **'Wanneer'**
+  String get whenLabel;
+
+  /// No description provided for @whatLabel.
+  ///
+  /// In nl, this message translates to:
+  /// **'Wat en hoeveel voer'**
+  String get whatLabel;
+
+  /// No description provided for @markDone.
+  ///
+  /// In nl, this message translates to:
+  /// **'Markeer als gedaan'**
+  String get markDone;
+
+  /// No description provided for @markUndone.
+  ///
+  /// In nl, this message translates to:
+  /// **'Ongedaan maken'**
+  String get markUndone;
+
+  /// No description provided for @feedingToday.
+  ///
+  /// In nl, this message translates to:
+  /// **'Voeren vandaag'**
+  String get feedingToday;
+
+  /// No description provided for @animalsCount.
+  ///
+  /// In nl, this message translates to:
+  /// **'{count} dieren'**
+  String animalsCount(int count);
+
+  /// No description provided for @openKind.
+  ///
+  /// In nl, this message translates to:
+  /// **'Alles over deze diersoort'**
+  String get openKind;
+
+  /// No description provided for @openLocation.
+  ///
+  /// In nl, this message translates to:
+  /// **'Bekijk deze specifieke locatie'**
+  String get openLocation;
+
   /// No description provided for @description.
   ///
   /// In nl, this message translates to:
