@@ -1,8 +1,73 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if false;
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function householdPath(h) {
+      return /databases/$(database)/documents/households/$(h);
+    }
+
+    function memberPath(h, u) {
+      return /databases/$(database)/documents/households/$(h)/members/$(u);
+    }
+
+    function isMember(h) {
+      return signedIn() && exists(memberPath(h, request.auth.uid));
+    }
+
+    function isOwner(h) {
+      return isMember(h) && get(memberPath(h, request.auth.uid)).data.role == 'owner';
+    }
+
+    function isAdmin(h) {
+      return signedIn() && get(householdPath(h)).data.adminUid == request.auth.uid;
+    }
+
+    // True when the household is being created in the same batch by this user.
+    function isCreatingHousehold(h) {
+      return signedIn() && getAfter(householdPath(h)).data.adminUid == request.auth.uid;
+    }
+
+    function matchesInvite(h) {
+      let invite = get(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data;
+      return invite.householdId == h
+        && invite.role == request.resource.data.role
+        && invite.validFrom == request.resource.data.validFrom
+        && invite.validUntil == request.resource.data.validUntil;
+    }
+
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /households/{h} {
+      allow read: if isMember(h);
+      allow create: if signedIn() && request.resource.data.adminUid == request.auth.uid;
+      allow update, delete: if isAdmin(h);
+
+      match /members/{m} {
+        allow read: if isMember(h);
+        allow create: if signedIn() && m == request.auth.uid
+          && (isCreatingHousehold(h) || matchesInvite(h));
+        allow update: if isAdmin(h);
+        allow delete: if isAdmin(h) || m == request.auth.uid;
+      }
+
+      match /ownerOnly/{doc} {
+        allow read: if isOwner(h);
+        allow create: if isCreatingHousehold(h);
+      }
+    }
+
+    match /invites/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && (isOwner(request.resource.data.householdId)
+            || isCreatingHousehold(request.resource.data.householdId));
+      allow delete: if isOwner(resource.data.householdId);
     }
   }
 }

@@ -1,9 +1,52 @@
 {
   "@@locale": "nl",
-  "appTitle": "Dierenbeheer",
+  "appTitle": "Guardimal",
   "welcome": "Welkom op de boerderij",
   "places": "Plaatsen",
   "hutches": "Hokken",
   "animalKinds": "Diersoorten",
-  "today": "Vandaag"
+  "today": "Vandaag",
+  "signInTitle": "Inloggen",
+  "signInWithGoogle": "Verder met Google",
+  "orWithEmail": "of met e-mail",
+  "name": "Naam",
+  "email": "E-mailadres",
+  "password": "Wachtwoord",
+  "signIn": "Inloggen",
+  "createAccount": "Account maken",
+  "noAccountYet": "Nog geen account? Maak er een",
+  "haveAccount": "Al een account? Log in",
+  "signOut": "Uitloggen",
+  "errorGeneric": "Er ging iets mis. Probeer het opnieuw.",
+  "errorFieldRequired": "Vul dit veld in",
+  "errorPasswordShort": "Minimaal 6 tekens",
+  "onboardingTitle": "Welkom! Wie ben je?",
+  "createHouseholdTitle": "Nieuw huishouden",
+  "householdName": "Naam van het huishouden",
+  "createHousehold": "Huishouden maken",
+  "joinHouseholdTitle": "Ik heb een uitnodigingscode",
+  "inviteCode": "Uitnodigingscode",
+  "join": "Meedoen",
+  "invalidCode": "Deze code bestaat niet",
+  "ownerInviteCode": "Code voor eigenaars",
+  "ownerInviteHint": "Deel deze code met familie die mee wil beheren.",
+  "createSitterInvite": "Oppas uitnodigen",
+  "sitterInviteHint": "Kies de periode waarin de oppas toegang heeft.",
+  "from": "Van",
+  "until": "Tot",
+  "create": "Maken",
+  "cancel": "Annuleren",
+  "sitterCode": "Code voor de oppas",
+  "roleOwner": "Eigenaar",
+  "roleSitter": "Oppas",
+  "signedInAs": "Ingelogd als {name}",
+  "@signedInAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "copied": "Gekopieerd",
+  "copy": "Kopiëren"
 }

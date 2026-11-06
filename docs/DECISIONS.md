@@ -13,3 +13,5 @@ Format: date, decision, reason. Newest at the bottom.
 - 2026-11-06 **Dutch default, English supported**.
 - 2026-11-06 **Project name is Guardimal**: renamed from farm-animal-manager. Android package is `nl.notredame.guardimal`.
 - 2026-11-06 **Firebase project `guardimal-70ff8`**: Auth (Google + email\/password) enabled, Firestore `(default)` in eur3. Deny-all rules until the data model lands. Debug SHA-1 registered. Firebase client config is committed.
+- 2026-11-06 **Households via invite codes**: `users/{uid}.householdId`, `households/{h}/members/{uid}` with role, `invites/{code}` for owner (reusable) and sitter (date range) codes. The owner code is stored in `households/{h}/ownerOnly/invite` so sitters can never read it. Membership is enforced by Firestore rules.
+- 2026-11-06 **In-app title is "Guardimal"** in both languages.

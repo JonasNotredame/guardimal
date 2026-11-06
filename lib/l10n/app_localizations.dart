@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In nl, this message translates to:
-  /// **'Dierenbeheer'**
+  /// **'Guardimal'**
   String get appTitle;
 
   /// No description provided for @welcome.
@@ -133,6 +133,222 @@ abstract class AppLocalizations {
   /// In nl, this message translates to:
   /// **'Vandaag'**
   String get today;
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In nl, this message translates to:
+  /// **'Inloggen'**
+  String get signInTitle;
+
+  /// No description provided for @signInWithGoogle.
+  ///
+  /// In nl, this message translates to:
+  /// **'Verder met Google'**
+  String get signInWithGoogle;
+
+  /// No description provided for @orWithEmail.
+  ///
+  /// In nl, this message translates to:
+  /// **'of met e-mail'**
+  String get orWithEmail;
+
+  /// No description provided for @name.
+  ///
+  /// In nl, this message translates to:
+  /// **'Naam'**
+  String get name;
+
+  /// No description provided for @email.
+  ///
+  /// In nl, this message translates to:
+  /// **'E-mailadres'**
+  String get email;
+
+  /// No description provided for @password.
+  ///
+  /// In nl, this message translates to:
+  /// **'Wachtwoord'**
+  String get password;
+
+  /// No description provided for @signIn.
+  ///
+  /// In nl, this message translates to:
+  /// **'Inloggen'**
+  String get signIn;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In nl, this message translates to:
+  /// **'Account maken'**
+  String get createAccount;
+
+  /// No description provided for @noAccountYet.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nog geen account? Maak er een'**
+  String get noAccountYet;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In nl, this message translates to:
+  /// **'Al een account? Log in'**
+  String get haveAccount;
+
+  /// No description provided for @signOut.
+  ///
+  /// In nl, this message translates to:
+  /// **'Uitloggen'**
+  String get signOut;
+
+  /// No description provided for @errorGeneric.
+  ///
+  /// In nl, this message translates to:
+  /// **'Er ging iets mis. Probeer het opnieuw.'**
+  String get errorGeneric;
+
+  /// No description provided for @errorFieldRequired.
+  ///
+  /// In nl, this message translates to:
+  /// **'Vul dit veld in'**
+  String get errorFieldRequired;
+
+  /// No description provided for @errorPasswordShort.
+  ///
+  /// In nl, this message translates to:
+  /// **'Minimaal 6 tekens'**
+  String get errorPasswordShort;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In nl, this message translates to:
+  /// **'Welkom! Wie ben je?'**
+  String get onboardingTitle;
+
+  /// No description provided for @createHouseholdTitle.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nieuw huishouden'**
+  String get createHouseholdTitle;
+
+  /// No description provided for @householdName.
+  ///
+  /// In nl, this message translates to:
+  /// **'Naam van het huishouden'**
+  String get householdName;
+
+  /// No description provided for @createHousehold.
+  ///
+  /// In nl, this message translates to:
+  /// **'Huishouden maken'**
+  String get createHousehold;
+
+  /// No description provided for @joinHouseholdTitle.
+  ///
+  /// In nl, this message translates to:
+  /// **'Ik heb een uitnodigingscode'**
+  String get joinHouseholdTitle;
+
+  /// No description provided for @inviteCode.
+  ///
+  /// In nl, this message translates to:
+  /// **'Uitnodigingscode'**
+  String get inviteCode;
+
+  /// No description provided for @join.
+  ///
+  /// In nl, this message translates to:
+  /// **'Meedoen'**
+  String get join;
+
+  /// No description provided for @invalidCode.
+  ///
+  /// In nl, this message translates to:
+  /// **'Deze code bestaat niet'**
+  String get invalidCode;
+
+  /// No description provided for @ownerInviteCode.
+  ///
+  /// In nl, this message translates to:
+  /// **'Code voor eigenaars'**
+  String get ownerInviteCode;
+
+  /// No description provided for @ownerInviteHint.
+  ///
+  /// In nl, this message translates to:
+  /// **'Deel deze code met familie die mee wil beheren.'**
+  String get ownerInviteHint;
+
+  /// No description provided for @createSitterInvite.
+  ///
+  /// In nl, this message translates to:
+  /// **'Oppas uitnodigen'**
+  String get createSitterInvite;
+
+  /// No description provided for @sitterInviteHint.
+  ///
+  /// In nl, this message translates to:
+  /// **'Kies de periode waarin de oppas toegang heeft.'**
+  String get sitterInviteHint;
+
+  /// No description provided for @from.
+  ///
+  /// In nl, this message translates to:
+  /// **'Van'**
+  String get from;
+
+  /// No description provided for @until.
+  ///
+  /// In nl, this message translates to:
+  /// **'Tot'**
+  String get until;
+
+  /// No description provided for @create.
+  ///
+  /// In nl, this message translates to:
+  /// **'Maken'**
+  String get create;
+
+  /// No description provided for @cancel.
+  ///
+  /// In nl, this message translates to:
+  /// **'Annuleren'**
+  String get cancel;
+
+  /// No description provided for @sitterCode.
+  ///
+  /// In nl, this message translates to:
+  /// **'Code voor de oppas'**
+  String get sitterCode;
+
+  /// No description provided for @roleOwner.
+  ///
+  /// In nl, this message translates to:
+  /// **'Eigenaar'**
+  String get roleOwner;
+
+  /// No description provided for @roleSitter.
+  ///
+  /// In nl, this message translates to:
+  /// **'Oppas'**
+  String get roleSitter;
+
+  /// No description provided for @signedInAs.
+  ///
+  /// In nl, this message translates to:
+  /// **'Ingelogd als {name}'**
+  String signedInAs(String name);
+
+  /// No description provided for @copied.
+  ///
+  /// In nl, this message translates to:
+  /// **'Gekopieerd'**
+  String get copied;
+
+  /// No description provided for @copy.
+  ///
+  /// In nl, this message translates to:
+  /// **'Kopiëren'**
+  String get copy;
 }
 
 class _AppLocalizationsDelegate

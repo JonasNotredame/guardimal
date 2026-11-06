@@ -1,9 +1,52 @@
 {
   "@@locale": "en",
-  "appTitle": "Animal Manager",
+  "appTitle": "Guardimal",
   "welcome": "Welcome to the farm",
   "places": "Places",
   "hutches": "Hutches",
   "animalKinds": "Animal kinds",
-  "today": "Today"
+  "today": "Today",
+  "signInTitle": "Sign in",
+  "signInWithGoogle": "Continue with Google",
+  "orWithEmail": "or with email",
+  "name": "Name",
+  "email": "Email address",
+  "password": "Password",
+  "signIn": "Sign in",
+  "createAccount": "Create account",
+  "noAccountYet": "No account yet? Create one",
+  "haveAccount": "Already have an account? Sign in",
+  "signOut": "Sign out",
+  "errorGeneric": "Something went wrong. Please try again.",
+  "errorFieldRequired": "Please fill in this field",
+  "errorPasswordShort": "At least 6 characters",
+  "onboardingTitle": "Welcome! Who are you?",
+  "createHouseholdTitle": "New household",
+  "householdName": "Household name",
+  "createHousehold": "Create household",
+  "joinHouseholdTitle": "I have an invite code",
+  "inviteCode": "Invite code",
+  "join": "Join",
+  "invalidCode": "This code does not exist",
+  "ownerInviteCode": "Code for owners",
+  "ownerInviteHint": "Share this code with family who want to manage too.",
+  "createSitterInvite": "Invite a sitter",
+  "sitterInviteHint": "Choose the period the sitter has access.",
+  "from": "From",
+  "until": "Until",
+  "create": "Create",
+  "cancel": "Cancel",
+  "sitterCode": "Code for the sitter",
+  "roleOwner": "Owner",
+  "roleSitter": "Sitter",
+  "signedInAs": "Signed in as {name}",
+  "@signedInAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "copied": "Copied",
+  "copy": "Copy"
 }
