@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/navigation.dart';
 import '../../core/theme.dart';
+import '../../core/widgets.dart';
+import '../broods/broods_repository.dart';
+import '../broods/broods_screen.dart';
+import '../eggs/eggs_repository.dart';
+import '../household/home_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../animals/animals_repository.dart';
 import '../animals/animals_widgets.dart';
@@ -227,6 +233,12 @@ class TodayScreen extends ConsumerWidget {
             ? l10n.greetingAfternoon
             : l10n.greetingEvening;
 
+    final broods = (ref.watch(broodsProvider).value ?? const <Brood>[])
+        .where((b) => b.statusOn(DateTime.now()) == BroodStatus.active)
+        .toList();
+    final eggsToday = ref.watch(eggLogsProvider).value?[dayKey(DateTime.now())] ?? 0;
+    final tabs = ref.read(tabIndexProvider.notifier);
+
     return Scaffold(
       appBar: AppBar(
         title: Text(greeting),
@@ -239,62 +251,88 @@ class TodayScreen extends ConsumerWidget {
               MaterialPageRoute<void>(builder: (_) => const CommentsScreen()),
             ),
           ),
+          IconButton(
+            tooltip: l10n.openSettings,
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
+            ),
+          ),
           const SizedBox(width: 8),
         ],
       ),
-      body: groups.isEmpty
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Text(l10n.nothingToFeed, textAlign: TextAlign.center),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+        children: [
+          TileGrid(
+            children: [
+              StatTile(
+                icon: Icons.checklist,
+                label: l10n.todayTasks,
+                value: total == 0 ? '–' : '$done/$total',
+                caption: total == 0
+                    ? l10n.tasksNone
+                    : done == total
+                        ? l10n.allDone
+                        : l10n.progressDone(done, total),
               ),
-            )
-          : ListView(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+              StatTile(
+                icon: Icons.egg_outlined,
+                label: l10n.todayEggs,
+                value: '$eggsToday',
+                caption: l10n.eggsToday,
+                accent: sunnyDark,
+                onTap: () => tabs.select(tabEggs),
+              ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
+            child: Row(
               children: [
-                Card(
-                  color: theme.colorScheme.primary,
-                  child: Padding(
-                    padding: const EdgeInsets.all(18),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          done == total ? l10n.allDone : l10n.progressDone(done, total),
-                          style: theme.textTheme.titleLarge
-                              ?.copyWith(color: theme.colorScheme.onPrimary),
-                        ),
-                        const SizedBox(height: 12),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
-                          child: LinearProgressIndicator(
-                            value: total == 0 ? 0 : done / total,
-                            minHeight: 12,
-                            backgroundColor: theme.colorScheme.onPrimary.withValues(alpha: 0.25),
-                            color: sunny,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                const Icon(Icons.egg_alt_outlined, size: 20, color: berry),
+                const SizedBox(width: 6),
+                Expanded(child: Text(l10n.todayBrooding, style: theme.textTheme.titleLarge)),
+                TextButton(
+                  onPressed: () => tabs.select(tabBrooding),
+                  child: Text(l10n.brooding),
                 ),
-                for (final (hutch, rows) in groups) ...[
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.place, size: 20, color: berry),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: Text(hutchLabel(hutch, places), style: theme.textTheme.titleLarge),
-                        ),
-                      ],
-                    ),
-                  ),
-                  for (final row in rows) Padding(padding: const EdgeInsets.only(bottom: 10), child: row),
-                ],
               ],
             ),
+          ),
+          if (broods.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+              child: Text(l10n.nobodyBrooding, style: theme.textTheme.bodyMedium),
+            ),
+          for (final b in broods)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: BroodTile(brood: b, compact: true),
+            ),
+          if (groups.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(l10n.nothingToFeed, textAlign: TextAlign.center),
+            ),
+          for (final (hutch, rows) in groups) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
+              child: Row(
+                children: [
+                  const Icon(Icons.place, size: 20, color: berry),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(hutchLabel(hutch, places), style: theme.textTheme.titleLarge),
+                  ),
+                ],
+              ),
+            ),
+            for (final row in rows) Padding(padding: const EdgeInsets.only(bottom: 10), child: row),
+          ],
+        ],
+      ),
     );
   }
 }

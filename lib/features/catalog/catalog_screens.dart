@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme.dart';
+import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
+import '../animals/animals_repository.dart';
 import '../animals/animals_widgets.dart';
 import '../breeding/breeding_widgets.dart';
 import '../feeding/feeding_widgets.dart';
@@ -20,6 +22,7 @@ Future<ItemFormResult?> showItemForm(
   BuildContext context, {
   required String title,
   CatalogItem? item,
+  String? info,
 }) {
   final name = TextEditingController(text: item?.name ?? '');
   final description = TextEditingController(text: item?.description ?? '');
@@ -27,7 +30,12 @@ Future<ItemFormResult?> showItemForm(
   return showDialog<ItemFormResult>(
     context: context,
     builder: (dialogContext) => AlertDialog(
-      title: Text(title),
+      title: Row(
+        children: [
+          Expanded(child: Text(title)),
+          if (info != null) InfoButton(text: info),
+        ],
+      ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -81,17 +89,39 @@ class ItemListScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final items = ref.watch(itemsProvider(kind)).value ?? const <CatalogItem>[];
     final canEdit = ref.watch(canEditProvider);
+    final links = ref.watch(hutchKindsProvider).value ?? const <HutchKind>[];
+    final hutches = ref.watch(itemsProvider(CatalogKind.hutches)).value ?? const <CatalogItem>[];
+    final isPlaces = kind == CatalogKind.places;
+
+    int countFor(CatalogItem item) {
+      if (isPlaces) {
+        final ids = {for (final h in hutches.where((h) => h.parentId == item.id)) h.id};
+        return links.where((l) => ids.contains(l.hutchId)).fold(0, (sum, l) => sum + l.count);
+      }
+      return links.where((l) => l.kindId == item.id).fold(0, (sum, l) => sum + l.count);
+    }
+
+    final counts = {for (final item in items) item.id: countFor(item)};
+    final total = counts.values.fold(0, (sum, c) => sum + c);
 
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(
+        title: Text(title),
+        actions: [if (isPlaces) InfoButton(text: '${l10n.placeInfo}\n\n${l10n.hutchInfo}')],
+      ),
       floatingActionButton: canEdit
           ? FloatingActionButton.extended(
               icon: const Icon(Icons.add),
               label: Text(addLabel),
               onPressed: () async {
-                final result = await showItemForm(context, title: addLabel);
+                final result = await showItemForm(
+                  context,
+                  title: addLabel,
+                  info: isPlaces ? l10n.placeInfo : null,
+                );
                 if (result == null) return;
                 ref
                     .read(catalogRepositoryProvider)
@@ -109,18 +139,20 @@ class ItemListScreen extends ConsumerWidget {
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
               children: [
-                for (final item in items)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: Card(
-                      child: ListTile(
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                        leading: ItemThumb(ownerId: item.id, icon: icon, size: 56),
-                        title: Text(item.name, style: Theme.of(context).textTheme.titleMedium),
-                        subtitle: item.description.isEmpty
-                            ? null
-                            : Text(item.description, maxLines: 1, overflow: TextOverflow.ellipsis),
-                        trailing: const Icon(Icons.chevron_right),
+                StatTile(
+                  icon: Icons.pets,
+                  label: l10n.totalAnimals,
+                  value: '$total',
+                  accent: sunnyDark,
+                ),
+                const SizedBox(height: 12),
+                TileGrid(
+                  children: [
+                    for (final item in items)
+                      ItemTile(
+                        item: item,
+                        icon: icon,
+                        count: counts[item.id] ?? 0,
                         onTap: () => Navigator.push(
                           context,
                           MaterialPageRoute<void>(
@@ -128,10 +160,68 @@ class ItemListScreen extends ConsumerWidget {
                           ),
                         ),
                       ),
-                    ),
-                  ),
+                  ],
+                ),
               ],
             ),
+    );
+  }
+}
+
+/// Photo on top, name and animal count below.
+class ItemTile extends ConsumerWidget {
+  const ItemTile({
+    super.key,
+    required this.item,
+    required this.icon,
+    required this.onTap,
+    this.count,
+  });
+
+  final CatalogItem item;
+  final IconData icon;
+  final int? count;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final photos = ref.watch(photosProvider(item.id)).value;
+    final photo = photos == null || photos.isEmpty ? null : photos.first;
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AspectRatio(
+              aspectRatio: 4 / 3,
+              child: photo == null
+                  ? ColoredBox(
+                      color: sunny.withValues(alpha: 0.30),
+                      child: Center(
+                        child: Icon(icon, size: 40, color: theme.colorScheme.primary),
+                      ),
+                    )
+                  : Image.memory(photo.bytes, fit: BoxFit.cover),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(item.name,
+                      maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleMedium),
+                  if (count != null) Text(l10n.animalsCount(count!), style: theme.textTheme.bodySmall),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -182,11 +272,17 @@ class ItemDetailScreen extends ConsumerWidget {
     if (item == null) return Scaffold(appBar: AppBar());
 
     final isPlace = kind == CatalogKind.places;
+    final info = switch (kind) {
+      CatalogKind.places => l10n.placeInfo,
+      CatalogKind.hutches => l10n.hutchInfo,
+      CatalogKind.kinds => null,
+    };
     final hutches = isPlace
         ? (ref.watch(itemsProvider(CatalogKind.hutches)).value ?? const <CatalogItem>[])
             .where((h) => h.parentId == itemId)
             .toList()
         : const <CatalogItem>[];
+    final hutchLinks = ref.watch(hutchKindsProvider).value ?? const <HutchKind>[];
 
     return Scaffold(
       appBar: AppBar(
@@ -198,7 +294,7 @@ class ItemDetailScreen extends ConsumerWidget {
               icon: const Icon(Icons.edit_outlined),
               onPressed: () async {
                 final result =
-                    await showItemForm(context, title: l10n.edit, item: item);
+                    await showItemForm(context, title: l10n.edit, item: item, info: info);
                 if (result == null) return;
                 repo?.saveItem(kind,
                     id: item.id, name: result.name, description: result.description);
@@ -238,7 +334,8 @@ class ItemDetailScreen extends ConsumerWidget {
               icon: const Icon(Icons.add),
               label: Text(l10n.addHutch),
               onPressed: () async {
-                final result = await showItemForm(context, title: l10n.addHutch);
+                final result =
+                    await showItemForm(context, title: l10n.addHutch, info: l10n.hutchInfo);
                 if (result == null) return;
                 repo?.saveItem(CatalogKind.hutches,
                     name: result.name, description: result.description, parentId: itemId);
@@ -261,28 +358,36 @@ class ItemDetailScreen extends ConsumerWidget {
           ],
           if (isPlace) ...[
             const SizedBox(height: 24),
-            Text(l10n.hutches, style: Theme.of(context).textTheme.titleMedium),
+            Row(
+              children: [
+                Text(l10n.hutches, style: Theme.of(context).textTheme.titleMedium),
+                InfoButton(text: l10n.hutchInfo),
+              ],
+            ),
             if (hutches.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 child: Text(l10n.noHutchesYet),
-              ),
-            for (final hutch in hutches)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: ItemThumb(ownerId: hutch.id, icon: Icons.house_siding),
-                title: Text(hutch.name),
-                subtitle: hutch.description.isEmpty
-                    ? null
-                    : Text(hutch.description, maxLines: 1, overflow: TextOverflow.ellipsis),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (_) =>
-                        ItemDetailScreen(kind: CatalogKind.hutches, itemId: hutch.id),
-                  ),
-                ),
+              )
+            else
+              TileGrid(
+                children: [
+                  for (final hutch in hutches)
+                    ItemTile(
+                      item: hutch,
+                      icon: Icons.house_siding,
+                      count: hutchLinks
+                          .where((l) => l.hutchId == hutch.id)
+                          .fold<int>(0, (sum, l) => sum + l.count),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              ItemDetailScreen(kind: CatalogKind.hutches, itemId: hutch.id),
+                        ),
+                      ),
+                    ),
+                ],
               ),
           ],
           if (kind == CatalogKind.hutches) ...[

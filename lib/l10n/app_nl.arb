@@ -20,11 +20,97 @@
   "errorGeneric": "Er ging iets mis. Probeer het opnieuw.",
   "errorFieldRequired": "Vul dit veld in",
   "errorPasswordShort": "Minimaal 6 tekens",
-  "onboardingTitle": "Welkom! Wie ben je?",
-  "createHouseholdTitle": "Nieuw huishouden",
-  "householdName": "Naam van het huishouden",
-  "createHousehold": "Huishouden maken",
-  "joinHouseholdTitle": "Ik heb een uitnodigingscode",
+  "onboardingTitle": "Welkom! Wat wil je doen?",
+  "createHouseholdTitle": "Nieuw huishouden starten",
+  "createHouseholdSub": "Ik begin zelf met een nieuwe boerderij",
+  "joinHouseholdTitle": "Deelnemen aan een bestaand huishouden",
+  "joinHouseholdSub": "Ik heb een uitnodigingscode gekregen",
+  "back": "Terug",
+  "infoTooltip": "Uitleg",
+  "placeInfo": "Een locatie is de fysieke plek of het adres, bijvoorbeeld de tuin, de boerderij of het huis van opa.",
+  "hutchInfo": "Een specifieke locatie is de plek binnen een locatie waar de dieren zitten, bijvoorbeeld het kippenhok, de stal of de weide.",
+  "totalAnimals": "Totaal aantal dieren",
+  "eggs": "Eieren",
+  "eggsToday": "Vandaag geraapt",
+  "eggsThisWeek": "Deze week",
+  "eggsThisMonth": "Deze maand",
+  "eggsThisYear": "Dit jaar",
+  "eggsSameDayLastYear": "Zelfde dag vorig jaar",
+  "eggsLastYear": "Vorig jaar in totaal",
+  "eggsOverview": "Overzicht",
+  "periodDay": "Dag",
+  "periodWeek": "Week",
+  "periodMonth": "Maand",
+  "periodYear": "Jaar",
+  "eggsCount": "{count, plural, =1{1 ei} other{{count} eieren}}",
+  "@eggsCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "weekLabel": "Week {week}",
+  "@weekLabel": {
+    "placeholders": {
+      "week": {"type": "int"}
+    }
+  },
+  "noEggsYet": "Nog geen eieren bijgehouden.",
+  "editEggs": "Aantal eieren aanpassen",
+  "addEgg": "Een ei erbij",
+  "removeEgg": "Een ei eraf",
+  "brooding": "Broeden",
+  "addBrood": "Broedperiode toevoegen",
+  "editBrood": "Broedperiode aanpassen",
+  "broodingNow": "Nu aan het broeden",
+  "broodingPlanned": "Gepland",
+  "broodingFinished": "Afgelopen",
+  "noBroodsYet": "Nog geen broedperiodes. Voeg er een toe om de dagen te volgen.",
+  "nobodyBrooding": "Niemand broedt nu",
+  "broodDayOf": "Dag {day} van {total}",
+  "@broodDayOf": {
+    "placeholders": {
+      "day": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "broodDaysLeft": "{count, plural, =0{laatste dag} =1{nog 1 dag} other{nog {count} dagen}}",
+  "@broodDaysLeft": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "broodStartsIn": "{count, plural, =1{Start morgen} other{Start over {count} dagen}}",
+  "@broodStartsIn": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "broodPeriod": "{start} – {end}",
+  "@broodPeriod": {
+    "placeholders": {
+      "start": {"type": "String"},
+      "end": {"type": "String"}
+    }
+  },
+  "broodDaysTotal": "{count, plural, =1{1 dag} other{{count} dagen}}",
+  "@broodDaysTotal": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "broodStart": "Startdatum",
+  "broodEnd": "Einddatum",
+  "broodDays": "Aantal dagen",
+  "broodEggs": "Aantal eieren",
+  "broodWhere": "Specifieke locatie (optioneel)",
+  "broodNoLocation": "Geen",
+  "broodHint": "Kies het aantal dagen of de einddatum. Het andere wordt automatisch aangepast.",
+  "createKindFirstShort": "Maak eerst een diersoort aan.",
+  "todayTasks": "Taken",
+  "todayEggs": "Eieren",
+  "todayBrooding": "Aan het broeden",
+  "tasksNone": "Geen taken",
+  "openSettings": "Instellingen",
   "inviteCode": "Uitnodigingscode",
   "join": "Meedoen",
   "invalidCode": "Deze code bestaat niet",

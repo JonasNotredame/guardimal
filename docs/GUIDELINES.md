@@ -33,3 +33,4 @@
 - Warm cream background, white rounded cards, fresh green primary, sunny yellow accent. Calm: no loud circles around controls. Feeding ticks are plain checkboxes.
 - Buttons are rounded rectangles of normal size; icon buttons stay plain. Theme lives in `lib/core/theme.dart`.
 - Vandaag cards open `FeedingDetailScreen` (where, how many, when, what, breeding, photos).
+- Work in tiles: photo tiles for lists (`ItemTile`) and `StatTile`/`TileGrid` for summaries (`lib/core/widgets.dart`). Use `InfoButton` to explain terms that may be unclear.

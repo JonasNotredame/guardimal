@@ -221,32 +221,326 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingTitle.
   ///
   /// In nl, this message translates to:
-  /// **'Welkom! Wie ben je?'**
+  /// **'Welkom! Wat wil je doen?'**
   String get onboardingTitle;
 
   /// No description provided for @createHouseholdTitle.
   ///
   /// In nl, this message translates to:
-  /// **'Nieuw huishouden'**
+  /// **'Nieuw huishouden starten'**
   String get createHouseholdTitle;
 
-  /// No description provided for @householdName.
+  /// No description provided for @createHouseholdSub.
   ///
   /// In nl, this message translates to:
-  /// **'Naam van het huishouden'**
-  String get householdName;
-
-  /// No description provided for @createHousehold.
-  ///
-  /// In nl, this message translates to:
-  /// **'Huishouden maken'**
-  String get createHousehold;
+  /// **'Ik begin zelf met een nieuwe boerderij'**
+  String get createHouseholdSub;
 
   /// No description provided for @joinHouseholdTitle.
   ///
   /// In nl, this message translates to:
-  /// **'Ik heb een uitnodigingscode'**
+  /// **'Deelnemen aan een bestaand huishouden'**
   String get joinHouseholdTitle;
+
+  /// No description provided for @joinHouseholdSub.
+  ///
+  /// In nl, this message translates to:
+  /// **'Ik heb een uitnodigingscode gekregen'**
+  String get joinHouseholdSub;
+
+  /// No description provided for @back.
+  ///
+  /// In nl, this message translates to:
+  /// **'Terug'**
+  String get back;
+
+  /// No description provided for @infoTooltip.
+  ///
+  /// In nl, this message translates to:
+  /// **'Uitleg'**
+  String get infoTooltip;
+
+  /// No description provided for @placeInfo.
+  ///
+  /// In nl, this message translates to:
+  /// **'Een locatie is de fysieke plek of het adres, bijvoorbeeld de tuin, de boerderij of het huis van opa.'**
+  String get placeInfo;
+
+  /// No description provided for @hutchInfo.
+  ///
+  /// In nl, this message translates to:
+  /// **'Een specifieke locatie is de plek binnen een locatie waar de dieren zitten, bijvoorbeeld het kippenhok, de stal of de weide.'**
+  String get hutchInfo;
+
+  /// No description provided for @totalAnimals.
+  ///
+  /// In nl, this message translates to:
+  /// **'Totaal aantal dieren'**
+  String get totalAnimals;
+
+  /// No description provided for @eggs.
+  ///
+  /// In nl, this message translates to:
+  /// **'Eieren'**
+  String get eggs;
+
+  /// No description provided for @eggsToday.
+  ///
+  /// In nl, this message translates to:
+  /// **'Vandaag geraapt'**
+  String get eggsToday;
+
+  /// No description provided for @eggsThisWeek.
+  ///
+  /// In nl, this message translates to:
+  /// **'Deze week'**
+  String get eggsThisWeek;
+
+  /// No description provided for @eggsThisMonth.
+  ///
+  /// In nl, this message translates to:
+  /// **'Deze maand'**
+  String get eggsThisMonth;
+
+  /// No description provided for @eggsThisYear.
+  ///
+  /// In nl, this message translates to:
+  /// **'Dit jaar'**
+  String get eggsThisYear;
+
+  /// No description provided for @eggsSameDayLastYear.
+  ///
+  /// In nl, this message translates to:
+  /// **'Zelfde dag vorig jaar'**
+  String get eggsSameDayLastYear;
+
+  /// No description provided for @eggsLastYear.
+  ///
+  /// In nl, this message translates to:
+  /// **'Vorig jaar in totaal'**
+  String get eggsLastYear;
+
+  /// No description provided for @eggsOverview.
+  ///
+  /// In nl, this message translates to:
+  /// **'Overzicht'**
+  String get eggsOverview;
+
+  /// No description provided for @periodDay.
+  ///
+  /// In nl, this message translates to:
+  /// **'Dag'**
+  String get periodDay;
+
+  /// No description provided for @periodWeek.
+  ///
+  /// In nl, this message translates to:
+  /// **'Week'**
+  String get periodWeek;
+
+  /// No description provided for @periodMonth.
+  ///
+  /// In nl, this message translates to:
+  /// **'Maand'**
+  String get periodMonth;
+
+  /// No description provided for @periodYear.
+  ///
+  /// In nl, this message translates to:
+  /// **'Jaar'**
+  String get periodYear;
+
+  /// No description provided for @eggsCount.
+  ///
+  /// In nl, this message translates to:
+  /// **'{count, plural, =1{1 ei} other{{count} eieren}}'**
+  String eggsCount(int count);
+
+  /// No description provided for @weekLabel.
+  ///
+  /// In nl, this message translates to:
+  /// **'Week {week}'**
+  String weekLabel(int week);
+
+  /// No description provided for @noEggsYet.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nog geen eieren bijgehouden.'**
+  String get noEggsYet;
+
+  /// No description provided for @editEggs.
+  ///
+  /// In nl, this message translates to:
+  /// **'Aantal eieren aanpassen'**
+  String get editEggs;
+
+  /// No description provided for @addEgg.
+  ///
+  /// In nl, this message translates to:
+  /// **'Een ei erbij'**
+  String get addEgg;
+
+  /// No description provided for @removeEgg.
+  ///
+  /// In nl, this message translates to:
+  /// **'Een ei eraf'**
+  String get removeEgg;
+
+  /// No description provided for @brooding.
+  ///
+  /// In nl, this message translates to:
+  /// **'Broeden'**
+  String get brooding;
+
+  /// No description provided for @addBrood.
+  ///
+  /// In nl, this message translates to:
+  /// **'Broedperiode toevoegen'**
+  String get addBrood;
+
+  /// No description provided for @editBrood.
+  ///
+  /// In nl, this message translates to:
+  /// **'Broedperiode aanpassen'**
+  String get editBrood;
+
+  /// No description provided for @broodingNow.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nu aan het broeden'**
+  String get broodingNow;
+
+  /// No description provided for @broodingPlanned.
+  ///
+  /// In nl, this message translates to:
+  /// **'Gepland'**
+  String get broodingPlanned;
+
+  /// No description provided for @broodingFinished.
+  ///
+  /// In nl, this message translates to:
+  /// **'Afgelopen'**
+  String get broodingFinished;
+
+  /// No description provided for @noBroodsYet.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nog geen broedperiodes. Voeg er een toe om de dagen te volgen.'**
+  String get noBroodsYet;
+
+  /// No description provided for @nobodyBrooding.
+  ///
+  /// In nl, this message translates to:
+  /// **'Niemand broedt nu'**
+  String get nobodyBrooding;
+
+  /// No description provided for @broodDayOf.
+  ///
+  /// In nl, this message translates to:
+  /// **'Dag {day} van {total}'**
+  String broodDayOf(int day, int total);
+
+  /// No description provided for @broodDaysLeft.
+  ///
+  /// In nl, this message translates to:
+  /// **'{count, plural, =0{laatste dag} =1{nog 1 dag} other{nog {count} dagen}}'**
+  String broodDaysLeft(int count);
+
+  /// No description provided for @broodStartsIn.
+  ///
+  /// In nl, this message translates to:
+  /// **'{count, plural, =1{Start morgen} other{Start over {count} dagen}}'**
+  String broodStartsIn(int count);
+
+  /// No description provided for @broodPeriod.
+  ///
+  /// In nl, this message translates to:
+  /// **'{start} – {end}'**
+  String broodPeriod(String start, String end);
+
+  /// No description provided for @broodDaysTotal.
+  ///
+  /// In nl, this message translates to:
+  /// **'{count, plural, =1{1 dag} other{{count} dagen}}'**
+  String broodDaysTotal(int count);
+
+  /// No description provided for @broodStart.
+  ///
+  /// In nl, this message translates to:
+  /// **'Startdatum'**
+  String get broodStart;
+
+  /// No description provided for @broodEnd.
+  ///
+  /// In nl, this message translates to:
+  /// **'Einddatum'**
+  String get broodEnd;
+
+  /// No description provided for @broodDays.
+  ///
+  /// In nl, this message translates to:
+  /// **'Aantal dagen'**
+  String get broodDays;
+
+  /// No description provided for @broodEggs.
+  ///
+  /// In nl, this message translates to:
+  /// **'Aantal eieren'**
+  String get broodEggs;
+
+  /// No description provided for @broodWhere.
+  ///
+  /// In nl, this message translates to:
+  /// **'Specifieke locatie (optioneel)'**
+  String get broodWhere;
+
+  /// No description provided for @broodNoLocation.
+  ///
+  /// In nl, this message translates to:
+  /// **'Geen'**
+  String get broodNoLocation;
+
+  /// No description provided for @broodHint.
+  ///
+  /// In nl, this message translates to:
+  /// **'Kies het aantal dagen of de einddatum. Het andere wordt automatisch aangepast.'**
+  String get broodHint;
+
+  /// No description provided for @createKindFirstShort.
+  ///
+  /// In nl, this message translates to:
+  /// **'Maak eerst een diersoort aan.'**
+  String get createKindFirstShort;
+
+  /// No description provided for @todayTasks.
+  ///
+  /// In nl, this message translates to:
+  /// **'Taken'**
+  String get todayTasks;
+
+  /// No description provided for @todayEggs.
+  ///
+  /// In nl, this message translates to:
+  /// **'Eieren'**
+  String get todayEggs;
+
+  /// No description provided for @todayBrooding.
+  ///
+  /// In nl, this message translates to:
+  /// **'Aan het broeden'**
+  String get todayBrooding;
+
+  /// No description provided for @tasksNone.
+  ///
+  /// In nl, this message translates to:
+  /// **'Geen taken'**
+  String get tasksNone;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In nl, this message translates to:
+  /// **'Instellingen'**
+  String get openSettings;
 
   /// No description provided for @inviteCode.
   ///

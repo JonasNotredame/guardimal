@@ -18,7 +18,6 @@ class HomeScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final user = ref.watch(authStateProvider).value;
     final membership = ref.watch(membershipProvider).value;
-    final household = ref.watch(householdProvider).value;
     final settings = ref.watch(settingsProvider);
     final notifier = ref.read(settingsProvider.notifier);
     final theme = Theme.of(context);
@@ -37,7 +36,7 @@ class HomeScreen extends ConsumerWidget {
               children: [
                 Text(user?.displayName ?? user?.email ?? '', style: theme.textTheme.titleMedium),
                 const SizedBox(height: 2),
-                Text('${household?.name ?? ''} · ${isOwner ? l10n.roleOwner : l10n.roleSitter}'),
+                Text(isOwner ? l10n.roleOwner : l10n.roleSitter),
                 const SizedBox(height: 12),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.logout),

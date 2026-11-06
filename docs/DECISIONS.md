@@ -43,3 +43,11 @@ Plans live in `feedingPlans`: doc id = kind id (default) or `hutchId_kindId` (hu
 - Household screen became **Instellingen**: account, appearance (auto/light/dark), language (nl/en), owner/sitter invites. Stored locally with `shared_preferences` (free).
 - Comments are chat bubbles: own right in primary colour, others left with sender name.
 - Photos on detail screens (location, specific location, kind) are a full-width 4:3 swipeable hero with page dots; empty state is a large tap-to-add tile.
+
+## Eggs, broods, tiles, onboarding (2026-11-06)
+- **Eggs are one doc per day** (`eggLogs/{yyyy-MM-dd}`, `count` via `FieldValue.increment`) so offline edits merge and year comparisons are cheap. Sitters may log eggs too. Totals per week/month/year are computed on the device.
+- **Broods are separate from the kind's yearly breeding window** (`broods`: kindId, optional hutchId, start, end, eggs, note). Days is derived from start and end, both inclusive; the editor keeps days and end date in sync. Owners write, everyone reads.
+- **Navigation**: tabs Vandaag, Locaties, Dieren, Eieren, Broeden. Instellingen moved to an icon on Vandaag.
+- **Tiles**: locations, specific locations and kinds are shown as photo tiles with the animal count; summaries use stat tiles. Counts stay per specific location and kind, totals are summed.
+- **Household name is no longer asked**: onboarding is a choice between new and join; the name defaults to the user's name and is not shown.
+- **Info icons** explain that a location is the physical place or address and a specific location is e.g. the coop.

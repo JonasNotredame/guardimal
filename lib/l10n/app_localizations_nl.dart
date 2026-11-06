@@ -70,19 +70,209 @@ class AppLocalizationsNl extends AppLocalizations {
   String get errorPasswordShort => 'Minimaal 6 tekens';
 
   @override
-  String get onboardingTitle => 'Welkom! Wie ben je?';
+  String get onboardingTitle => 'Welkom! Wat wil je doen?';
 
   @override
-  String get createHouseholdTitle => 'Nieuw huishouden';
+  String get createHouseholdTitle => 'Nieuw huishouden starten';
 
   @override
-  String get householdName => 'Naam van het huishouden';
+  String get createHouseholdSub => 'Ik begin zelf met een nieuwe boerderij';
 
   @override
-  String get createHousehold => 'Huishouden maken';
+  String get joinHouseholdTitle => 'Deelnemen aan een bestaand huishouden';
 
   @override
-  String get joinHouseholdTitle => 'Ik heb een uitnodigingscode';
+  String get joinHouseholdSub => 'Ik heb een uitnodigingscode gekregen';
+
+  @override
+  String get back => 'Terug';
+
+  @override
+  String get infoTooltip => 'Uitleg';
+
+  @override
+  String get placeInfo =>
+      'Een locatie is de fysieke plek of het adres, bijvoorbeeld de tuin, de boerderij of het huis van opa.';
+
+  @override
+  String get hutchInfo =>
+      'Een specifieke locatie is de plek binnen een locatie waar de dieren zitten, bijvoorbeeld het kippenhok, de stal of de weide.';
+
+  @override
+  String get totalAnimals => 'Totaal aantal dieren';
+
+  @override
+  String get eggs => 'Eieren';
+
+  @override
+  String get eggsToday => 'Vandaag geraapt';
+
+  @override
+  String get eggsThisWeek => 'Deze week';
+
+  @override
+  String get eggsThisMonth => 'Deze maand';
+
+  @override
+  String get eggsThisYear => 'Dit jaar';
+
+  @override
+  String get eggsSameDayLastYear => 'Zelfde dag vorig jaar';
+
+  @override
+  String get eggsLastYear => 'Vorig jaar in totaal';
+
+  @override
+  String get eggsOverview => 'Overzicht';
+
+  @override
+  String get periodDay => 'Dag';
+
+  @override
+  String get periodWeek => 'Week';
+
+  @override
+  String get periodMonth => 'Maand';
+
+  @override
+  String get periodYear => 'Jaar';
+
+  @override
+  String eggsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eieren',
+      one: '1 ei',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weekLabel(int week) {
+    return 'Week $week';
+  }
+
+  @override
+  String get noEggsYet => 'Nog geen eieren bijgehouden.';
+
+  @override
+  String get editEggs => 'Aantal eieren aanpassen';
+
+  @override
+  String get addEgg => 'Een ei erbij';
+
+  @override
+  String get removeEgg => 'Een ei eraf';
+
+  @override
+  String get brooding => 'Broeden';
+
+  @override
+  String get addBrood => 'Broedperiode toevoegen';
+
+  @override
+  String get editBrood => 'Broedperiode aanpassen';
+
+  @override
+  String get broodingNow => 'Nu aan het broeden';
+
+  @override
+  String get broodingPlanned => 'Gepland';
+
+  @override
+  String get broodingFinished => 'Afgelopen';
+
+  @override
+  String get noBroodsYet =>
+      'Nog geen broedperiodes. Voeg er een toe om de dagen te volgen.';
+
+  @override
+  String get nobodyBrooding => 'Niemand broedt nu';
+
+  @override
+  String broodDayOf(int day, int total) {
+    return 'Dag $day van $total';
+  }
+
+  @override
+  String broodDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'nog $count dagen',
+      one: 'nog 1 dag',
+      zero: 'laatste dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String broodStartsIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Start over $count dagen',
+      one: 'Start morgen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String broodPeriod(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String broodDaysTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dagen',
+      one: '1 dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get broodStart => 'Startdatum';
+
+  @override
+  String get broodEnd => 'Einddatum';
+
+  @override
+  String get broodDays => 'Aantal dagen';
+
+  @override
+  String get broodEggs => 'Aantal eieren';
+
+  @override
+  String get broodWhere => 'Specifieke locatie (optioneel)';
+
+  @override
+  String get broodNoLocation => 'Geen';
+
+  @override
+  String get broodHint =>
+      'Kies het aantal dagen of de einddatum. Het andere wordt automatisch aangepast.';
+
+  @override
+  String get createKindFirstShort => 'Maak eerst een diersoort aan.';
+
+  @override
+  String get todayTasks => 'Taken';
+
+  @override
+  String get todayEggs => 'Eieren';
+
+  @override
+  String get todayBrooding => 'Aan het broeden';
+
+  @override
+  String get tasksNone => 'Geen taken';
+
+  @override
+  String get openSettings => 'Instellingen';
 
   @override
   String get inviteCode => 'Uitnodigingscode';

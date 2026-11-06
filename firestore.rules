@@ -65,7 +65,7 @@ service cloud.firestore {
       }
 
       match /{collection}/{doc} {
-        allow read: if collection in ['places', 'hutches', 'kinds', 'photos', 'hutchKinds', 'countEvents', 'feedingPlans', 'feedingChecks', 'comments', 'breedingPlans'] && canRead(h);
+        allow read: if collection in ['places', 'hutches', 'kinds', 'photos', 'hutchKinds', 'countEvents', 'feedingPlans', 'feedingChecks', 'comments', 'breedingPlans', 'eggLogs', 'broods'] && canRead(h);
         allow write: if collection in ['places', 'hutches', 'kinds'] && isOwner(h);
       }
 
@@ -86,6 +86,17 @@ service cloud.firestore {
       }
 
       match /breedingPlans/{plan} {
+        allow read: if canRead(h);
+        allow write: if isOwner(h);
+      }
+
+      // Everyone who can read may log eggs; the daily count never goes below zero.
+      match /eggLogs/{day} {
+        allow read: if canRead(h);
+        allow create, update: if canRead(h) && request.resource.data.count >= 0;
+      }
+
+      match /broods/{brood} {
         allow read: if canRead(h);
         allow write: if isOwner(h);
       }

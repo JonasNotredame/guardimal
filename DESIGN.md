@@ -39,6 +39,8 @@ Place → Hutch → (Kind + count)
 - **FeedingCheck**: one per HutchKind per day, with who ticked it and when.
 - **CountEvent**: the history log. It records who changed a count, the delta, a reason (born, died, sold, bought, moved, other), and a timestamp.
 - **Comment**: attached to a hutch or kind, by an owner or sitter.
+- **EggLog**: one per day with a count (increments), for the whole household. Everyone who can read may change it.
+- **Brood**: a real brooding period for a kind (optional hutch, optional egg count): a start date and an end date (days is derived, both ends inclusive). The yearly breeding window on a kind stays as a reminder schedule.
 - **SitterAccess**: a sitter, a start date, and an end date.
 
 ## Features by version
@@ -51,6 +53,11 @@ Place → Hutch → (Kind + count)
 - Breeding window and interval per kind, with push reminders to owners
 - History log for count changes
 - Sitter role: a "today" screen by hutch, with the feeding list, a large Done ✓ button, and comments. Owners are notified of new comments.
+- Today screen also shows tasks done, eggs today and the animals brooding now (day X of Y)
+- Egg collecting: a daily counter, totals for week, month and year, the same day last year, and an overview by day, week, month or year (past days can be corrected)
+- Brooding overview: all periods (now, planned, finished) with day X of Y, start/end date or number of days
+- Totals of animals per location, specific location and kind; locations and kinds are shown as tiles
+- Onboarding asks only "new household" or "join"; the household name is not asked
 - Dutch and English
 
 ### Future

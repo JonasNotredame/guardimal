@@ -20,11 +20,97 @@
   "errorGeneric": "Something went wrong. Please try again.",
   "errorFieldRequired": "Please fill in this field",
   "errorPasswordShort": "At least 6 characters",
-  "onboardingTitle": "Welcome! Who are you?",
-  "createHouseholdTitle": "New household",
-  "householdName": "Household name",
-  "createHousehold": "Create household",
-  "joinHouseholdTitle": "I have an invite code",
+  "onboardingTitle": "Welcome! What would you like to do?",
+  "createHouseholdTitle": "Start a new household",
+  "createHouseholdSub": "I'm starting a new farm myself",
+  "joinHouseholdTitle": "Join an existing household",
+  "joinHouseholdSub": "I received an invite code",
+  "back": "Back",
+  "infoTooltip": "Explanation",
+  "placeInfo": "A location is the physical place or address, for example the garden, the farm or grandpa's house.",
+  "hutchInfo": "A specific location is the spot within a location where the animals live, for example the chicken coop, the barn or the meadow.",
+  "totalAnimals": "Total number of animals",
+  "eggs": "Eggs",
+  "eggsToday": "Collected today",
+  "eggsThisWeek": "This week",
+  "eggsThisMonth": "This month",
+  "eggsThisYear": "This year",
+  "eggsSameDayLastYear": "Same day last year",
+  "eggsLastYear": "Last year in total",
+  "eggsOverview": "Overview",
+  "periodDay": "Day",
+  "periodWeek": "Week",
+  "periodMonth": "Month",
+  "periodYear": "Year",
+  "eggsCount": "{count, plural, =1{1 egg} other{{count} eggs}}",
+  "@eggsCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "weekLabel": "Week {week}",
+  "@weekLabel": {
+    "placeholders": {
+      "week": {"type": "int"}
+    }
+  },
+  "noEggsYet": "No eggs recorded yet.",
+  "editEggs": "Adjust number of eggs",
+  "addEgg": "One more egg",
+  "removeEgg": "One egg less",
+  "brooding": "Brooding",
+  "addBrood": "Add brooding period",
+  "editBrood": "Edit brooding period",
+  "broodingNow": "Brooding now",
+  "broodingPlanned": "Planned",
+  "broodingFinished": "Finished",
+  "noBroodsYet": "No brooding periods yet. Add one to follow the days.",
+  "nobodyBrooding": "Nobody is brooding now",
+  "broodDayOf": "Day {day} of {total}",
+  "@broodDayOf": {
+    "placeholders": {
+      "day": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "broodDaysLeft": "{count, plural, =0{last day} =1{1 day left} other{{count} days left}}",
+  "@broodDaysLeft": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "broodStartsIn": "{count, plural, =1{Starts tomorrow} other{Starts in {count} days}}",
+  "@broodStartsIn": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "broodPeriod": "{start} – {end}",
+  "@broodPeriod": {
+    "placeholders": {
+      "start": {"type": "String"},
+      "end": {"type": "String"}
+    }
+  },
+  "broodDaysTotal": "{count, plural, =1{1 day} other{{count} days}}",
+  "@broodDaysTotal": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "broodStart": "Start date",
+  "broodEnd": "End date",
+  "broodDays": "Number of days",
+  "broodEggs": "Number of eggs",
+  "broodWhere": "Specific location (optional)",
+  "broodNoLocation": "None",
+  "broodHint": "Choose the number of days or the end date. The other one adjusts automatically.",
+  "createKindFirstShort": "Create an animal kind first.",
+  "todayTasks": "Tasks",
+  "todayEggs": "Eggs",
+  "todayBrooding": "Brooding",
+  "tasksNone": "No tasks",
+  "openSettings": "Settings",
   "inviteCode": "Invite code",
   "join": "Join",
   "invalidCode": "This code does not exist",

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 const _cream = Color(0xFFFFF8EA);
 const sunny = Color(0xFFFFB627);
+const sunnyDark = Color(0xFFB87800);
 const berry = Color(0xFFE8574A);
 
 /// Fresh, warm and playful, but with large high-contrast controls.
