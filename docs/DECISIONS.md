@@ -65,3 +65,6 @@ De eigenaar verstuurt updates via APK; oude data moet blijven werken. Daarom all
 
 ## Broeden simpel houden, "Dieren" i.p.v. "Diersoorten"
 Broeden vraagt enkel een dier, een startdatum en een aantal dagen (einddatum wordt berekend). Locatie, aantal eieren en notitie staan niet meer in de editor (bestaande data blijft behouden). De UI noemt een soort gewoon "dier". Invoervelden in popups gebruiken `PickerField` en `StepperField` met het label in de rand.
+
+## Vandaag en broeden vereenvoudigd
+Vandaag toont twee tiles (eieren, broeden) en daaronder één sectie Taken met voortgang. Broeden heeft één plek: de Broeden-tab (Vandaag linkt ernaar). De oude broeiperiode-editor op het dier-detail is verwijderd; bestaande data en herinneringen blijven werken.

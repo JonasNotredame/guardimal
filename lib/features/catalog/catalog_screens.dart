@@ -6,7 +6,6 @@ import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../animals/animals_repository.dart';
 import '../animals/animals_widgets.dart';
-import '../breeding/breeding_widgets.dart';
 import '../feeding/feeding_widgets.dart';
 import 'catalog_repository.dart';
 import 'photo_strip.dart';
@@ -424,8 +423,6 @@ class ItemDetailScreen extends ConsumerWidget {
           if (kind == CatalogKind.kinds) ...[
             const SizedBox(height: 24),
             KindFeedingSection(kind: item),
-            const SizedBox(height: 16),
-            KindBreedingSection(kind: item),
             const SizedBox(height: 16),
             KindWhereSection(kind: item),
           ],

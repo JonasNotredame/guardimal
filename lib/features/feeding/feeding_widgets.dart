@@ -5,7 +5,6 @@ import '../../core/navigation.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../broods/broods_repository.dart';
-import '../broods/broods_screen.dart';
 import '../eggs/eggs_repository.dart';
 import '../household/home_screen.dart';
 import '../../l10n/app_localizations.dart';
@@ -243,6 +242,14 @@ class TodayScreen extends ConsumerWidget {
         .toList();
     final eggsToday = ref.watch(eggLogsProvider).value?[dayKey(DateTime.now())] ?? 0;
     final tabs = ref.read(tabIndexProvider.notifier);
+    final kindsForBroods = ref.watch(itemsProvider(CatalogKind.kinds)).value ?? const <CatalogItem>[];
+    final now = DateTime.now();
+    final broodCaption = broods.isEmpty
+        ? l10n.nobodyBrooding
+        : broods.length == 1
+            ? '${kindsForBroods.where((k) => k.id == broods.first.kindId).firstOrNull?.name ?? ''} · '
+                '${l10n.broodDayOf(broods.first.dayNumberOn(now)!, broods.first.days)}'
+            : null;
 
     return Scaffold(
       appBar: AppBar(
@@ -273,16 +280,6 @@ class TodayScreen extends ConsumerWidget {
           TileGrid(
             children: [
               StatTile(
-                icon: Icons.checklist,
-                label: l10n.todayTasks,
-                value: total == 0 ? '–' : '$done/$total',
-                caption: total == 0
-                    ? l10n.tasksNone
-                    : done == total
-                        ? l10n.allDone
-                        : l10n.progressDone(done, total),
-              ),
-              StatTile(
                 icon: Icons.egg_outlined,
                 label: l10n.todayEggs,
                 value: '$eggsToday',
@@ -290,32 +287,38 @@ class TodayScreen extends ConsumerWidget {
                 accent: sunnyDark,
                 onTap: () => tabs.select(tabEggs),
               ),
+              StatTile(
+                icon: Icons.egg_alt_outlined,
+                label: l10n.brooding,
+                value: '${broods.length}',
+                caption: broodCaption,
+                accent: berry,
+                onTap: () => tabs.select(tabBrooding),
+              ),
             ],
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
+            padding: const EdgeInsets.fromLTRB(4, 24, 4, 8),
             child: Row(
               children: [
-                const Icon(Icons.egg_alt_outlined, size: 20, color: berry),
+                const Icon(Icons.checklist, size: 20, color: berry),
                 const SizedBox(width: 6),
-                Expanded(child: Text(l10n.todayBrooding, style: theme.textTheme.titleLarge)),
-                TextButton(
-                  onPressed: () => tabs.select(tabBrooding),
-                  child: Text(l10n.brooding),
-                ),
+                Expanded(child: Text(l10n.todayTasks, style: theme.textTheme.titleLarge)),
+                if (total > 0) Text('$done/$total', style: theme.textTheme.titleMedium),
               ],
             ),
           ),
-          if (broods.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-              child: Text(l10n.nobodyBrooding, style: theme.textTheme.bodyMedium),
+          if (total > 0) ...[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(value: done / total, minHeight: 8),
             ),
-          for (final b in broods)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: BroodTile(brood: b, compact: true),
-            ),
+            if (done == total)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(l10n.allDone, style: theme.textTheme.bodyMedium),
+              ),
+          ],
           if (groups.isEmpty)
             Padding(
               padding: const EdgeInsets.all(24),
