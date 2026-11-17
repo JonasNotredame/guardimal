@@ -512,6 +512,59 @@ class AppLocalizationsNl extends AppLocalizations {
   String get history => 'Geschiedenis';
 
   @override
+  String get appliesTo => 'Geldt voor';
+
+  @override
+  String get drinkAmountHint => 'bv. een volle bak';
+
+  @override
+  String historyFeedDone(String what) {
+    return '$what gedaan';
+  }
+
+  @override
+  String get historyCleaned => 'Schoongemaakt';
+
+  @override
+  String get actionCleaned => 'Schoongemaakt';
+
+  @override
+  String get actionCount => 'Aantal';
+
+  @override
+  String get pickAnimal => 'Welk dier?';
+
+  @override
+  String get allLocations => 'Alle locaties';
+
+  @override
+  String get lastCleaned => 'Laatst schoongemaakt';
+
+  @override
+  String get notCleanedYet => 'Nog niet bijgehouden';
+
+  @override
+  String get cleanedNow => 'Net schoongemaakt';
+
+  @override
+  String get otherDate => 'Andere datum';
+
+  @override
+  String get changeAmount => 'Aantal wijzigen';
+
+  @override
+  String cleanedAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dagen geleden',
+      one: 'Gisteren',
+      zero: 'Vandaag',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get noAnimalsYet => 'Nog geen dieren op deze specifieke locatie.';
 
   @override
@@ -595,10 +648,28 @@ class AppLocalizationsNl extends AppLocalizations {
   String get feedTimes => 'Tijdstippen';
 
   @override
+  String get drinkLabel => 'Drinken';
+
+  @override
+  String get drinkHint => 'bv. vers water';
+
+  @override
+  String get feedNotesTitle => 'Opmerkingen';
+
+  @override
+  String get followsDefaultPlan => 'Volgt het standaardschema';
+
+  @override
+  String get eatLabel => 'Eten';
+
+  @override
+  String get drinkWhat => 'Wat';
+
+  @override
   String get addTime => 'Tijd toevoegen';
 
   @override
-  String get feedNotes => 'Opmerkingen (water, medicatie, niet geven...)';
+  String get feedNotes => 'Water, medicatie, niet geven...';
 
   @override
   String get feedingForThisHutch => 'Voerschema voor deze specifieke locatie';
@@ -679,7 +750,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get incubator => 'Broedmachine';
 
   @override
-  String get incubatorFilled => 'Volgestoken';
+  String get incubatorFilled => 'Toevoegen';
 
   @override
   String get incubatorTurned => 'Gedraaid';
@@ -691,7 +762,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get incubatorSettings => 'Temp. & vochtigheid';
 
   @override
-  String get incubatorHatched => 'Uitgekomen';
+  String get incubatorHatched => 'Uithalen';
 
   @override
   String get incubatorNever => 'Nog niet';
@@ -717,6 +788,11 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String incubatorInside(int count) {
     return '$count eieren erin';
+  }
+
+  @override
+  String incubatorHatchedTotal(int count) {
+    return 'Totaal uitgekomen: $count';
   }
 
   @override

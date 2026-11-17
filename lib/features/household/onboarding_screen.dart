@@ -67,7 +67,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             : ListView(
                 padding: const EdgeInsets.all(24),
                 children: [
-                  Text(l10n.onboardingTitle, style: theme.textTheme.headlineSmall),
+                  Text(
+                    l10n.onboardingTitle,
+                    style: theme.textTheme.headlineSmall,
+                  ),
                   const SizedBox(height: 24),
                   if (!_joining) ...[
                     _ChoiceTile(
@@ -76,21 +79,32 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       subtitle: l10n.createHouseholdSub,
                       onTap: _busy
                           ? null
-                          : () => _run(() => ref.read(householdRepositoryProvider).createHousehold(
-                                user: user,
-                                householdName: _defaultName(user),
-                                ownerCode: generateInviteCode(Random.secure().nextInt),
-                              )),
+                          : () => _run(
+                              () => ref
+                                  .read(householdRepositoryProvider)
+                                  .createHousehold(
+                                    user: user,
+                                    householdName: _defaultName(user),
+                                    ownerCode: generateInviteCode(
+                                      Random.secure().nextInt,
+                                    ),
+                                  ),
+                            ),
                     ),
                     const SizedBox(height: 12),
                     _ChoiceTile(
                       icon: Icons.group_add_outlined,
                       title: l10n.joinHouseholdTitle,
                       subtitle: l10n.joinHouseholdSub,
-                      onTap: _busy ? null : () => setState(() => _joining = true),
+                      onTap: _busy
+                          ? null
+                          : () => setState(() => _joining = true),
                     ),
                   ] else ...[
-                    Text(l10n.joinHouseholdTitle, style: theme.textTheme.titleMedium),
+                    Text(
+                      l10n.joinHouseholdTitle,
+                      style: theme.textTheme.titleMedium,
+                    ),
                     const SizedBox(height: 12),
                     TextField(
                       controller: _code,
@@ -104,9 +118,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           ? null
                           : () {
                               if (_code.text.trim().isEmpty) return;
-                              _run(() => ref
-                                  .read(householdRepositoryProvider)
-                                  .joinWithCode(user: user, code: _code.text));
+                              _run(
+                                () => ref
+                                    .read(householdRepositoryProvider)
+                                    .joinWithCode(user: user, code: _code.text),
+                              );
                             },
                       child: Text(l10n.join),
                     ),
@@ -114,9 +130,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       onPressed: _busy
                           ? null
                           : () => setState(() {
-                                _joining = false;
-                                _error = null;
-                              }),
+                              _joining = false;
+                              _error = null;
+                            }),
                       child: Text(l10n.back),
                     ),
                   ],
@@ -126,7 +142,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   ],
                   if (_error != null) ...[
                     const SizedBox(height: 16),
-                    Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+                    Text(
+                      _error!,
+                      style: TextStyle(color: theme.colorScheme.error),
+                    ),
                   ],
                 ],
               ),

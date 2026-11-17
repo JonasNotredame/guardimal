@@ -26,10 +26,17 @@ class AuthRepository {
   }
 
   Future<void> signInWithEmail(String email, String password) {
-    return _auth.signInWithEmailAndPassword(email: email.trim(), password: password);
+    return _auth.signInWithEmailAndPassword(
+      email: email.trim(),
+      password: password,
+    );
   }
 
-  Future<void> registerWithEmail(String name, String email, String password) async {
+  Future<void> registerWithEmail(
+    String name,
+    String email,
+    String password,
+  ) async {
     final credential = await _auth.createUserWithEmailAndPassword(
       email: email.trim(),
       password: password,
@@ -42,8 +49,10 @@ class AuthRepository {
   }
 }
 
-final authRepositoryProvider =
-    Provider((ref) => AuthRepository(ref.watch(firebaseAuthProvider)));
+final authRepositoryProvider = Provider(
+  (ref) => AuthRepository(ref.watch(firebaseAuthProvider)),
+);
 
-final authStateProvider =
-    StreamProvider<User?>((ref) => ref.watch(authRepositoryProvider).authState);
+final authStateProvider = StreamProvider<User?>(
+  (ref) => ref.watch(authRepositoryProvider).authState,
+);

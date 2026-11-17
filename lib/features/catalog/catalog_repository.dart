@@ -25,6 +25,7 @@ class CatalogItem {
     required this.description,
     this.parentId,
     this.single = false,
+    this.lastCleaned,
   });
 
   final String id;
@@ -34,6 +35,9 @@ class CatalogItem {
 
   /// Automatically created place when the household has only one location.
   final bool single;
+
+  /// When a hutch was last cleaned; null if never recorded.
+  final DateTime? lastCleaned;
 }
 
 class Photo {
@@ -72,6 +76,7 @@ class CatalogRepository {
               description: data['description'] as String? ?? '',
               parentId: data['parentId'] as String?,
               single: data['single'] as bool? ?? false,
+              lastCleaned: (data['lastCleaned'] as Timestamp?)?.toDate(),
             );
           }).toList()..sort(
             (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
@@ -100,9 +105,60 @@ class CatalogRepository {
     return doc.id;
   }
 
+  void setLastCleaned(
+    CatalogItem hutch,
+    DateTime date, {
+    required String byUid,
+    required String byName,
+  }) {
+    unawaited(
+      _col(CatalogKind.hutches)
+          .doc(hutch.id)
+          .update({'lastCleaned': Timestamp.fromDate(date)})
+          .catchError(_logError),
+    );
+    unawaited(
+      _household
+          .collection('cleanings')
+          .doc()
+          .set({
+            'hutchId': hutch.id,
+            'hutchName': hutch.name,
+            'date': Timestamp.fromDate(date),
+            'byUid': byUid,
+            'byName': byName,
+            'createdAt': FieldValue.serverTimestamp(),
+          })
+          .catchError(_logError),
+    );
+  }
+
+  Stream<List<CleaningEntry>> watchCleanings() => _household
+      .collection('cleanings')
+      .orderBy('createdAt', descending: true)
+      .limit(300)
+      .snapshots()
+      .map(
+        (snap) => [
+          for (final d in snap.docs)
+            if (d.data()['date'] != null)
+              CleaningEntry(
+                hutchId: d.data()['hutchId'] as String? ?? '',
+                hutchName: d.data()['hutchName'] as String? ?? '',
+                byName: d.data()['byName'] as String? ?? '',
+                at: (d.data()['date'] as Timestamp).toDate(),
+              ),
+        ],
+      );
+
   /// Turns the automatic single place into a normal place.
   void clearSingle(String id) {
-    unawaited(_col(CatalogKind.places).doc(id).update({'single': false}).catchError(_logError));
+    unawaited(
+      _col(CatalogKind.places)
+          .doc(id)
+          .update({'single': false})
+          .catchError(_logError),
+    );
   }
 
   /// Removes an item with its photos and, for places, its hutches.
@@ -173,6 +229,27 @@ class CatalogRepository {
 
   void _logError(Object error) => debugPrint('Firestore write failed: $error');
 }
+
+/// One logged cleaning of a hutch, for the history.
+class CleaningEntry {
+  const CleaningEntry({
+    required this.hutchId,
+    required this.hutchName,
+    required this.byName,
+    required this.at,
+  });
+
+  final String hutchId;
+  final String hutchName;
+  final String byName;
+  final DateTime at;
+}
+
+final cleaningsProvider = StreamProvider<List<CleaningEntry>>((ref) {
+  final repo = ref.watch(catalogRepositoryProvider);
+  if (repo == null) return Stream.value(const []);
+  return repo.watchCleanings();
+});
 
 final catalogRepositoryProvider = Provider<CatalogRepository?>((ref) {
   final householdId = ref.watch(householdIdProvider).value;

@@ -9,8 +9,10 @@ import '../household/household_repository.dart';
 
 enum CountReason { initial, born, died, sold, bought, moved, other }
 
-CountReason _reasonFrom(String? name) =>
-    CountReason.values.firstWhere((r) => r.name == name, orElse: () => CountReason.other);
+CountReason _reasonFrom(String? name) => CountReason.values.firstWhere(
+  (r) => r.name == name,
+  orElse: () => CountReason.other,
+);
 
 class HutchKind {
   const HutchKind({
@@ -68,40 +70,49 @@ class AnimalsRepository {
   DocumentReference<Map<String, dynamic>> get _household =>
       _db.collection('households').doc(_householdId);
 
-  CollectionReference<Map<String, dynamic>> get _links => _household.collection('hutchKinds');
-  CollectionReference<Map<String, dynamic>> get _events => _household.collection('countEvents');
+  CollectionReference<Map<String, dynamic>> get _links =>
+      _household.collection('hutchKinds');
+  CollectionReference<Map<String, dynamic>> get _events =>
+      _household.collection('countEvents');
 
   static String linkId(String hutchId, String kindId) => '${hutchId}_$kindId';
 
-  Stream<List<HutchKind>> watchLinks() => _links.snapshots().map((snap) => snap.docs
-      .map((d) => HutchKind(
+  Stream<List<HutchKind>> watchLinks() => _links.snapshots().map(
+    (snap) => snap.docs
+        .map(
+          (d) => HutchKind(
             id: d.id,
             hutchId: d.data()['hutchId'] as String,
             kindId: d.data()['kindId'] as String,
             count: (d.data()['count'] as num?)?.toInt() ?? 0,
-          ))
-      .where((l) => l.count > 0) // old zero-count links no longer show
-      .toList());
+          ),
+        )
+        .where((l) => l.count > 0) // old zero-count links no longer show
+        .toList(),
+  );
 
   Stream<List<CountEvent>> watchEvents() {
     return _events
         .orderBy('createdAt', descending: true)
         .limit(300)
         .snapshots()
-        .map((snap) => snap.docs.map((d) {
-              final data = d.data();
-              return CountEvent(
-                id: d.id,
-                hutchId: data['hutchId'] as String,
-                kindId: data['kindId'] as String,
-                hutchName: data['hutchName'] as String? ?? '',
-                kindName: data['kindName'] as String? ?? '',
-                delta: (data['delta'] as num).toInt(),
-                reason: _reasonFrom(data['reason'] as String?),
-                byName: data['byName'] as String? ?? '',
-                createdAt: (data['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
-              );
-            }).toList());
+        .map(
+          (snap) => snap.docs.map((d) {
+            final data = d.data();
+            return CountEvent(
+              id: d.id,
+              hutchId: data['hutchId'] as String,
+              kindId: data['kindId'] as String,
+              hutchName: data['hutchName'] as String? ?? '',
+              kindName: data['kindName'] as String? ?? '',
+              delta: (data['delta'] as num).toInt(),
+              reason: _reasonFrom(data['reason'] as String?),
+              byName: data['byName'] as String? ?? '',
+              createdAt:
+                  (data['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
+            );
+          }).toList(),
+        );
   }
 
   void _stage(
@@ -120,23 +131,23 @@ class AnimalsRepository {
     if (currentCount != null && currentCount + delta <= 0) {
       batch.delete(link);
     } else {
-      batch.set(
-        link,
-        {'hutchId': hutchId, 'kindId': kindId, 'count': FieldValue.increment(delta)},
-        SetOptions(merge: true),
-      );
-    }
-    batch.set(_events.doc(), {
+      batch.set(link, {
         'hutchId': hutchId,
         'kindId': kindId,
-        'hutchName': hutchName,
-        'kindName': kindName,
-        'delta': delta,
-        'reason': reason.name,
-        'byUid': actor.uid,
-        'byName': actor.name,
-        'createdAt': FieldValue.serverTimestamp(),
-      });
+        'count': FieldValue.increment(delta),
+      }, SetOptions(merge: true));
+    }
+    batch.set(_events.doc(), {
+      'hutchId': hutchId,
+      'kindId': kindId,
+      'hutchName': hutchName,
+      'kindName': kindName,
+      'delta': delta,
+      'reason': reason.name,
+      'byUid': actor.uid,
+      'byName': actor.name,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
   }
 
   void changeCount({
@@ -150,15 +161,17 @@ class AnimalsRepository {
     int? currentCount,
   }) {
     final batch = _db.batch();
-    _stage(batch,
-        currentCount: currentCount,
-        hutchId: hutchId,
-        kindId: kindId,
-        hutchName: hutchName,
-        kindName: kindName,
-        delta: delta,
-        reason: reason,
-        actor: actor);
+    _stage(
+      batch,
+      currentCount: currentCount,
+      hutchId: hutchId,
+      kindId: kindId,
+      hutchName: hutchName,
+      kindName: kindName,
+      delta: delta,
+      reason: reason,
+      actor: actor,
+    );
     _commit(batch);
   }
 
@@ -174,23 +187,27 @@ class AnimalsRepository {
     int? fromCount,
   }) {
     final batch = _db.batch();
-    _stage(batch,
-        currentCount: fromCount,
-        hutchId: fromHutchId,
-        kindId: kindId,
-        hutchName: fromHutchName,
-        kindName: kindName,
-        delta: -amount,
-        reason: CountReason.moved,
-        actor: actor);
-    _stage(batch,
-        hutchId: toHutchId,
-        kindId: kindId,
-        hutchName: toHutchName,
-        kindName: kindName,
-        delta: amount,
-        reason: CountReason.moved,
-        actor: actor);
+    _stage(
+      batch,
+      currentCount: fromCount,
+      hutchId: fromHutchId,
+      kindId: kindId,
+      hutchName: fromHutchName,
+      kindName: kindName,
+      delta: -amount,
+      reason: CountReason.moved,
+      actor: actor,
+    );
+    _stage(
+      batch,
+      hutchId: toHutchId,
+      kindId: kindId,
+      hutchName: toHutchName,
+      kindName: kindName,
+      delta: amount,
+      reason: CountReason.moved,
+      actor: actor,
+    );
     _commit(batch);
   }
 
@@ -218,8 +235,11 @@ class AnimalsRepository {
   }
 
   void _commit(WriteBatch batch) {
-    unawaited(batch.commit().catchError(
-        (Object e) => debugPrint('Firestore write failed: $e')));
+    unawaited(
+      batch.commit().catchError(
+        (Object e) => debugPrint('Firestore write failed: $e'),
+      ),
+    );
   }
 }
 

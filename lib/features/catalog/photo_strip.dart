@@ -33,12 +33,18 @@ class PhotoStrip extends ConsumerWidget {
       ),
     );
     if (source == null) return;
-    final file = await ImagePicker()
-        .pickImage(source: source, maxWidth: 1024, maxHeight: 1024, imageQuality: 70);
+    final file = await ImagePicker().pickImage(
+      source: source,
+      maxWidth: 1024,
+      maxHeight: 1024,
+      imageQuality: 70,
+    );
     if (file == null) return;
     final bytes = await file.readAsBytes();
     final uid = ref.read(authStateProvider).value?.uid;
-    if (uid != null) ref.read(catalogRepositoryProvider)?.addPhoto(ownerId, bytes, uid);
+    if (uid != null) {
+      ref.read(catalogRepositoryProvider)?.addPhoto(ownerId, bytes, uid);
+    }
   }
 
   void _open(BuildContext context, WidgetRef ref, Photo photo, bool canEdit) {
@@ -57,7 +63,9 @@ class PhotoStrip extends ConsumerWidget {
                     icon: const Icon(Icons.delete_outline),
                     label: Text(l10n.delete),
                     onPressed: () {
-                      ref.read(catalogRepositoryProvider)?.deletePhoto(photo.id);
+                      ref
+                          .read(catalogRepositoryProvider)
+                          ?.deletePhoto(photo.id);
                       Navigator.pop(dialogContext);
                     },
                   ),
@@ -122,7 +130,10 @@ class PhotoStrip extends ConsumerWidget {
         if (canAdd)
           Align(
             alignment: Alignment.centerRight,
-            child: Padding(padding: const EdgeInsets.only(top: 8), child: addButton),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: addButton,
+            ),
           ),
       ],
     );
@@ -157,8 +168,12 @@ class _HeroState extends State<_Hero> {
               onPageChanged: (i) => setState(() => _page = i),
               itemBuilder: (_, i) => GestureDetector(
                 onTap: () => widget.onTap(photos[i]),
-                child: Image.memory(photos[i].bytes,
-                    fit: BoxFit.cover, cacheWidth: 1024, gaplessPlayback: true),
+                child: Image.memory(
+                  photos[i].bytes,
+                  fit: BoxFit.cover,
+                  cacheWidth: 1024,
+                  gaplessPlayback: true,
+                ),
               ),
             ),
             if (photos.length > 1)
@@ -175,7 +190,9 @@ class _HeroState extends State<_Hero> {
                         height: 8,
                         margin: const EdgeInsets.symmetric(horizontal: 3),
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: i == _page ? 1 : .6),
+                          color: Colors.white.withValues(
+                            alpha: i == _page ? 1 : .6,
+                          ),
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),

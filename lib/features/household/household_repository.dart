@@ -40,8 +40,10 @@ class InviteNotFound implements Exception {}
 const _codeAlphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 String generateInviteCode(int Function(int max) nextInt, {int length = 6}) {
-  return List.generate(length, (_) => _codeAlphabet[nextInt(_codeAlphabet.length)])
-      .join();
+  return List.generate(
+    length,
+    (_) => _codeAlphabet[nextInt(_codeAlphabet.length)],
+  ).join();
 }
 
 class HouseholdRepository {
@@ -52,15 +54,21 @@ class HouseholdRepository {
   DocumentReference<Map<String, dynamic>> _user(String uid) =>
       _db.collection('users').doc(uid);
 
-  DocumentReference<Map<String, dynamic>> _member(String householdId, String uid) =>
-      _db.collection('households').doc(householdId).collection('members').doc(uid);
+  DocumentReference<Map<String, dynamic>> _member(
+    String householdId,
+    String uid,
+  ) => _db
+      .collection('households')
+      .doc(householdId)
+      .collection('members')
+      .doc(uid);
 
-  Stream<String?> watchHouseholdId(String uid) => _user(uid)
-      .snapshots()
-      .map((s) => s.data()?['householdId'] as String?);
+  Stream<String?> watchHouseholdId(String uid) =>
+      _user(uid).snapshots().map((s) => s.data()?['householdId'] as String?);
 
   /// All households the user belongs to. Older accounts only have the active one.
-  Stream<List<String>> watchHouseholdIds(String uid) => _user(uid).snapshots().map((s) {
+  Stream<List<String>> watchHouseholdIds(String uid) =>
+      _user(uid).snapshots().map((s) {
         final data = s.data();
         return {
           ...List<String>.from(data?['householdIds'] as List? ?? const []),
@@ -79,14 +87,10 @@ class HouseholdRepository {
   }) {
     final batch = _db.batch()
       ..delete(_member(householdId, uid))
-      ..set(
-        _user(uid),
-        {
-          'householdIds': FieldValue.arrayRemove([householdId]),
-          'householdId': fallbackId,
-        },
-        SetOptions(merge: true),
-      );
+      ..set(_user(uid), {
+        'householdIds': FieldValue.arrayRemove([householdId]),
+        'householdId': fallbackId,
+      }, SetOptions(merge: true));
     return batch.commit();
   }
 
@@ -135,8 +139,13 @@ class HouseholdRepository {
         'adminUid': user.uid,
         'createdAt': FieldValue.serverTimestamp(),
       })
-      ..set(_member(household.id, user.uid), _memberData(user, 'owner', null, null, null))
-      ..set(household.collection('ownerOnly').doc('invite'), {'code': ownerCode})
+      ..set(
+        _member(household.id, user.uid),
+        _memberData(user, 'owner', null, null, null),
+      )
+      ..set(household.collection('ownerOnly').doc('invite'), {
+        'code': ownerCode,
+      })
       ..set(_db.collection('invites').doc(ownerCode), {
         'householdId': household.id,
         'role': 'owner',
@@ -144,14 +153,10 @@ class HouseholdRepository {
         'validUntil': null,
         'createdBy': user.uid,
       })
-      ..set(
-        _user(user.uid),
-        {
-          'householdId': household.id,
-          'householdIds': FieldValue.arrayUnion([household.id]),
-        },
-        SetOptions(merge: true),
-      );
+      ..set(_user(user.uid), {
+        'householdId': household.id,
+        'householdIds': FieldValue.arrayUnion([household.id]),
+      }, SetOptions(merge: true));
     return batch.commit();
   }
 
@@ -161,10 +166,10 @@ class HouseholdRepository {
     final data = invite.data();
     if (data == null) throw InviteNotFound();
     final householdId = data['householdId'] as String;
-    final existing = await _member(householdId, user.uid)
-        .get()
-        .then<bool>((s) => s.exists)
-        .catchError((Object _) => false);
+    final existing = await _member(
+      householdId,
+      user.uid,
+    ).get().then<bool>((s) => s.exists).catchError((Object _) => false);
     if (existing) {
       await _user(user.uid).set({
         'householdId': householdId,
@@ -183,14 +188,10 @@ class HouseholdRepository {
           data['validUntil'] as Timestamp?,
         ),
       )
-      ..set(
-        _user(user.uid),
-        {
-          'householdId': householdId,
-          'householdIds': FieldValue.arrayUnion([householdId]),
-        },
-        SetOptions(merge: true),
-      );
+      ..set(_user(user.uid), {
+        'householdId': householdId,
+        'householdIds': FieldValue.arrayUnion([householdId]),
+      }, SetOptions(merge: true));
     await batch.commit();
   }
 
@@ -228,8 +229,9 @@ class HouseholdRepository {
   }
 }
 
-final householdRepositoryProvider =
-    Provider((ref) => HouseholdRepository(ref.watch(firestoreProvider)));
+final householdRepositoryProvider = Provider(
+  (ref) => HouseholdRepository(ref.watch(firestoreProvider)),
+);
 
 final householdIdProvider = StreamProvider<String?>((ref) {
   final user = ref.watch(authStateProvider).value;
@@ -241,7 +243,9 @@ final membershipProvider = StreamProvider<Membership?>((ref) {
   final user = ref.watch(authStateProvider).value;
   final householdId = ref.watch(householdIdProvider).value;
   if (user == null || householdId == null) return Stream.value(null);
-  return ref.watch(householdRepositoryProvider).watchMembership(householdId, user.uid);
+  return ref
+      .watch(householdRepositoryProvider)
+      .watchMembership(householdId, user.uid);
 });
 
 final householdProvider = StreamProvider<Household?>((ref) {
@@ -253,7 +257,9 @@ final householdProvider = StreamProvider<Household?>((ref) {
 final ownerInviteCodeProvider = StreamProvider<String?>((ref) {
   final householdId = ref.watch(householdIdProvider).value;
   if (householdId == null) return Stream.value(null);
-  return ref.watch(householdRepositoryProvider).watchOwnerInviteCode(householdId);
+  return ref
+      .watch(householdRepositoryProvider)
+      .watchOwnerInviteCode(householdId);
 });
 
 final householdIdsProvider = StreamProvider<List<String>>((ref) {
@@ -263,9 +269,13 @@ final householdIdsProvider = StreamProvider<List<String>>((ref) {
 });
 
 final householdByIdProvider = StreamProvider.family<Household?, String>(
-    (ref, id) => ref.watch(householdRepositoryProvider).watchHousehold(id));
+  (ref, id) => ref.watch(householdRepositoryProvider).watchHousehold(id),
+);
 
-final membershipByIdProvider = StreamProvider.family<Membership?, String>((ref, id) {
+final membershipByIdProvider = StreamProvider.family<Membership?, String>((
+  ref,
+  id,
+) {
   final user = ref.watch(authStateProvider).value;
   if (user == null) return Stream.value(null);
   return ref.watch(householdRepositoryProvider).watchMembership(id, user.uid);

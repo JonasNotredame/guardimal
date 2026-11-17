@@ -32,7 +32,8 @@
 ## Look and feel
 - Warm cream background, white rounded cards, fresh green primary, sunny yellow accent. Calm: no loud circles around controls. Feeding ticks are plain checkboxes.
 - Buttons are rounded rectangles of normal size; icon buttons stay plain. Theme lives in `lib/core/theme.dart`.
-- Vandaag cards open `FeedingDetailScreen` (where, how many, when, what, breeding, photos).
+- Vandaag cards open the animal screen (`ItemDetailScreen`); tasks are ticked on Vandaag only.
+- Detail screens are built from the shared `SectionCard` (icon + title), `RowTile` (rounded row, chevron when tappable) and `ActionBar`/`ActionTile` (visible actions) in `lib/core/widgets.dart`. Reuse them instead of styling per screen.
 - Work in tiles: photo tiles for lists (`ItemTile`) and `StatTile`/`TileGrid` for summaries (`lib/core/widgets.dart`). Use `InfoButton` to explain terms that may be unclear.
 
 ## Data compatibility

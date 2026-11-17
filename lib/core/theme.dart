@@ -24,10 +24,14 @@ ThemeData buildAppTheme(Brightness brightness) {
   );
   final solid = ButtonStyle(
     backgroundColor: WidgetStateProperty.resolveWith(
-      (s) => s.contains(WidgetState.disabled) ? scheme.onSurface.withValues(alpha: 0.12) : scheme.primary,
+      (s) => s.contains(WidgetState.disabled)
+          ? scheme.onSurface.withValues(alpha: 0.12)
+          : scheme.primary,
     ),
     foregroundColor: WidgetStateProperty.resolveWith(
-      (s) => s.contains(WidgetState.disabled) ? scheme.onSurface.withValues(alpha: 0.38) : scheme.onPrimary,
+      (s) => s.contains(WidgetState.disabled)
+          ? scheme.onSurface.withValues(alpha: 0.38)
+          : scheme.onPrimary,
     ),
   );
   final pill = RoundedRectangleBorder(borderRadius: BorderRadius.circular(14));
@@ -38,7 +42,9 @@ ThemeData buildAppTheme(Brightness brightness) {
     useMaterial3: true,
     scaffoldBackgroundColor: background,
     textTheme: base.copyWith(
-      headlineMedium: base.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
+      headlineMedium: base.headlineMedium?.copyWith(
+        fontWeight: FontWeight.w800,
+      ),
       titleLarge: base.titleLarge?.copyWith(fontWeight: FontWeight.w800),
       titleMedium: base.titleMedium?.copyWith(fontWeight: FontWeight.w700),
     ),
@@ -60,7 +66,9 @@ ThemeData buildAppTheme(Brightness brightness) {
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(24),
-        side: BorderSide(color: scheme.primary.withValues(alpha: dark ? 0.18 : 0.10)),
+        side: BorderSide(
+          color: scheme.primary.withValues(alpha: dark ? 0.18 : 0.10),
+        ),
       ),
     ),
     listTileTheme: ListTileThemeData(
@@ -74,23 +82,30 @@ ThemeData buildAppTheme(Brightness brightness) {
       labelTextStyle: WidgetStateProperty.resolveWith(
         (s) => TextStyle(
           fontSize: 12,
-          fontWeight: s.contains(WidgetState.selected) ? FontWeight.w800 : FontWeight.w600,
+          fontWeight: s.contains(WidgetState.selected)
+              ? FontWeight.w800
+              : FontWeight.w600,
         ),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
-      style: solid.merge(FilledButton.styleFrom(
-        shape: pill,
-        minimumSize: const Size(64, 48),
-        textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
-      )),
+      style: solid.merge(
+        FilledButton.styleFrom(
+          shape: pill,
+          minimumSize: const Size(64, 48),
+          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+        ),
+      ),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: scheme.primary,
       foregroundColor: scheme.onPrimary,
       shape: pill,
       elevation: 1,
-      extendedTextStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+      extendedTextStyle: const TextStyle(
+        fontSize: 15,
+        fontWeight: FontWeight.w600,
+      ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(

@@ -5,6 +5,7 @@ import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import 'catalog_repository.dart';
 import '../animals/animals_repository.dart';
+import '../animals/animals_widgets.dart';
 import 'catalog_screens.dart';
 
 class SelectedPlaceNotifier extends Notifier<String?> {
@@ -114,44 +115,77 @@ class PlacesScreen extends ConsumerWidget {
       );
     }
 
+    final scheme = Theme.of(context).colorScheme;
+    final header = place == null
+        ? null
+        : Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+            child: Row(
+              children: [
+                if (!place.single)
+                  Expanded(
+                    child: PlaceDropdown(
+                      names: {for (final p in places) p.id: p.name},
+                      value: place.id,
+                      onChanged: (id) =>
+                          ref.read(selectedPlaceProvider.notifier).select(id),
+                    ),
+                  )
+                else
+                  const Spacer(),
+                if (!place.single || canEdit) ...[
+                  const SizedBox(width: 8),
+                  Container(
+                    decoration: BoxDecoration(
+                      color: scheme.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (!place.single)
+                          IconButton(
+                            icon: const Icon(Icons.edit_location_alt),
+                            tooltip: l10n.edit,
+                            onPressed: () => Navigator.push(
+                              context,
+                              MaterialPageRoute<void>(
+                                builder: (_) => ItemDetailScreen(
+                                  kind: CatalogKind.places,
+                                  itemId: place.id,
+                                ),
+                              ),
+                            ),
+                          ),
+                        if (canEdit)
+                          IconButton(
+                            icon: const Icon(Icons.add_location_alt),
+                            tooltip: l10n.addOtherAddress,
+                            onPressed: addAddress,
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          );
+
     return Scaffold(
       appBar: AppBar(
-        title: places.length > 1
-            ? DropdownButtonHideUnderline(
-                child: DropdownButton<String>(
-                  value: place?.id,
-                  icon: const Icon(Icons.expand_more),
-                  style: Theme.of(context).textTheme.titleLarge,
-                  items: [
-                    for (final p in places)
-                      DropdownMenuItem(value: p.id, child: Text(p.name)),
-                  ],
-                  onChanged: (id) =>
-                      ref.read(selectedPlaceProvider.notifier).select(id),
-                ),
-              )
-            : Text(l10n.places),
+        title: Text(l10n.places),
         actions: [
-          if (place != null && !place.single)
-            IconButton(
-              icon: const Icon(Icons.edit_location_alt),
-              tooltip: l10n.edit,
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (_) => ItemDetailScreen(
-                    kind: CatalogKind.places,
-                    itemId: place.id,
-                  ),
-                ),
+          IconButton(
+            tooltip: l10n.history,
+            icon: const Icon(Icons.history),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    HistoryScreen(hutchIds: {for (final h in hutches) h.id}),
               ),
             ),
-          if (place != null && canEdit)
-            IconButton(
-              icon: const Icon(Icons.add_location_alt),
-              tooltip: l10n.addOtherAddress,
-              onPressed: addAddress,
-            ),
+          ),
         ],
       ),
       floatingActionButton: canEdit
@@ -161,37 +195,47 @@ class PlacesScreen extends ConsumerWidget {
               onPressed: place == null ? addFirst : addHutch,
             )
           : null,
-      body: hutches.isEmpty
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Text(l10n.noPlacesYet, textAlign: TextAlign.center),
-              ),
-            )
-          : ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-              children: [
-                TileGrid(
-                  children: [
-                    for (final h in hutches)
-                      ItemTile(
-                        item: h,
-                        icon: Icons.house_siding,
-                        count: counts[h.id] ?? 0,
-                        onTap: () => Navigator.push(
-                          context,
-                          MaterialPageRoute<void>(
-                            builder: (_) => ItemDetailScreen(
-                              kind: CatalogKind.hutches,
-                              itemId: h.id,
-                            ),
-                          ),
-                        ),
+      body: Column(
+        children: [
+          ?header,
+          Expanded(
+            child: hutches.isEmpty
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(32),
+                      child: Text(
+                        l10n.noPlacesYet,
+                        textAlign: TextAlign.center,
                       ),
-                  ],
-                ),
-              ],
-            ),
+                    ),
+                  )
+                : ListView(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+                    children: [
+                      TileGrid(
+                        children: [
+                          for (final h in hutches)
+                            ItemTile(
+                              item: h,
+                              icon: Icons.house_siding,
+                              count: counts[h.id] ?? 0,
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute<void>(
+                                  builder: (_) => ItemDetailScreen(
+                                    kind: CatalogKind.hutches,
+                                    itemId: h.id,
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+          ),
+        ],
+      ),
     );
   }
 }

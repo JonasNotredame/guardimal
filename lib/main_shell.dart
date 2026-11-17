@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'core/main_nav_bar.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/navigation.dart';
@@ -25,8 +26,11 @@ class MainShell extends ConsumerStatefulWidget {
 class _MainShellState extends ConsumerState<MainShell> {
   void _scheduleReminders() {
     if (!ref.read(canEditProvider)) return;
-    final plans = ref.read(breedingPlansProvider).value ?? const <String, BreedingPlan>{};
-    final kinds = ref.read(itemsProvider(CatalogKind.kinds)).value ?? const <CatalogItem>[];
+    final plans =
+        ref.read(breedingPlansProvider).value ?? const <String, BreedingPlan>{};
+    final kinds =
+        ref.read(itemsProvider(CatalogKind.kinds)).value ??
+        const <CatalogItem>[];
     final l10n = AppLocalizations.of(context);
     final byName = <String, BreedingPlan>{
       for (final k in kinds) k.name: ?plans[k.id],
@@ -37,7 +41,10 @@ class _MainShellState extends ConsumerState<MainShell> {
   @override
   Widget build(BuildContext context) {
     ref.listen(breedingPlansProvider, (_, _) => _scheduleReminders());
-    ref.listen(itemsProvider(CatalogKind.kinds), (_, _) => _scheduleReminders());
+    ref.listen(
+      itemsProvider(CatalogKind.kinds),
+      (_, _) => _scheduleReminders(),
+    );
     ref.listen(canEditProvider, (_, _) => _scheduleReminders());
     final l10n = AppLocalizations.of(context);
     final index = ref.watch(tabIndexProvider);
@@ -56,7 +63,17 @@ class _MainShellState extends ConsumerState<MainShell> {
     ];
 
     return Scaffold(
-      body: IndexedStack(index: index, children: pages),
+      body: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onHorizontalDragEnd: (details) {
+          final v = details.primaryVelocity ?? 0;
+          if (v.abs() < 300) return;
+          // Swipe right shows the tab on the left, swipe left the tab on the right.
+          final next = (index + (v > 0 ? -1 : 1)).clamp(0, pages.length - 1);
+          if (next != index) ref.read(tabIndexProvider.notifier).select(next);
+        },
+        child: IndexedStack(index: index, children: pages),
+      ),
       bottomNavigationBar: const MainNavBar(),
     );
   }

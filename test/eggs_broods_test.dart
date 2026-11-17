@@ -24,7 +24,12 @@ void main() {
 
   test('a brood counts inclusive days and reports its status', () {
     final start = DateTime(2026, 5, 1);
-    final brood = Brood(id: 'a', kindId: 'k', start: start, end: endFromDays(start, 21));
+    final brood = Brood(
+      id: 'a',
+      kindId: 'k',
+      start: start,
+      end: endFromDays(start, 21),
+    );
     expect(brood.end, DateTime(2026, 5, 21));
     expect(brood.days, 21);
     expect(daysBetween(start, brood.end), 21);

@@ -71,3 +71,20 @@ Vandaag toont twee tiles (eieren, broeden) en daaronder één sectie Taken met v
 
 ## Broedmachine-logboek en Activiteit
 Nieuwe collectie `incubatorLogs` (alleen toevoegen/verwijderen door eigenaars, lezen door alle leden): volgestoken, gedraaid, water, temp/vochtigheid, uitgekomen, met datum en wie. Staat bovenaan de Broeden-tab. Het scherm Activiteit (icoon op Vandaag) toont dieren-wijzigingen en broedmachine-logs samen. Enkel additief, bestaande data blijft ongewijzigd.
+
+## Eieren en broeden per adres, schoonmaken per locatie
+Eieren houden naast het dagtotaal (`count`) een optionele map `byPlace` (adres-id) bij; eieren zonder adres (oudere data) tellen mee voor het eerste adres. Broed krijgt een optioneel `placeId` (oudere broedsels: adres van hun locatie, anders het eerste adres). Vandaag, Eieren en Broeden delen één adresdropdown bovenaan (verborgen bij één adres). Een locatie heeft een optioneel `lastCleaned`. Een locatie-specifiek voerschema staat ook bij het dier, naast het algemene; voerschema en "waar zitten ze" staan in kaarten. Alles additief. Swipen links/rechts wisselt van tab.
+
+Dieren-tab, dierdetail (voerschema, waar zitten ze) en Vandaag volgen dezelfde adresdropdown; locaties tonen dan enkel hun naam. Verhuizen kan nog steeds naar elke locatie, ook op een ander adres (daar staat "adres › locatie"). De naam-logica zit op één plek: hutchDisplayName in hutch_picker.dart.
+
+## Drinken apart van eten in het voerschema
+Een voerschema heeft naast `food`/`amount`/`times` nu optioneel `drink` (tekst, bv. "vers water") en `drinkTimes` (eigen momenten). Elk drinkmoment heeft een eigen vinkje; de check-slot is `100 + index` zodat ze niet botsen met eten-slots (`0..n`). Enkel additief: oude plannen zonder deze velden werken ongewijzigd. Vandaag toont eten en drinken (💧) samen, gesorteerd op tijd.
+
+## Voerschema: bereik kiezen in de editor
+De voerschema-editor heeft een "Geldt voor"-keuze: "Alle locaties" (standaardplan van het dier) of één/meerdere locaties (een override per locatie, zelfde datamodel als voorheen). Een override die gelijk is aan het standaardplan wordt niet bewaard. Geen datamigratie nodig.
+
+## Geschiedenis als icoon in de kop, overal
+Elk overzichtsscherm heeft een history-icoon in de AppBar in plaats van een lijst of knop onderaan: Dieren en Locaties (tellingswijzigingen, gefilterd op het gekozen adres), Broeden (afgelopen broedperiodes), Eieren (totalen per dag/week/maand/jaar, met bewerken) en de Broedmachine (logboek). Dier- en locatiedetail deden dit al.
+
+## Geschiedenis toont alle acties
+De geschiedenis heet overal gewoon "Geschiedenis". Schoonmaken van een locatie wordt nu gelogd in de nieuwe collectie `cleanings` (additief, `lastCleaned` blijft bestaan) en verschijnt samen met aantalwijzigingen en afgevinkte voedermomenten in de geschiedenis van locaties en dier-/locatie-overzichten. Firestore-regels uitgebreid met `cleanings` (lezen: lid, schrijven: eigenaar).

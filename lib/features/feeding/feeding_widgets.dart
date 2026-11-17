@@ -6,13 +6,14 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../broods/broods_repository.dart';
 import '../eggs/eggs_repository.dart';
+import '../broods/broods_screen.dart';
+import '../eggs/eggs_screen.dart';
 import '../household/home_screen.dart';
-import '../incubator/incubator_widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../animals/animals_repository.dart';
-import '../animals/animals_widgets.dart';
 import '../catalog/catalog_repository.dart';
 import '../catalog/catalog_screens.dart';
+import '../catalog/hutch_picker.dart';
 import '../comments/comments_screen.dart';
 import 'feeding_detail_screen.dart';
 import 'feeding_repository.dart';
@@ -22,38 +23,242 @@ String planSummary(AppLocalizations l10n, FeedingPlan plan) {
     if (plan.food.isNotEmpty) plan.food,
     if (plan.amount.isNotEmpty) plan.amount,
     if (plan.times.isNotEmpty) plan.times.join(', '),
+    if (plan.drink.isNotEmpty) plan.drink,
+    if (plan.drinkAmount.isNotEmpty) plan.drinkAmount,
+    if (plan.drinkTimes.isNotEmpty)
+      '${l10n.drinkLabel} ${plan.drinkTimes.join(', ')}',
     if (plan.notes.isNotEmpty) plan.notes,
   ];
   return parts.isEmpty ? l10n.noFeedingPlan : parts.join(' · ');
 }
 
-Future<FeedingPlan?> showPlanEditor(
+/// Result of the plan editor; empty [hutchIds] means the plan applies to all locations.
+class PlanEdit {
+  const PlanEdit(this.plan, this.hutchIds) : delete = false;
+  const PlanEdit.delete()
+    : plan = const FeedingPlan(),
+      hutchIds = const {},
+      delete = true;
+
+  final FeedingPlan plan;
+  final Set<String> hutchIds;
+  final bool delete;
+}
+
+Future<PlanEdit?> showPlanEditor(
   BuildContext context, {
   required String title,
   FeedingPlan? initial,
+  List<CatalogItem> locations = const [],
+  Set<String> initialScope = const {},
 }) {
-  final l10n = AppLocalizations.of(context);
-  final food = TextEditingController(text: initial?.food ?? '');
-  final amount = TextEditingController(text: initial?.amount ?? '');
-  final notes = TextEditingController(text: initial?.notes ?? '');
-  final times = <String>[...?initial?.times];
+  return Navigator.push<PlanEdit>(
+    context,
+    MaterialPageRoute(
+      builder: (_) => _PlanEditorPage(
+        title: title,
+        initial: initial,
+        locations: locations,
+        initialScope: initialScope,
+      ),
+    ),
+  );
+}
 
-  return showDialog<FeedingPlan>(
-    context: context,
-    builder: (dialogContext) => StatefulBuilder(
-      builder: (context, setState) => AlertDialog(
-        scrollable: true,
-        title: Text(title),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+class _PlanEditorPage extends StatefulWidget {
+  const _PlanEditorPage({
+    required this.title,
+    required this.initial,
+    required this.locations,
+    required this.initialScope,
+  });
+
+  final String title;
+  final FeedingPlan? initial;
+  final List<CatalogItem> locations;
+  final Set<String> initialScope;
+
+  @override
+  State<_PlanEditorPage> createState() => _PlanEditorPageState();
+}
+
+class _PlanEditorPageState extends State<_PlanEditorPage> {
+  late final food = TextEditingController(text: widget.initial?.food ?? '');
+  late final amount = TextEditingController(text: widget.initial?.amount ?? '');
+  late final drink = TextEditingController(text: widget.initial?.drink ?? '');
+  late final drinkAmount = TextEditingController(
+    text: widget.initial?.drinkAmount ?? '',
+  );
+  late final notes = TextEditingController(text: widget.initial?.notes ?? '');
+  late final times = <String>[...?widget.initial?.times];
+  late final drinkTimes = <String>[...?widget.initial?.drinkTimes];
+  late final scope = <String>{...widget.initialScope};
+
+  @override
+  void dispose() {
+    food.dispose();
+    amount.dispose();
+    drink.dispose();
+    drinkAmount.dispose();
+    notes.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    Navigator.pop(
+      context,
+      PlanEdit(
+        FeedingPlan(
+          food: food.text,
+          amount: amount.text,
+          times: [...times]..sort(),
+          notes: notes.text,
+          drink: drink.text,
+          drinkAmount: drinkAmount.text,
+          drinkTimes: [...drinkTimes]..sort(),
+        ),
+        {...scope},
+      ),
+    );
+  }
+
+  Future<void> _delete() async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.deleteConfirmTitle(widget.title)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.delete),
+          ),
+        ],
+      ),
+    );
+    if (ok == true && mounted) Navigator.pop(context, const PlanEdit.delete());
+  }
+
+  Widget _times(List<String> list, TimeOfDay initialTime) {
+    final l10n = AppLocalizations.of(context);
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        for (final t in list)
+          InputChip(
+            label: Text(t),
+            onDeleted: () => setState(() => list.remove(t)),
+          ),
+        ActionChip(
+          avatar: const Icon(Icons.add),
+          label: Text(l10n.addTime),
+          onPressed: () async {
+            final picked = await showTimePicker(
+              context: context,
+              initialTime: initialTime,
+            );
+            if (picked == null) return;
+            final value =
+                '${picked.hour.toString().padLeft(2, '0')}:${picked.minute.toString().padLeft(2, '0')}';
+            if (!list.contains(value)) setState(() => list.add(value));
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _section(
+    IconData icon,
+    Color color,
+    String title,
+    List<Widget> children,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: color.withValues(alpha: 0.18),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(icon, color: color),
+                  ),
+                  const SizedBox(width: 10),
+                  Text(title, style: Theme.of(context).textTheme.titleMedium),
+                ],
+              ),
+              const SizedBox(height: 16),
+              ...children,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    const gap = SizedBox(height: 16);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(widget.title),
+        actions: [
+          if (widget.initial != null && !widget.initial!.isEmpty)
+            IconButton(
+              tooltip: l10n.delete,
+              icon: const Icon(Icons.delete_outline),
+              onPressed: _delete,
+            ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+        children: [
+          if (widget.locations.isNotEmpty)
+            _section(Icons.place_outlined, scheme.primary, l10n.appliesTo, [
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  ChoiceChip(
+                    label: Text(l10n.allLocations),
+                    selected: scope.isEmpty,
+                    onSelected: (_) => setState(scope.clear),
+                  ),
+                  for (final h in widget.locations)
+                    FilterChip(
+                      label: Text(h.name),
+                      selected: scope.contains(h.id),
+                      onSelected: (on) => setState(
+                        () => on ? scope.add(h.id) : scope.remove(h.id),
+                      ),
+                    ),
+                ],
+              ),
+            ]),
+          _section(Icons.restaurant, berry, l10n.eatLabel, [
             TextField(
               controller: food,
               textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(labelText: l10n.feedFood),
             ),
-            const SizedBox(height: 16),
+            gap,
             TextField(
               controller: amount,
               decoration: InputDecoration(
@@ -61,68 +266,52 @@ Future<FeedingPlan?> showPlanEditor(
                 hintText: l10n.feedAmountHint,
               ),
             ),
-            const SizedBox(height: 16),
-            InputDecorator(
-              decoration: InputDecoration(labelText: l10n.feedTimes),
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                children: [
-                  for (final t in times)
-                    InputChip(
-                      label: Text(t),
-                      onDeleted: () => setState(() => times.remove(t)),
-                    ),
-                  ActionChip(
-                    avatar: const Icon(Icons.add),
-                    label: Text(l10n.addTime),
-                    onPressed: () async {
-                      final picked = await showTimePicker(
-                        context: context,
-                        initialTime: const TimeOfDay(hour: 8, minute: 0),
-                      );
-                      if (picked == null) return;
-                      final value =
-                          '${picked.hour.toString().padLeft(2, '0')}:${picked.minute.toString().padLeft(2, '0')}';
-                      if (!times.contains(value)) {
-                        setState(() => times.add(value));
-                      }
-                    },
-                  ),
-                ],
+            gap,
+            Text(l10n.feedTimes, style: Theme.of(context).textTheme.labelLarge),
+            const SizedBox(height: 8),
+            _times(times, const TimeOfDay(hour: 8, minute: 0)),
+          ]),
+          _section(Icons.water_drop, scheme.primary, l10n.drinkLabel, [
+            TextField(
+              controller: drink,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(
+                labelText: l10n.drinkWhat,
+                hintText: l10n.drinkHint,
               ),
             ),
-            const SizedBox(height: 16),
+            gap,
+            TextField(
+              controller: drinkAmount,
+              decoration: InputDecoration(
+                labelText: l10n.feedAmount,
+                hintText: l10n.drinkAmountHint,
+              ),
+            ),
+            gap,
+            Text(l10n.feedTimes, style: Theme.of(context).textTheme.labelLarge),
+            const SizedBox(height: 8),
+            _times(drinkTimes, const TimeOfDay(hour: 18, minute: 0)),
+          ]),
+          _section(Icons.notes, sunnyDark, l10n.feedNotesTitle, [
             TextField(
               controller: notes,
-              minLines: 1,
-              maxLines: 3,
+              minLines: 2,
+              maxLines: 4,
               textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(labelText: l10n.feedNotes),
+              decoration: InputDecoration(hintText: l10n.feedNotes),
             ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(
-              dialogContext,
-              FeedingPlan(
-                food: food.text,
-                amount: amount.text,
-                times: [...times]..sort(),
-                notes: notes.text,
-              ),
-            ),
-            child: Text(l10n.save),
-          ),
+          ]),
         ],
       ),
-    ),
-  );
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+          child: FilledButton(onPressed: _save, child: Text(l10n.save)),
+        ),
+      ),
+    );
+  }
 }
 
 /// Default feeding plan on a kind's detail screen.
@@ -135,45 +324,108 @@ class KindFeedingSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final canEdit = ref.watch(canEditProvider);
-    final plan = ref.watch(feedingPlansProvider).value?[kind.id];
+    final allPlans =
+        ref.watch(feedingPlansProvider).value ?? const <String, FeedingPlan>{};
+    final plan = allPlans[kind.id];
+    final hutches =
+        ref.watch(itemsProvider(CatalogKind.hutches)).value ??
+        const <CatalogItem>[];
+    final places =
+        ref.watch(itemsProvider(CatalogKind.places)).value ??
+        const <CatalogItem>[];
+    final place = currentPlace(places, ref.watch(selectedPlaceProvider));
+    final linked = (ref.watch(hutchKindsProvider).value ?? const <HutchKind>[])
+        .where((l) => l.kindId == kind.id && l.count > 0)
+        .map((l) => l.hutchId)
+        .toSet();
+    final here = [
+      for (final h in hutches)
+        if (linked.contains(h.id) && (place == null || h.parentId == place.id))
+          h,
+    ];
+    FeedingPlan? override(CatalogItem h) {
+      final p = allPlans[AnimalsRepository.linkId(h.id, kind.id)];
+      return p == null || p.isEmpty ? null : p;
+    }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.feedingPlan,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+    final scheme = Theme.of(context).colorScheme;
+    Widget tile(String title, FeedingPlan p, VoidCallback onEdit) => Container(
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.fromLTRB(14, 8, 4, 8),
+      decoration: BoxDecoration(
+        color: scheme.primary.withValues(alpha: 0.07),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: scheme.primary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(planSummary(l10n, p)),
+              ],
             ),
-            if (canEdit)
-              TextButton.icon(
-                icon: const Icon(Icons.edit_outlined),
-                label: Text(l10n.edit),
-                onPressed: () async {
-                  final result = await showPlanEditor(
-                    context,
-                    title: l10n.feedingPlan,
-                    initial: plan,
-                  );
-                  if (result == null) return;
-                  ref
-                      .read(feedingRepositoryProvider)
-                      ?.savePlan(kind.id, result);
-                },
-              ),
-          ],
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Text(
-            plan == null || plan.isEmpty
-                ? l10n.noFeedingPlan
-                : planSummary(l10n, plan),
           ),
-        ),
+          if (canEdit)
+            IconButton(
+              tooltip: l10n.edit,
+              icon: const Icon(Icons.edit_outlined, size: 20),
+              onPressed: onEdit,
+            ),
+        ],
+      ),
+    );
+
+    final overrides = [
+      for (final h in here)
+        if (override(h) != null) h,
+    ];
+    final hasDefault = plan != null && !plan.isEmpty;
+
+    return SectionCard(
+      icon: Icons.restaurant,
+      title: l10n.feedingPlan,
+      trailing: canEdit
+          ? IconButton(
+              tooltip: l10n.feedingPlan,
+              icon: const Icon(Icons.add),
+              onPressed: () => editFeedingPlan(
+                context,
+                ref,
+                kind: kind,
+                blank: overrides.isNotEmpty || hasDefault,
+              ),
+            )
+          : null,
+      children: [
+        if (!hasDefault && overrides.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              l10n.noFeedingPlan,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ),
+        if (hasDefault)
+          tile(
+            l10n.allLocations,
+            plan,
+            () => editFeedingPlan(context, ref, kind: kind),
+          ),
+        for (final h in overrides)
+          tile(
+            h.name,
+            override(h)!,
+            () => editHutchPlan(context, ref, hutch: h, kind: kind),
+          ),
       ],
     );
   }
@@ -185,22 +437,72 @@ Future<void> editHutchPlan(
   WidgetRef ref, {
   required CatalogItem hutch,
   required CatalogItem kind,
+}) => editFeedingPlan(context, ref, kind: kind, from: hutch);
+
+/// Edits the plan of [kind]. Starts from the plan of [from] (or the default) and lets the
+/// user choose which locations it applies to; no locations means the default for all.
+Future<void> editFeedingPlan(
+  BuildContext context,
+  WidgetRef ref, {
+  required CatalogItem kind,
+  CatalogItem? from,
+  bool blank = false,
 }) async {
   final l10n = AppLocalizations.of(context);
-  final linkId = AnimalsRepository.linkId(hutch.id, kind.id);
   final plans =
       ref.read(feedingPlansProvider).value ?? const <String, FeedingPlan>{};
+  final linked = (ref.read(hutchKindsProvider).value ?? const <HutchKind>[])
+      .where((l) => l.kindId == kind.id && l.count > 0)
+      .map((l) => l.hutchId)
+      .toSet();
+  final locations = [
+    for (final h
+        in ref.read(itemsProvider(CatalogKind.hutches)).value ??
+            const <CatalogItem>[])
+      if (linked.contains(h.id) || h.id == from?.id) h,
+  ];
+  final fromPlan = from == null
+      ? null
+      : plans[AnimalsRepository.linkId(from.id, kind.id)];
   final result = await showPlanEditor(
     context,
-    title: '${l10n.feedingPlan} · ${hutch.name}',
-    initial: plans[linkId] ?? plans[kind.id],
+    title: l10n.feedingPlan,
+    initial: blank ? null : fromPlan ?? plans[kind.id],
+    locations: locations,
+    initialScope: from == null ? const {} : {from.id},
   );
   if (result == null) return;
   final repo = ref.read(feedingRepositoryProvider);
-  if (result.isEmpty) {
-    repo?.deletePlan(linkId);
-  } else {
-    repo?.savePlan(linkId, result);
+  if (result.delete) {
+    repo?.deletePlan(
+      from == null ? kind.id : AnimalsRepository.linkId(from.id, kind.id),
+    );
+    return;
+  }
+  final plan = result.plan;
+  void applyOverride(CatalogItem h) {
+    final id = AnimalsRepository.linkId(h.id, kind.id);
+    if (plan.isEmpty || plan.sameAs(plans[kind.id])) {
+      repo?.deletePlan(id);
+    } else {
+      repo?.savePlan(id, plan);
+    }
+  }
+
+  if (result.hutchIds.isEmpty) {
+    repo?.savePlan(kind.id, plan);
+    // The location this edit started from now follows the default again.
+    if (from != null) {
+      repo?.deletePlan(AnimalsRepository.linkId(from.id, kind.id));
+    }
+    return;
+  }
+  for (final h in locations) {
+    if (result.hutchIds.contains(h.id)) {
+      applyOverride(h);
+    } else if (h.id == from?.id) {
+      repo?.deletePlan(AnimalsRepository.linkId(h.id, kind.id));
+    }
   }
 }
 
@@ -225,6 +527,9 @@ class TodayScreen extends ConsumerWidget {
     final kinds =
         ref.watch(itemsProvider(CatalogKind.kinds)).value ??
         const <CatalogItem>[];
+    final picked = ref.watch(selectedPlaceProvider);
+    final place =
+        places.where((p) => p.id == picked).firstOrNull ?? places.firstOrNull;
     final plans =
         ref.watch(feedingPlansProvider).value ?? const <String, FeedingPlan>{};
     final checks =
@@ -234,39 +539,37 @@ class TodayScreen extends ConsumerWidget {
     var total = 0;
     var done = 0;
     final groups = <(CatalogItem, List<Widget>)>[];
-    for (final hutch in hutches) {
+    for (final hutch in hutches.where(
+      (h) => place == null || h.parentId == place.id,
+    )) {
       final rows = <Widget>[];
       for (final link in links.where((l) => l.hutchId == hutch.id)) {
         final kind = kinds.where((k) => k.id == link.kindId).firstOrNull;
         final plan = effectivePlan(plans, hutch.id, link.kindId);
         if (kind == null || plan == null) continue;
-        for (var slot = 0; slot < plan.times.length; slot++) {
+        final moments = <(int, String, bool)>[
+          for (var i = 0; i < plan.times.length; i++) (i, plan.times[i], false),
+          for (var i = 0; i < plan.drinkTimes.length; i++)
+            (drinkSlotOffset + i, plan.drinkTimes[i], true),
+        ]..sort((a, b) => a.$2.compareTo(b.$2));
+        for (final (slot, time, isDrink) in moments) {
           final check = checks[checkId(day, link.id, slot)];
-          final s = slot;
           total++;
           if (check != null) done++;
           rows.add(
             _FeedCard(
-              time: plan.times[slot],
+              time: time,
               kind: kind,
               count: link.count,
               plan: plan,
+              isDrink: isDrink,
               check: check,
               onToggle: () => toggleFeedingCheck(
                 ref,
                 day: day,
                 linkId: link.id,
-                slot: s,
+                slot: slot,
                 checked: check == null,
-              ),
-              onOpen: () => Navigator.push(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (_) => FeedingDetailScreen(
-                    hutchId: hutch.id,
-                    kindId: link.kindId,
-                  ),
-                ),
               ),
             ),
           );
@@ -283,10 +586,25 @@ class TodayScreen extends ConsumerWidget {
         : l10n.greetingEvening;
 
     final broods = (ref.watch(broodsProvider).value ?? const <Brood>[])
-        .where((b) => b.statusOn(DateTime.now()) == BroodStatus.active)
+        .where(
+          (b) =>
+              b.statusOn(DateTime.now()) == BroodStatus.active &&
+              (place == null || broodPlaceId(b, hutches, places) == place.id),
+        )
         .toList();
-    final eggsToday =
-        ref.watch(eggLogsProvider).value?[dayKey(DateTime.now())] ?? 0;
+    final allEggs = ref.watch(eggLogsProvider).value ?? const <String, int>{};
+    final eggsByPlace =
+        ref.watch(eggsByPlaceProvider).value ??
+        const <String, Map<String, int>>{};
+    final eggsToday = place == null
+        ? 0
+        : eggsForPlace(
+                allEggs,
+                eggsByPlace,
+                place.id,
+                place.id == places.first.id,
+              )[dayKey(DateTime.now())] ??
+              0;
     final tabs = ref.read(tabIndexProvider.notifier);
     final kindsForBroods =
         ref.watch(itemsProvider(CatalogKind.kinds)).value ??
@@ -303,14 +621,6 @@ class TodayScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(greeting),
         actions: [
-          IconButton(
-            tooltip: l10n.activity,
-            icon: const Icon(Icons.history),
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute<void>(builder: (_) => const ActivityScreen()),
-            ),
-          ),
           IconButton(
             tooltip: l10n.comments,
             icon: const Icon(Icons.chat_bubble_outline),
@@ -333,6 +643,7 @@ class TodayScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
+          const PlaceFilter(),
           TileGrid(
             children: [
               StatTile(
@@ -414,7 +725,7 @@ class TodayScreen extends ConsumerWidget {
                           const SizedBox(width: 6),
                           Expanded(
                             child: Text(
-                              hutchLabel(hutch, places),
+                              hutch.name,
                               style: theme.textTheme.titleLarge,
                             ),
                           ),
@@ -443,18 +754,18 @@ class _FeedCard extends StatelessWidget {
     required this.kind,
     required this.count,
     required this.plan,
+    required this.isDrink,
     required this.check,
     required this.onToggle,
-    required this.onOpen,
   });
 
   final String time;
   final CatalogItem kind;
   final int count;
   final FeedingPlan plan;
+  final bool isDrink;
   final FeedingCheck? check;
   final VoidCallback onToggle;
-  final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -462,8 +773,11 @@ class _FeedCard extends StatelessWidget {
     final theme = Theme.of(context);
     final done = check != null;
     final details = [
-      if (plan.food.isNotEmpty) plan.food,
-      if (plan.amount.isNotEmpty) plan.amount,
+      isDrink ? l10n.drinkLabel : l10n.eatLabel,
+      if (isDrink && plan.drink.isNotEmpty) plan.drink,
+      if (isDrink && plan.drinkAmount.isNotEmpty) plan.drinkAmount,
+      if (!isDrink && plan.food.isNotEmpty) plan.food,
+      if (!isDrink && plan.amount.isNotEmpty) plan.amount,
     ].join(' · ');
 
     return Card(
@@ -472,7 +786,7 @@ class _FeedCard extends StatelessWidget {
           : theme.colorScheme.surfaceContainerLowest,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: onOpen,
+        onTap: onToggle,
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(

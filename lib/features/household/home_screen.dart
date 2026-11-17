@@ -1,4 +1,5 @@
 import '../../core/main_nav_bar.dart';
+
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -37,7 +38,10 @@ class HomeScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(user?.displayName ?? user?.email ?? '', style: theme.textTheme.titleMedium),
+                Text(
+                  user?.displayName ?? user?.email ?? '',
+                  style: theme.textTheme.titleMedium,
+                ),
                 const SizedBox(height: 2),
                 Text(isOwner ? l10n.roleOwner : l10n.roleSitter),
                 const SizedBox(height: 12),
@@ -59,17 +63,20 @@ class HomeScreen extends ConsumerWidget {
                 showSelectedIcon: false,
                 segments: [
                   ButtonSegment(
-                      value: ThemeMode.system,
-                      icon: const Icon(Icons.brightness_auto),
-                      label: Text(l10n.themeSystem)),
+                    value: ThemeMode.system,
+                    icon: const Icon(Icons.brightness_auto),
+                    label: Text(l10n.themeSystem),
+                  ),
                   ButtonSegment(
-                      value: ThemeMode.light,
-                      icon: const Icon(Icons.light_mode),
-                      label: Text(l10n.themeLight)),
+                    value: ThemeMode.light,
+                    icon: const Icon(Icons.light_mode),
+                    label: Text(l10n.themeLight),
+                  ),
                   ButtonSegment(
-                      value: ThemeMode.dark,
-                      icon: const Icon(Icons.dark_mode),
-                      label: Text(l10n.themeDark)),
+                    value: ThemeMode.dark,
+                    icon: const Icon(Icons.dark_mode),
+                    label: Text(l10n.themeDark),
+                  ),
                 ],
                 selected: {settings.themeMode},
                 onSelectionChanged: (s) => notifier.setThemeMode(s.first),
@@ -104,7 +111,11 @@ class HomeScreen extends ConsumerWidget {
 }
 
 class _Section extends StatelessWidget {
-  const _Section({required this.title, required this.icon, required this.child});
+  const _Section({
+    required this.title,
+    required this.icon,
+    required this.child,
+  });
 
   final String title;
   final IconData icon;
@@ -151,11 +162,11 @@ class _CodeTile extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Row(
       children: [
-        SelectableText(code,
-            style: Theme.of(context)
-                .textTheme
-                .headlineMedium
-                ?.copyWith(letterSpacing: 4, fontFeatures: const [])),
+        SelectableText(
+          code,
+          style: Theme.of(context).textTheme.headlineMedium
+              ?.copyWith(letterSpacing: 4, fontFeatures: const []),
+        ),
         IconButton(
           tooltip: l10n.copy,
           icon: const Icon(Icons.copy),
@@ -183,7 +194,10 @@ class _OwnerInviteCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.ownerInviteCode, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              l10n.ownerInviteCode,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 4),
             Text(l10n.ownerInviteHint),
             const SizedBox(height: 8),
@@ -204,7 +218,9 @@ class _SitterInviteCard extends ConsumerStatefulWidget {
 
 class _SitterInviteCardState extends ConsumerState<_SitterInviteCard> {
   DateTime _from = DateUtils.dateOnly(DateTime.now());
-  DateTime _until = DateUtils.dateOnly(DateTime.now().add(const Duration(days: 7)));
+  DateTime _until = DateUtils.dateOnly(
+    DateTime.now().add(const Duration(days: 7)),
+  );
   String? _code;
   bool _busy = false;
 
@@ -234,8 +250,12 @@ class _SitterInviteCardState extends ConsumerState<_SitterInviteCard> {
     setState(() => _busy = true);
     final code = generateInviteCode(Random.secure().nextInt);
     // The sitter may use the app until the end of the chosen day.
-    final until = _until.add(const Duration(days: 1)).subtract(const Duration(seconds: 1));
-    await ref.read(householdRepositoryProvider).createSitterInvite(
+    final until = _until
+        .add(const Duration(days: 1))
+        .subtract(const Duration(seconds: 1));
+    await ref
+        .read(householdRepositoryProvider)
+        .createSitterInvite(
           householdId: householdId,
           createdBy: user.uid,
           code: code,
@@ -260,7 +280,10 @@ class _SitterInviteCardState extends ConsumerState<_SitterInviteCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.createSitterInvite, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              l10n.createSitterInvite,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 4),
             Text(l10n.sitterInviteHint),
             const SizedBox(height: 8),
@@ -309,7 +332,8 @@ class _HouseholdsSection extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final id in ids) _HouseholdRow(id: id, active: id == activeId, allIds: ids),
+          for (final id in ids)
+            _HouseholdRow(id: id, active: id == activeId, allIds: ids),
           const SizedBox(height: 8),
           OutlinedButton.icon(
             icon: const Icon(Icons.group_add_outlined),
@@ -332,7 +356,7 @@ class _HouseholdsSection extends ConsumerWidget {
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
-        scrollable: true,
+          scrollable: true,
           title: Text(l10n.joinAnotherHousehold),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -341,12 +365,18 @@ class _HouseholdsSection extends ConsumerWidget {
                 controller: code,
                 autofocus: true,
                 textCapitalization: TextCapitalization.characters,
-                decoration: InputDecoration(labelText: l10n.inviteCode, errorText: error),
+                decoration: InputDecoration(
+                  labelText: l10n.inviteCode,
+                  errorText: error,
+                ),
               ),
             ],
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l10n.cancel)),
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text(l10n.cancel),
+            ),
             FilledButton(
               onPressed: busy
                   ? null
@@ -385,7 +415,11 @@ class _HouseholdsSection extends ConsumerWidget {
 }
 
 class _HouseholdRow extends ConsumerWidget {
-  const _HouseholdRow({required this.id, required this.active, required this.allIds});
+  const _HouseholdRow({
+    required this.id,
+    required this.active,
+    required this.allIds,
+  });
 
   final String id;
   final bool active;
@@ -403,8 +437,8 @@ class _HouseholdRow extends ConsumerWidget {
     final role = membership == null
         ? null
         : membership.isOwner
-            ? l10n.roleOwner
-            : l10n.roleSitter;
+        ? l10n.roleOwner
+        : l10n.roleSitter;
     final repo = ref.read(householdRepositoryProvider);
     final isAdmin = household != null && household.adminUid == user?.uid;
 
@@ -425,16 +459,18 @@ class _HouseholdRow extends ConsumerWidget {
                 final ok = await showDialog<bool>(
                   context: context,
                   builder: (dialogContext) => AlertDialog(
-        scrollable: true,
+                    scrollable: true,
                     title: Text(l10n.leaveHouseholdTitle),
                     content: Text(l10n.leaveHouseholdBody),
                     actions: [
                       TextButton(
-                          onPressed: () => Navigator.pop(dialogContext, false),
-                          child: Text(l10n.cancel)),
+                        onPressed: () => Navigator.pop(dialogContext, false),
+                        child: Text(l10n.cancel),
+                      ),
                       FilledButton(
-                          onPressed: () => Navigator.pop(dialogContext, true),
-                          child: Text(l10n.leaveHousehold)),
+                        onPressed: () => Navigator.pop(dialogContext, true),
+                        child: Text(l10n.leaveHousehold),
+                      ),
                     ],
                   ),
                 );

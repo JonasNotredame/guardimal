@@ -18,6 +18,7 @@ class Brood {
     required this.start,
     required this.end,
     this.hutchId,
+    this.placeId,
     this.eggs,
     this.note = '',
   });
@@ -25,6 +26,7 @@ class Brood {
   final String id;
   final String kindId;
   final String? hutchId;
+  final String? placeId;
   final DateTime start;
   final DateTime end;
   final int? eggs;
@@ -40,18 +42,21 @@ class Brood {
   }
 
   /// 1-based brooding day, or null outside the period.
-  int? dayNumberOn(DateTime today) =>
-      statusOn(today) == BroodStatus.active ? dateOnly(today).difference(start).inDays + 1 : null;
+  int? dayNumberOn(DateTime today) => statusOn(today) == BroodStatus.active
+      ? dateOnly(today).difference(start).inDays + 1
+      : null;
 
   int daysLeftOn(DateTime today) => end.difference(dateOnly(today)).inDays;
 
-  int daysUntilStartOn(DateTime today) => start.difference(dateOnly(today)).inDays;
+  int daysUntilStartOn(DateTime today) =>
+      start.difference(dateOnly(today)).inDays;
 }
 
 DateTime endFromDays(DateTime start, int days) =>
     DateTime(start.year, start.month, start.day + (days < 1 ? 0 : days - 1));
 
-int daysBetween(DateTime start, DateTime end) => end.difference(dateOnly(start)).inDays + 1;
+int daysBetween(DateTime start, DateTime end) =>
+    end.difference(dateOnly(start)).inDays + 1;
 
 class BroodsRepository {
   BroodsRepository(this._db, this._householdId);
@@ -62,30 +67,37 @@ class BroodsRepository {
   CollectionReference<Map<String, dynamic>> get _col =>
       _db.collection('households').doc(_householdId).collection('broods');
 
-  Stream<List<Brood>> watch() => _col.snapshots().map((snap) => snap.docs.map((d) {
-        final data = d.data();
-        return Brood(
-          id: d.id,
-          kindId: data['kindId'] as String,
-          hutchId: data['hutchId'] as String?,
-          start: parseEggDay(data['start'] as String),
-          end: parseEggDay(data['end'] as String),
-          eggs: (data['eggs'] as num?)?.toInt(),
-          note: data['note'] as String? ?? '',
-        );
-      }).toList()
-        ..sort((a, b) => a.start.compareTo(b.start)));
+  Stream<List<Brood>> watch() => _col.snapshots().map(
+    (snap) => snap.docs.map((d) {
+      final data = d.data();
+      return Brood(
+        id: d.id,
+        kindId: data['kindId'] as String,
+        hutchId: data['hutchId'] as String?,
+        placeId: data['placeId'] as String?,
+        start: parseEggDay(data['start'] as String),
+        end: parseEggDay(data['end'] as String),
+        eggs: (data['eggs'] as num?)?.toInt(),
+        note: data['note'] as String? ?? '',
+      );
+    }).toList()..sort((a, b) => a.start.compareTo(b.start)),
+  );
 
   void save(Brood brood) {
     final doc = brood.id.isEmpty ? _col.doc() : _col.doc(brood.id);
-    unawaited(doc.set({
-      'kindId': brood.kindId,
-      'hutchId': brood.hutchId,
-      'start': eggDayKey(brood.start),
-      'end': eggDayKey(brood.end),
-      'eggs': brood.eggs,
-      'note': brood.note.trim(),
-    }).catchError(_log));
+    unawaited(
+      doc
+          .set({
+            'kindId': brood.kindId,
+            'hutchId': brood.hutchId,
+            'placeId': brood.placeId,
+            'start': eggDayKey(brood.start),
+            'end': eggDayKey(brood.end),
+            'eggs': brood.eggs,
+            'note': brood.note.trim(),
+          })
+          .catchError(_log),
+    );
   }
 
   void delete(String id) => unawaited(_col.doc(id).delete().catchError(_log));

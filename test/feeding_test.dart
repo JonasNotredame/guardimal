@@ -19,4 +19,16 @@ void main() {
     expect(dayKey(DateTime(2026, 3, 5)), '2026-03-05');
     expect(checkId('2026-03-05', 'h_k', 1), '2026-03-05_h_k_1');
   });
+
+  test('plan with only drink moments is not empty', () {
+    expect(const FeedingPlan().isEmpty, isTrue);
+    expect(const FeedingPlan(drinkTimes: ['19:00']).isEmpty, isFalse);
+  });
+
+  test('sameAs ignores time order and surrounding spaces', () {
+    const a = FeedingPlan(food: 'Korrels ', times: ['18:00', '08:00']);
+    const b = FeedingPlan(food: 'Korrels', times: ['08:00', '18:00']);
+    expect(a.sameAs(b), isTrue);
+    expect(a.sameAs(override), isFalse);
+  });
 }

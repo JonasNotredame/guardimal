@@ -22,10 +22,19 @@ class MainNavBar extends ConsumerWidget {
       },
       destinations: [
         NavigationDestination(icon: const Icon(Icons.today), label: l10n.today),
-        NavigationDestination(icon: const Icon(Icons.landscape), label: l10n.places),
-        NavigationDestination(icon: const Icon(Icons.pets), label: l10n.animalKinds),
+        NavigationDestination(
+          icon: const Icon(Icons.landscape),
+          label: l10n.places,
+        ),
+        NavigationDestination(
+          icon: const Icon(Icons.pets),
+          label: l10n.animalKinds,
+        ),
         NavigationDestination(icon: const Icon(Icons.egg), label: l10n.eggs),
-        NavigationDestination(icon: const Icon(Icons.egg_alt), label: l10n.brooding),
+        NavigationDestination(
+          icon: const Icon(Icons.egg_alt),
+          label: l10n.brooding,
+        ),
       ],
     );
   }

@@ -13,8 +13,10 @@ class AppSettings {
 
   Locale get locale => Locale(language);
 
-  AppSettings copyWith({ThemeMode? themeMode, String? language}) =>
-      AppSettings(themeMode: themeMode ?? this.themeMode, language: language ?? this.language);
+  AppSettings copyWith({ThemeMode? themeMode, String? language}) => AppSettings(
+    themeMode: themeMode ?? this.themeMode,
+    language: language ?? this.language,
+  );
 }
 
 /// Preferences are stored on the device only; they are personal, not per household.
@@ -23,7 +25,9 @@ class SettingsNotifier extends Notifier<AppSettings> {
   AppSettings build() {
     final prefs = ref.watch(sharedPreferencesProvider);
     return AppSettings(
-      themeMode: ThemeMode.values.asNameMap()[prefs.getString(_themeKey)] ?? ThemeMode.system,
+      themeMode:
+          ThemeMode.values.asNameMap()[prefs.getString(_themeKey)] ??
+          ThemeMode.system,
       language: prefs.getString(_languageKey) ?? 'nl',
     );
   }
@@ -43,4 +47,6 @@ final sharedPreferencesProvider = Provider<SharedPreferences>(
   (ref) => throw UnimplementedError('Override in main()'),
 );
 
-final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(SettingsNotifier.new);
+final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(
+  SettingsNotifier.new,
+);

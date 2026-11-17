@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/main_nav_bar.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme.dart';
@@ -8,8 +9,9 @@ import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../animals/animals_repository.dart';
 import '../animals/animals_widgets.dart';
-import '../feeding/feeding_widgets.dart';
+import '../feeding/feeding_detail_screen.dart';
 import 'catalog_repository.dart';
+import 'hutch_picker.dart';
 import 'photo_strip.dart';
 
 class ItemFormResult {
@@ -30,7 +32,7 @@ Future<ItemFormResult?> showItemForm(
   return showDialog<ItemFormResult>(
     context: context,
     builder: (dialogContext) => AlertDialog(
-        scrollable: true,
+      scrollable: true,
       title: Text(title),
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -93,15 +95,41 @@ class ItemListScreen extends ConsumerWidget {
     final items = ref.watch(itemsProvider(kind)).value ?? const <CatalogItem>[];
     final canEdit = ref.watch(canEditProvider);
     final links = ref.watch(hutchKindsProvider).value ?? const <HutchKind>[];
+    final hutches =
+        ref.watch(itemsProvider(CatalogKind.hutches)).value ??
+        const <CatalogItem>[];
+    final places =
+        ref.watch(itemsProvider(CatalogKind.places)).value ??
+        const <CatalogItem>[];
+    final place = currentPlace(places, ref.watch(selectedPlaceProvider));
+    final inPlace = {
+      for (final h in hutches)
+        if (place == null || h.parentId == place.id) h.id,
+    };
     int countFor(CatalogItem item) => links
-        .where((l) => l.kindId == item.id)
+        .where((l) => l.kindId == item.id && inPlace.contains(l.hutchId))
         .fold(0, (sum, l) => sum + l.count);
 
     final counts = {for (final item in items) item.id: countFor(item)};
     final total = counts.values.fold(0, (sum, c) => sum + c);
 
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(
+        title: Text(title),
+        actions: [
+          if (kind == CatalogKind.kinds)
+            IconButton(
+              tooltip: l10n.history,
+              icon: const Icon(Icons.history),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => HistoryScreen(hutchIds: inPlace),
+                ),
+              ),
+            ),
+        ],
+      ),
       floatingActionButton: canEdit
           ? FloatingActionButton.extended(
               icon: const Icon(Icons.add),
@@ -129,6 +157,7 @@ class ItemListScreen extends ConsumerWidget {
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
               children: [
+                if (kind == CatalogKind.kinds) const PlaceFilter(),
                 StatTile(
                   icon: Icons.pets,
                   label: l10n.totalAnimals,
@@ -279,6 +308,8 @@ class ItemDetailScreen extends ConsumerWidget {
   final CatalogKind kind;
   final String itemId;
 
+  /// For animal kinds: the location shown first.
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -304,6 +335,20 @@ class ItemDetailScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(item.name),
         actions: [
+          if (kind == CatalogKind.kinds || kind == CatalogKind.hutches)
+            IconButton(
+              tooltip: l10n.history,
+              icon: const Icon(Icons.history),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => HistoryScreen(
+                    kindId: kind == CatalogKind.kinds ? item.id : null,
+                    hutchId: kind == CatalogKind.hutches ? item.id : null,
+                  ),
+                ),
+              ),
+            ),
           if (canEdit) ...[
             IconButton(
               tooltip: l10n.edit,
@@ -330,7 +375,7 @@ class ItemDetailScreen extends ConsumerWidget {
                 final confirmed = await showDialog<bool>(
                   context: context,
                   builder: (dialogContext) => AlertDialog(
-        scrollable: true,
+                    scrollable: true,
                     title: Text(l10n.deleteConfirmTitle(item.name)),
                     content: Text(
                       isPlace ? l10n.deletePlaceWarning : l10n.deleteWarning,
@@ -420,14 +465,16 @@ class ItemDetailScreen extends ConsumerWidget {
               ),
           ],
           if (kind == CatalogKind.hutches) ...[
-            const SizedBox(height: 24),
+            const SizedBox(height: 16),
+            if (canEdit) ...[
+              HutchActionBar(hutch: item),
+              const SizedBox(height: 16),
+            ],
             HutchAnimalsSection(hutch: item),
           ],
           if (kind == CatalogKind.kinds) ...[
-            const SizedBox(height: 24),
-            KindFeedingSection(kind: item),
             const SizedBox(height: 16),
-            KindWhereSection(kind: item),
+            KindOverview(kind: item),
           ],
         ],
       ),

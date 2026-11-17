@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/main_nav_bar.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../catalog/catalog_repository.dart';
 import '../catalog/catalog_screens.dart';
+import '../catalog/hutch_picker.dart';
 import '../eggs/egg_stats.dart';
 import '../incubator/incubator_widgets.dart';
 import 'broods_repository.dart';
@@ -25,7 +27,9 @@ class BroodTile extends ConsumerWidget {
     final fmt = DateFormat.MMMd(locale);
     final today = DateTime.now();
     final status = brood.statusOn(today);
-    final kinds = ref.watch(itemsProvider(CatalogKind.kinds)).value ?? const <CatalogItem>[];
+    final kinds =
+        ref.watch(itemsProvider(CatalogKind.kinds)).value ??
+        const <CatalogItem>[];
     final kind = kinds.where((k) => k.id == brood.kindId).firstOrNull;
     final canEdit = ref.watch(canEditProvider);
 
@@ -41,9 +45,13 @@ class BroodTile extends ConsumerWidget {
 
     return Card(
       clipBehavior: Clip.antiAlias,
-      color: status == BroodStatus.finished ? theme.colorScheme.surfaceContainerLow : null,
+      color: status == BroodStatus.finished
+          ? theme.colorScheme.surfaceContainerLow
+          : null,
       child: InkWell(
-        onTap: canEdit ? () => showBroodEditor(context, ref, initial: brood) : null,
+        onTap: canEdit
+            ? () => showBroodEditor(context, ref, initial: brood)
+            : null,
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(
@@ -51,19 +59,28 @@ class BroodTile extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  ItemThumb(ownerId: brood.kindId, icon: Icons.egg_outlined, size: compact ? 48 : 56),
+                  ItemThumb(
+                    ownerId: brood.kindId,
+                    icon: Icons.egg_outlined,
+                    size: compact ? 48 : 56,
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(kind?.name ?? '', style: theme.textTheme.titleMedium),
-                        Text(headline,
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              color: status == BroodStatus.active
-                                  ? theme.colorScheme.primary
-                                  : null,
-                            )),
+                        Text(
+                          kind?.name ?? '',
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        Text(
+                          headline,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            color: status == BroodStatus.active
+                                ? theme.colorScheme.primary
+                                : null,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -91,6 +108,34 @@ class BroodTile extends ConsumerWidget {
   }
 }
 
+/// Finished broods, newest first.
+class BroodHistoryScreen extends StatelessWidget {
+  const BroodHistoryScreen({super.key, required this.finished});
+
+  final List<Brood> finished;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.history)),
+      bottomNavigationBar: const MainNavBar(popToRoot: true),
+      body: finished.isEmpty
+          ? Center(child: Text(l10n.noHistoryYet))
+          : ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                for (final b in finished)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: BroodTile(brood: b),
+                  ),
+              ],
+            ),
+    );
+  }
+}
+
 class BroodsScreen extends ConsumerWidget {
   const BroodsScreen({super.key});
 
@@ -99,13 +144,26 @@ class BroodsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final canEdit = ref.watch(canEditProvider);
-    final broods = ref.watch(broodsProvider).value ?? const <Brood>[];
+    final hutches =
+        ref.watch(itemsProvider(CatalogKind.hutches)).value ??
+        const <CatalogItem>[];
+    final places =
+        ref.watch(itemsProvider(CatalogKind.places)).value ??
+        const <CatalogItem>[];
+    final place = currentPlace(places, ref.watch(selectedPlaceProvider));
+    final broods = (ref.watch(broodsProvider).value ?? const <Brood>[])
+        .where(
+          (b) => place == null || broodPlaceId(b, hutches, places) == place.id,
+        )
+        .toList();
     final now = DateTime.now();
 
-    List<Brood> byStatus(BroodStatus s) => broods.where((b) => b.statusOn(now) == s).toList();
+    List<Brood> byStatus(BroodStatus s) =>
+        broods.where((b) => b.statusOn(now) == s).toList();
     final active = byStatus(BroodStatus.active);
     final planned = byStatus(BroodStatus.upcoming);
-    final finished = byStatus(BroodStatus.finished)..sort((a, b) => b.end.compareTo(a.end));
+    final finished = byStatus(BroodStatus.finished)
+      ..sort((a, b) => b.end.compareTo(a.end));
 
     Widget section(String title, List<Brood> items) => items.isEmpty
         ? const SizedBox.shrink()
@@ -114,43 +172,70 @@ class BroodsScreen extends ConsumerWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
-                child: Text('$title (${items.length})', style: theme.textTheme.titleLarge),
+                child: Text(
+                  '$title (${items.length})',
+                  style: theme.textTheme.titleLarge,
+                ),
               ),
               for (final b in items)
-                Padding(padding: const EdgeInsets.only(bottom: 10), child: BroodTile(brood: b)),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: BroodTile(brood: b),
+                ),
             ],
           );
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.brooding)),
+      appBar: AppBar(
+        title: Text(l10n.brooding),
+        actions: [
+          IconButton(
+            tooltip: l10n.history,
+            icon: const Icon(Icons.history),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => BroodHistoryScreen(finished: finished),
+              ),
+            ),
+          ),
+        ],
+      ),
       floatingActionButton: canEdit
           ? FloatingActionButton.extended(
               icon: const Icon(Icons.add),
               label: Text(l10n.addBrood),
-              onPressed: () => showBroodEditor(context, ref),
+              onPressed: () =>
+                  showBroodEditor(context, ref, placeId: place?.id),
             )
           : null,
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
         children: [
+          const PlaceFilter(),
           const IncubatorCard(),
-          if (broods.isEmpty)
+          if (active.isEmpty && planned.isEmpty)
             Padding(
               padding: const EdgeInsets.all(32),
               child: Text(l10n.noBroodsYet, textAlign: TextAlign.center),
             ),
           section(l10n.broodingNow, active),
           section(l10n.broodingPlanned, planned),
-          section(l10n.broodingFinished, finished),
         ],
       ),
     );
   }
 }
 
-Future<void> showBroodEditor(BuildContext context, WidgetRef ref, {Brood? initial}) async {
+Future<void> showBroodEditor(
+  BuildContext context,
+  WidgetRef ref, {
+  Brood? initial,
+  String? placeId,
+}) async {
   final l10n = AppLocalizations.of(context);
-  final kinds = ref.read(itemsProvider(CatalogKind.kinds)).value ?? const <CatalogItem>[];
+  final kinds =
+      ref.read(itemsProvider(CatalogKind.kinds)).value ?? const <CatalogItem>[];
   final repo = ref.read(broodsRepositoryProvider);
   final locale = Localizations.localeOf(context).toString();
   final fmt = DateFormat.yMMMd(locale);
@@ -162,7 +247,10 @@ Future<void> showBroodEditor(BuildContext context, WidgetRef ref, {Brood? initia
         scrollable: true,
         content: Text(l10n.createKindFirstShort),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l10n.close)),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(l10n.close),
+          ),
         ],
       ),
     );
@@ -190,7 +278,8 @@ Future<void> showBroodEditor(BuildContext context, WidgetRef ref, {Brood? initia
               isExpanded: true,
               decoration: InputDecoration(labelText: l10n.animalKind),
               items: [
-                for (final k in kinds) DropdownMenuItem(value: k.id, child: Text(k.name)),
+                for (final k in kinds)
+                  DropdownMenuItem(value: k.id, child: Text(k.name)),
               ],
               onChanged: (v) => setState(() => kindId = v ?? kindId),
             ),
@@ -223,8 +312,10 @@ Future<void> showBroodEditor(BuildContext context, WidgetRef ref, {Brood? initia
               }),
             ),
             const SizedBox(height: 12),
-            Text('${l10n.broodEnd}: ${fmt.format(end)}',
-                style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              '${l10n.broodEnd}: ${fmt.format(end)}',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           ],
         ),
         actions: [
@@ -236,20 +327,40 @@ Future<void> showBroodEditor(BuildContext context, WidgetRef ref, {Brood? initia
               },
               child: Text(l10n.delete),
             ),
-          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(l10n.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: Text(l10n.save)),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(l10n.save),
+          ),
         ],
       ),
     ),
   );
   if (result != true) return;
-  repo?.save(Brood(
-    id: initial?.id ?? '',
-    kindId: kindId,
-    hutchId: initial?.hutchId,
-    start: start,
-    end: end,
-    eggs: initial?.eggs,
-    note: initial?.note ?? '',
-  ));
+  repo?.save(
+    Brood(
+      id: initial?.id ?? '',
+      kindId: kindId,
+      hutchId: initial?.hutchId,
+      placeId: initial?.placeId ?? placeId,
+      start: start,
+      end: end,
+      eggs: initial?.eggs,
+      note: initial?.note ?? '',
+    ),
+  );
+}
+
+/// Address of a brood; older broods fall back to their location's address, then the first address.
+String? broodPlaceId(
+  Brood b,
+  List<CatalogItem> hutches,
+  List<CatalogItem> places,
+) {
+  if (b.placeId != null) return b.placeId;
+  final hutch = hutches.where((h) => h.id == b.hutchId).firstOrNull;
+  return hutch?.parentId ?? places.firstOrNull?.id;
 }

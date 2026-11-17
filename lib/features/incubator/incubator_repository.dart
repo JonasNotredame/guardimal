@@ -37,25 +37,28 @@ class IncubatorRepository {
   final FirebaseFirestore _db;
   final String _householdId;
 
-  CollectionReference<Map<String, dynamic>> get _col =>
-      _db.collection('households').doc(_householdId).collection('incubatorLogs');
+  CollectionReference<Map<String, dynamic>> get _col => _db
+      .collection('households')
+      .doc(_householdId)
+      .collection('incubatorLogs');
 
-  Stream<List<IncubatorLog>> watch() => _col.snapshots().map((snap) => snap.docs.map((d) {
-        final data = d.data();
-        return IncubatorLog(
-          id: d.id,
-          action: IncubatorAction.values.firstWhere(
-            (a) => a.name == data['action'],
-            orElse: () => IncubatorAction.turned,
-          ),
-          at: (data['at'] as Timestamp?)?.toDate() ?? DateTime.now(),
-          byName: data['byName'] as String? ?? '',
-          eggs: (data['eggs'] as num?)?.toInt(),
-          temperature: (data['temperature'] as num?)?.toDouble(),
-          humidity: (data['humidity'] as num?)?.toDouble(),
-        );
-      }).toList()
-        ..sort((a, b) => b.at.compareTo(a.at)));
+  Stream<List<IncubatorLog>> watch() => _col.snapshots().map(
+    (snap) => snap.docs.map((d) {
+      final data = d.data();
+      return IncubatorLog(
+        id: d.id,
+        action: IncubatorAction.values.firstWhere(
+          (a) => a.name == data['action'],
+          orElse: () => IncubatorAction.turned,
+        ),
+        at: (data['at'] as Timestamp?)?.toDate() ?? DateTime.now(),
+        byName: data['byName'] as String? ?? '',
+        eggs: (data['eggs'] as num?)?.toInt(),
+        temperature: (data['temperature'] as num?)?.toDouble(),
+        humidity: (data['humidity'] as num?)?.toDouble(),
+      );
+    }).toList()..sort((a, b) => b.at.compareTo(a.at)),
+  );
 
   void add(
     IncubatorAction action,
@@ -65,22 +68,30 @@ class IncubatorRepository {
     double? temperature,
     double? humidity,
   }) {
-    unawaited(_col.add({
-      'action': action.name,
-      'at': Timestamp.fromDate(at ?? DateTime.now()),
-      'byUid': actor.uid,
-      'byName': actor.name,
-      'eggs': ?eggs,
-      'temperature': ?temperature,
-      'humidity': ?humidity,
-    }).catchError((Object e) {
-      debugPrint('Firestore write failed: $e');
-      return _col.doc();
-    }));
+    unawaited(
+      _col
+          .add({
+            'action': action.name,
+            'at': Timestamp.fromDate(at ?? DateTime.now()),
+            'byUid': actor.uid,
+            'byName': actor.name,
+            'eggs': ?eggs,
+            'temperature': ?temperature,
+            'humidity': ?humidity,
+          })
+          .catchError((Object e) {
+            debugPrint('Firestore write failed: $e');
+            return _col.doc();
+          }),
+    );
   }
 
-  void delete(String id) => unawaited(_col.doc(id).delete().catchError(
-      (Object e) => debugPrint('Firestore write failed: $e')));
+  void delete(String id) => unawaited(
+    _col
+        .doc(id)
+        .delete()
+        .catchError((Object e) => debugPrint('Firestore write failed: $e')),
+  );
 }
 
 final incubatorRepositoryProvider = Provider<IncubatorRepository?>((ref) {

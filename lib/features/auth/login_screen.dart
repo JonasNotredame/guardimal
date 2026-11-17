@@ -39,7 +39,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     } on FirebaseAuthException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (_) {
-      if (mounted) setState(() => _error = AppLocalizations.of(context).errorGeneric);
+      if (mounted) {
+        setState(() => _error = AppLocalizations.of(context).errorGeneric);
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -48,9 +50,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
     final auth = ref.read(authRepositoryProvider);
-    _run(() => _register
-        ? auth.registerWithEmail(_name.text, _email.text, _password.text)
-        : auth.signInWithEmail(_email.text, _password.text));
+    _run(
+      () => _register
+          ? auth.registerWithEmail(_name.text, _email.text, _password.text)
+          : auth.signInWithEmail(_email.text, _password.text),
+    );
   }
 
   @override
@@ -75,19 +79,26 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     Center(
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(28),
-                        child: Image.asset('assets/icon/logo.png', width: 112, height: 112),
+                        child: Image.asset(
+                          'assets/icon/logo.png',
+                          width: 112,
+                          height: 112,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Text(l10n.appTitle,
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.headlineMedium),
+                    Text(
+                      l10n.appTitle,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineMedium,
+                    ),
                     const SizedBox(height: 32),
                     FilledButton.icon(
                       onPressed: _busy
                           ? null
                           : () => _run(
-                              ref.read(authRepositoryProvider).signInWithGoogle),
+                              ref.read(authRepositoryProvider).signInWithGoogle,
+                            ),
                       icon: const Icon(Icons.login),
                       label: Text(l10n.signInWithGoogle),
                     ),
@@ -113,13 +124,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       controller: _password,
                       obscureText: true,
                       decoration: InputDecoration(labelText: l10n.password),
-                      validator: (v) =>
-                          (v == null || v.length < 6) ? l10n.errorPasswordShort : null,
+                      validator: (v) => (v == null || v.length < 6)
+                          ? l10n.errorPasswordShort
+                          : null,
                     ),
                     if (_error != null) ...[
                       const SizedBox(height: 12),
-                      Text(_error!,
-                          style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                      Text(
+                        _error!,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                      ),
                     ],
                     const SizedBox(height: 16),
                     FilledButton.tonal(
@@ -127,9 +143,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       child: Text(_register ? l10n.createAccount : l10n.signIn),
                     ),
                     TextButton(
-                      onPressed:
-                          _busy ? null : () => setState(() => _register = !_register),
-                      child: Text(_register ? l10n.haveAccount : l10n.noAccountYet),
+                      onPressed: _busy
+                          ? null
+                          : () => setState(() => _register = !_register),
+                      child: Text(
+                        _register ? l10n.haveAccount : l10n.noAccountYet,
+                      ),
                     ),
                   ],
                 ),

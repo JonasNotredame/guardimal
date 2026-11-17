@@ -511,6 +511,59 @@ class AppLocalizationsEn extends AppLocalizations {
   String get history => 'History';
 
   @override
+  String get appliesTo => 'Applies to';
+
+  @override
+  String get drinkAmountHint => 'e.g. a full bowl';
+
+  @override
+  String historyFeedDone(String what) {
+    return '$what done';
+  }
+
+  @override
+  String get historyCleaned => 'Cleaned';
+
+  @override
+  String get actionCleaned => 'Cleaned';
+
+  @override
+  String get actionCount => 'Count';
+
+  @override
+  String get pickAnimal => 'Which animal?';
+
+  @override
+  String get allLocations => 'All locations';
+
+  @override
+  String get lastCleaned => 'Last cleaned';
+
+  @override
+  String get notCleanedYet => 'Not recorded yet';
+
+  @override
+  String get cleanedNow => 'Cleaned just now';
+
+  @override
+  String get otherDate => 'Other date';
+
+  @override
+  String get changeAmount => 'Change amount';
+
+  @override
+  String cleanedAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: 'Yesterday',
+      zero: 'Today',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get noAnimalsYet => 'No animals at this specific location yet.';
 
   @override
@@ -594,10 +647,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedTimes => 'Times';
 
   @override
+  String get drinkLabel => 'Drink';
+
+  @override
+  String get drinkHint => 'e.g. fresh water';
+
+  @override
+  String get feedNotesTitle => 'Notes';
+
+  @override
+  String get followsDefaultPlan => 'Follows the default plan';
+
+  @override
+  String get eatLabel => 'Food';
+
+  @override
+  String get drinkWhat => 'What';
+
+  @override
   String get addTime => 'Add time';
 
   @override
-  String get feedNotes => 'Notes (water, medication, do not give...)';
+  String get feedNotes => 'Water, medication, do not give...';
 
   @override
   String get feedingForThisHutch => 'Feeding plan for this specific location';
@@ -678,7 +749,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get incubator => 'Incubator';
 
   @override
-  String get incubatorFilled => 'Filled';
+  String get incubatorFilled => 'Add';
 
   @override
   String get incubatorTurned => 'Turned';
@@ -690,7 +761,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get incubatorSettings => 'Temp. & humidity';
 
   @override
-  String get incubatorHatched => 'Hatched';
+  String get incubatorHatched => 'Take out';
 
   @override
   String get incubatorNever => 'Not yet';
@@ -716,6 +787,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String incubatorInside(int count) {
     return '$count eggs inside';
+  }
+
+  @override
+  String incubatorHatchedTotal(int count) {
+    return 'Total hatched: $count';
   }
 
   @override

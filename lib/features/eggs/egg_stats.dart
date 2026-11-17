@@ -10,16 +10,20 @@ DateTime parseEggDay(String key) => DateTime.parse(key);
 /// Monday of the week containing [d].
 DateTime startOfWeek(DateTime d) {
   final day = dateOnly(d);
-  return DateTime(day.year, day.month, day.day - (day.weekday - DateTime.monday));
+  return DateTime(
+    day.year,
+    day.month,
+    day.day - (day.weekday - DateTime.monday),
+  );
 }
 
 /// First day of the period that contains [d].
 DateTime periodStart(EggPeriod period, DateTime d) => switch (period) {
-      EggPeriod.day => dateOnly(d),
-      EggPeriod.week => startOfWeek(d),
-      EggPeriod.month => DateTime(d.year, d.month),
-      EggPeriod.year => DateTime(d.year),
-    };
+  EggPeriod.day => dateOnly(d),
+  EggPeriod.week => startOfWeek(d),
+  EggPeriod.month => DateTime(d.year, d.month),
+  EggPeriod.year => DateTime(d.year),
+};
 
 /// Eggs per period, newest period first. [days] maps "yyyy-MM-dd" to a count.
 List<(DateTime, int)> totalsByPeriod(Map<String, int> days, EggPeriod period) {

@@ -980,6 +980,90 @@ abstract class AppLocalizations {
   /// **'Geschiedenis'**
   String get history;
 
+  /// No description provided for @appliesTo.
+  ///
+  /// In nl, this message translates to:
+  /// **'Geldt voor'**
+  String get appliesTo;
+
+  /// No description provided for @drinkAmountHint.
+  ///
+  /// In nl, this message translates to:
+  /// **'bv. een volle bak'**
+  String get drinkAmountHint;
+
+  /// No description provided for @historyFeedDone.
+  ///
+  /// In nl, this message translates to:
+  /// **'{what} gedaan'**
+  String historyFeedDone(String what);
+
+  /// No description provided for @historyCleaned.
+  ///
+  /// In nl, this message translates to:
+  /// **'Schoongemaakt'**
+  String get historyCleaned;
+
+  /// No description provided for @actionCleaned.
+  ///
+  /// In nl, this message translates to:
+  /// **'Schoongemaakt'**
+  String get actionCleaned;
+
+  /// No description provided for @actionCount.
+  ///
+  /// In nl, this message translates to:
+  /// **'Aantal'**
+  String get actionCount;
+
+  /// No description provided for @pickAnimal.
+  ///
+  /// In nl, this message translates to:
+  /// **'Welk dier?'**
+  String get pickAnimal;
+
+  /// No description provided for @allLocations.
+  ///
+  /// In nl, this message translates to:
+  /// **'Alle locaties'**
+  String get allLocations;
+
+  /// No description provided for @lastCleaned.
+  ///
+  /// In nl, this message translates to:
+  /// **'Laatst schoongemaakt'**
+  String get lastCleaned;
+
+  /// No description provided for @notCleanedYet.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nog niet bijgehouden'**
+  String get notCleanedYet;
+
+  /// No description provided for @cleanedNow.
+  ///
+  /// In nl, this message translates to:
+  /// **'Net schoongemaakt'**
+  String get cleanedNow;
+
+  /// No description provided for @otherDate.
+  ///
+  /// In nl, this message translates to:
+  /// **'Andere datum'**
+  String get otherDate;
+
+  /// No description provided for @changeAmount.
+  ///
+  /// In nl, this message translates to:
+  /// **'Aantal wijzigen'**
+  String get changeAmount;
+
+  /// No description provided for @cleanedAgo.
+  ///
+  /// In nl, this message translates to:
+  /// **'{count, plural, =0{Vandaag} =1{Gisteren} other{{count} dagen geleden}}'**
+  String cleanedAgo(int count);
+
   /// No description provided for @noAnimalsYet.
   ///
   /// In nl, this message translates to:
@@ -1136,6 +1220,42 @@ abstract class AppLocalizations {
   /// **'Tijdstippen'**
   String get feedTimes;
 
+  /// No description provided for @drinkLabel.
+  ///
+  /// In nl, this message translates to:
+  /// **'Drinken'**
+  String get drinkLabel;
+
+  /// No description provided for @drinkHint.
+  ///
+  /// In nl, this message translates to:
+  /// **'bv. vers water'**
+  String get drinkHint;
+
+  /// No description provided for @feedNotesTitle.
+  ///
+  /// In nl, this message translates to:
+  /// **'Opmerkingen'**
+  String get feedNotesTitle;
+
+  /// No description provided for @followsDefaultPlan.
+  ///
+  /// In nl, this message translates to:
+  /// **'Volgt het standaardschema'**
+  String get followsDefaultPlan;
+
+  /// No description provided for @eatLabel.
+  ///
+  /// In nl, this message translates to:
+  /// **'Eten'**
+  String get eatLabel;
+
+  /// No description provided for @drinkWhat.
+  ///
+  /// In nl, this message translates to:
+  /// **'Wat'**
+  String get drinkWhat;
+
   /// No description provided for @addTime.
   ///
   /// In nl, this message translates to:
@@ -1145,7 +1265,7 @@ abstract class AppLocalizations {
   /// No description provided for @feedNotes.
   ///
   /// In nl, this message translates to:
-  /// **'Opmerkingen (water, medicatie, niet geven...)'**
+  /// **'Water, medicatie, niet geven...'**
   String get feedNotes;
 
   /// No description provided for @feedingForThisHutch.
@@ -1289,7 +1409,7 @@ abstract class AppLocalizations {
   /// No description provided for @incubatorFilled.
   ///
   /// In nl, this message translates to:
-  /// **'Volgestoken'**
+  /// **'Toevoegen'**
   String get incubatorFilled;
 
   /// No description provided for @incubatorTurned.
@@ -1313,7 +1433,7 @@ abstract class AppLocalizations {
   /// No description provided for @incubatorHatched.
   ///
   /// In nl, this message translates to:
-  /// **'Uitgekomen'**
+  /// **'Uithalen'**
   String get incubatorHatched;
 
   /// No description provided for @incubatorNever.
@@ -1363,6 +1483,12 @@ abstract class AppLocalizations {
   /// In nl, this message translates to:
   /// **'{count} eieren erin'**
   String incubatorInside(int count);
+
+  /// No description provided for @incubatorHatchedTotal.
+  ///
+  /// In nl, this message translates to:
+  /// **'Totaal uitgekomen: {count}'**
+  String incubatorHatchedTotal(int count);
 
   /// No description provided for @incubatorHatchedCount.
   ///

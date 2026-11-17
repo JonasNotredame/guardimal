@@ -65,7 +65,7 @@ service cloud.firestore {
       }
 
       match /{collection}/{doc} {
-        allow read: if collection in ['places', 'hutches', 'kinds', 'photos', 'hutchKinds', 'countEvents', 'feedingPlans', 'feedingChecks', 'comments', 'breedingPlans', 'eggLogs', 'broods', 'incubatorLogs'] && canRead(h);
+        allow read: if collection in ['places', 'hutches', 'kinds', 'photos', 'hutchKinds', 'countEvents', 'feedingPlans', 'feedingChecks', 'comments', 'breedingPlans', 'eggLogs', 'broods', 'incubatorLogs', 'cleanings'] && canRead(h);
         allow write: if collection in ['places', 'hutches', 'kinds'] && isOwner(h);
       }
 
@@ -111,6 +111,11 @@ service cloud.firestore {
       match /incubatorLogs/{log} {
         allow read: if canRead(h);
         allow create, delete: if isOwner(h);
+      }
+
+      match /cleanings/{entry} {
+        allow read: if canRead(h);
+        allow create: if isOwner(h);
       }
 
       match /countEvents/{event} {

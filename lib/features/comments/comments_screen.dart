@@ -1,4 +1,5 @@
 import '../../core/main_nav_bar.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -41,9 +42,13 @@ class _CommentsScreenState extends ConsumerState<CommentsScreen> {
         content: Text(c.text, maxLines: 4, overflow: TextOverflow.ellipsis),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(dialogContext, false), child: Text(l10n.cancel)),
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(l10n.cancel),
+          ),
           TextButton(
-              onPressed: () => Navigator.pop(dialogContext, true), child: Text(l10n.delete)),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(l10n.delete),
+          ),
         ],
       ),
     );
@@ -56,7 +61,8 @@ class _CommentsScreenState extends ConsumerState<CommentsScreen> {
     final comments = ref.watch(commentsProvider).value ?? const <Comment>[];
     final canEdit = ref.watch(canEditProvider);
     final myUid = ref.watch(authStateProvider).value?.uid;
-    final fmt = DateFormat.MMMd(Localizations.localeOf(context).toString()).add_Hm();
+    final fmt = DateFormat.MMMd(Localizations.localeOf(context).toString())
+        .add_Hm();
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.comments)),
@@ -77,7 +83,9 @@ class _CommentsScreenState extends ConsumerState<CommentsScreen> {
                         comment: c,
                         mine: mine,
                         time: fmt.format(c.createdAt),
-                        onLongPress: (mine || canEdit) ? () => _confirmDelete(c) : null,
+                        onLongPress: (mine || canEdit)
+                            ? () => _confirmDelete(c)
+                            : null,
                       );
                     },
                   ),
@@ -100,7 +108,10 @@ class _CommentsScreenState extends ConsumerState<CommentsScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  IconButton.filled(icon: const Icon(Icons.send), onPressed: _send),
+                  IconButton.filled(
+                    icon: const Icon(Icons.send),
+                    onPressed: _send,
+                  ),
                 ],
               ),
             ),
@@ -134,7 +145,9 @@ class _Bubble extends StatelessWidget {
     return Align(
       alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.78),
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * 0.78,
+        ),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),
           child: Material(
@@ -157,16 +170,28 @@ class _Bubble extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (!mine)
-                      Text(comment.byName,
-                          style: TextStyle(
-                              fontWeight: FontWeight.w800, fontSize: 13, color: scheme.primary)),
-                    Text(comment.text, style: TextStyle(fontSize: 16, color: textColor)),
+                      Text(
+                        comment.byName,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 13,
+                          color: scheme.primary,
+                        ),
+                      ),
+                    Text(
+                      comment.text,
+                      style: TextStyle(fontSize: 16, color: textColor),
+                    ),
                     const SizedBox(height: 2),
                     Align(
                       alignment: Alignment.centerRight,
-                      child: Text(time,
-                          style: TextStyle(
-                              fontSize: 11, color: textColor.withValues(alpha: 0.7))),
+                      child: Text(
+                        time,
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: textColor.withValues(alpha: 0.7),
+                        ),
+                      ),
                     ),
                   ],
                 ),

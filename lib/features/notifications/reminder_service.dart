@@ -27,13 +27,18 @@ class ReminderService {
       ),
     );
     await _plugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
         ?.requestNotificationsPermission();
     _ready = true;
   }
 
   /// Replaces all scheduled reminders with the ones for [plans] (kind name to plan).
-  Future<void> reschedule(Map<String, BreedingPlan> plans, String Function(String kind) body) async {
+  Future<void> reschedule(
+    Map<String, BreedingPlan> plans,
+    String Function(String kind) body,
+  ) async {
     try {
       await _init();
       await _plugin.cancelAll();

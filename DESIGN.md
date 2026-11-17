@@ -35,12 +35,12 @@ Place → Hutch → (Kind + count)
   - breeding info, set by the owner on creation or edit: a yearly window plus a check interval, with a reminder
 - **HutchKind** (link): a kind in a hutch, with a count. Many-to-many: a hutch has several kinds, and a kind can live in several hutches. It holds the optional feeding plan that overrides the kind's default for this hutch.
 - **Individual animal** (optional, for special animals such as a named horse): linked to a kind and a hutch, with a name, notes, and photos. Not in the first version.
-- **Feeding plan**: food, amount, times or recurrence, notes (water, medication, "no bread").
+- **Feeding plan**: food, amount, times or recurrence, optional drink with its own times (e.g. water in the evening), notes (medication, "no bread").
 - **FeedingCheck**: one per HutchKind per day, with who ticked it and when.
 - **CountEvent**: the history log. It records who changed a count, the delta, a reason (born, died, sold, bought, moved, other), and a timestamp.
 - **Comment**: attached to a hutch or kind, by an owner or sitter.
-- **EggLog**: one per day with a count (increments), for the whole household. Everyone who can read may change it.
-- **Brood**: a real brooding period for a kind (optional hutch, optional egg count): a start date and an end date (days is derived, both ends inclusive). The yearly breeding window on a kind stays as a reminder schedule.
+- **EggLog**: one per day with a count (increments), for the whole household, plus an optional `byPlace` map with the part collected per address. Everyone who can read may change it.
+- **Brood**: a real brooding period for a kind (optional address, optional egg count): a start date and an end date (days is derived, both ends inclusive). The yearly breeding window on a kind stays as a reminder schedule.
 - **SitterAccess**: a sitter, a start date, and an end date.
 
 ## Features by version

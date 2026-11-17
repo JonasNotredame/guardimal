@@ -37,25 +37,36 @@ class CommentsRepository {
       .orderBy('createdAt', descending: true)
       .limit(200)
       .snapshots()
-      .map((snap) => snap.docs
-          .map((d) => Comment(
+      .map(
+        (snap) => snap.docs
+            .map(
+              (d) => Comment(
                 id: d.id,
                 text: d.data()['text'] as String? ?? '',
                 byName: d.data()['byName'] as String? ?? '',
                 byUid: d.data()['byUid'] as String? ?? '',
-                createdAt: (d.data()['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
-              ))
-          .toList());
+                createdAt:
+                    (d.data()['createdAt'] as Timestamp?)?.toDate() ??
+                    DateTime.now(),
+              ),
+            )
+            .toList(),
+      );
 
   void add(String text, Actor actor) {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return;
-    unawaited(_col.add({
-      'text': trimmed,
-      'byUid': actor.uid,
-      'byName': actor.name,
-      'createdAt': FieldValue.serverTimestamp(),
-    }).then((_) {}).catchError(_log));
+    unawaited(
+      _col
+          .add({
+            'text': trimmed,
+            'byUid': actor.uid,
+            'byName': actor.name,
+            'createdAt': FieldValue.serverTimestamp(),
+          })
+          .then((_) {})
+          .catchError(_log),
+    );
   }
 
   void delete(String id) => unawaited(_col.doc(id).delete().catchError(_log));

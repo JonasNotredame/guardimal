@@ -8,7 +8,9 @@ class TabIndexNotifier extends Notifier<int> {
   void select(int index) => state = index;
 }
 
-final tabIndexProvider = NotifierProvider<TabIndexNotifier, int>(TabIndexNotifier.new);
+final tabIndexProvider = NotifierProvider<TabIndexNotifier, int>(
+  TabIndexNotifier.new,
+);
 
 const tabToday = 0;
 const tabPlaces = 1;
